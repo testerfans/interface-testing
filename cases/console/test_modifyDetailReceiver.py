@@ -5,7 +5,7 @@ from common import excelParser
 from common import configHttp as ConfigHttp
 from common import bizCommon as bizCom
 from common.log import MyLog
-from common.caseMgmt import *
+from common.wrappers import *
 
 log = MyLog.get_log()
 logger = log.get_logger()
@@ -70,9 +70,7 @@ class ModifyDetailReceiver(unittest.TestCase):
             logger.error("response is None")
             return
 
-        print(self.response.text)
-
-        # 第六步：检查结果
+        # 第五步：检查结果
         self.checkResult()
 
     def tearDown(self):
@@ -81,11 +79,12 @@ class ModifyDetailReceiver(unittest.TestCase):
         """
         pass
 
+    @decrypt_response
     def checkResult(self):
         """
         检查测试结果
+        self.info 在装饰器decrypt_response内已经进行了赋值并且进行了解密动作，后面self.info可以直接进行使用。
         """
-        self.info = self.response.json()  # 获取响应的JSON数据
 
         code = str(self.info.get('code'))
         msg = self.info.get('message')

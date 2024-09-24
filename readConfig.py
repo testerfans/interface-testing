@@ -98,3 +98,7 @@ class ReadConfig:
         value = self.cf.get("DINGDING", name)
         return value
 
+    def get_decorator(self, name):
+        value = self.cf.get("DECORATOR", name)
+        return value
+

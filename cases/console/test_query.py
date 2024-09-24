@@ -5,7 +5,7 @@ from common import excelParser
 from common import configHttp as ConfigHttp
 from common import bizCommon as bizCom
 from common.log import MyLog
-from common.caseMgmt import *
+from common.wrappers import *
 
 
 log = MyLog.get_log()
@@ -65,9 +65,9 @@ class Query(unittest.TestCase):
 
         # 第四步：发送请求,使用指定的参数发送请求,如果要发送带路径参数的请求，需要传入path_vars参数
         self.response = configHttp.send_request(path_vars=path_vars, params=self.params, data=self.data, file_name=self.file_name)
-        print(self.response.text)
+        # print(self.response.text)
 
-        # 第六步：检查结果
+        # 第五步：检查结果
         self.checkResult()
 
     def tearDown(self):
@@ -76,11 +76,12 @@ class Query(unittest.TestCase):
         """
         pass
 
+    @decrypt_response
     def checkResult(self):
         """
         检查测试结果
+        self.info 在装饰器decrypt_response内已经进行了赋值并且进行了解密动作，后面self.info可以直接进行使用。
         """
-        self.info = self.response.json()  # 获取响应的JSON数据
 
         code = str(self.info.get('code'))
         msg = self.info.get('message')

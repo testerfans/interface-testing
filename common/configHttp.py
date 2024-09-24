@@ -7,7 +7,7 @@ import os
 localReadConfig = readConfig.ReadConfig()
 log = Log.get_log()
 logger = log.get_logger()
-
+proDir = readConfig.proDir
 class ConfigHttp:
 
     def __init__(self):
@@ -86,16 +86,17 @@ class ConfigHttp:
         """
         if filename:
             # 构建文件路径
-            file_path = os.path.join(os.getcwd(), 'testFile', 'upload', filename)
+            file_path = os.path.join(proDir, 'testFile', 'upload', filename)
 
             # 检查文件是否存在
             if os.path.exists(file_path):
-                self.files = {'file': open(file_path, 'rb')}
+                # 使用 with 语句确保文件被正确关闭
+                with open(file_path, 'rb') as file:
+                    self.files = {'file': file}
             else:
                 print(f"File {filename} does not exist at {file_path}")
-                self.state = 1
         else:
-            self.state = 1
+            print("No file specified for upload.")
 
     # defined http get method
     def get(self):
@@ -111,14 +112,13 @@ class ConfigHttp:
             self.logger.error("Time out!")
             return None
 
-    def post (self):
+    def post(self):
         """
         defined post method
         :return:
         """
         try:
             response = requests.post(url=self.url, headers=self.headers, timeout=float(timeout))
-            # response.raise_for_status()
             return response
         except TimeoutError:
             self.logger.error("Time out!")
@@ -187,8 +187,9 @@ class ConfigHttp:
 
         # 判断请求方法如果是post，且content_type为json，则调用post_json方法
         if request_method == 'post' and 'application/json' in content_type:
-            # 将data转换为json格式
-            self.set_data(json.loads(' '.join(data.split())))
+            # 将data转换为json格式,json格式数据在Excel内读进来的时候会将true 和 false 转换为True和False,这里需要替换回去才不会报错
+            data = data.replace('True', 'true').replace('False', 'false')
+            self.set_data(json.loads(data))
             response = self.post_json()
 
         # 判断请求方法如果是post，且content_type为form，则调用post_form方法

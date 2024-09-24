@@ -1,9 +1,9 @@
 import time
 import random
 from functools import wraps
-from unittest import skip
+from common.dataDecryptor import DataDecryptor
 
-
+decryptor = DataDecryptor()
 def filter(priority_filter):
     def decorator(test_func):
         @wraps(test_func)
@@ -43,6 +43,25 @@ def delay(min_delay=100, max_delay=200):
         return wrapper
     return decorator
 
+
+# 定义解密装饰器
+def decrypt_response(func):
+    @wraps(func)
+    def wrapper(self, *args, **kwargs):
+        try:
+            # 尝试获取 JSON 数据
+            response_data = self.response.json()
+            # 对 JSON 数据进行解密处理，并赋值给 self.info
+            self.info = decryptor.replace_encrypted_values(response_data)
+        except ValueError as e:
+            # 如果解析失败，打印错误信息并处理其他格式的响应
+            print(f"不是JSON数据: {e}")
+            # 你可以选择如何处理非 JSON 格式的数据，这里以赋值为例
+            self.info = self.response.text  # 或者根据需要进行其他处理
+
+        return func(self, *args, **kwargs)
+
+    return wrapper
 # 示例用法
 @retry(retries=3)
 @delay(min_delay=100, max_delay=200)
