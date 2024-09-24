@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test report</title>
+    <meta name="generator" content="HTMLTestRunner 1.1.2"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<style>
+
+body        {
+font-family: verdana, arial, helvetica, sans-serif;
+font-size: 80%;
+background-color:#ffecb3;
+}
+table       { font-size: 100%; }
+pre         {margin:5px;}
+/* -- heading ---------------------------------------------------------------------- */
+h1 {
+	font-size: 16pt;
+}
+.heading {
+    margin-top: 0ex;
+    margin-bottom: 1ex;
+    border-style:ridge;
+    color:white;
+    background-color:#999900;
+    font-weight:bold;
+}
+.heading .attribute {
+    margin-top: 1ex;
+    margin-bottom: 1ex;
+    margin-left:1ex;
+}
+.heading .description {
+    margin-top: 4ex;
+    margin-bottom: 6ex;
+}
+/* -- css div popup ------------------------------------------------------------------------ */
+a{
+text-decoration: none;
+color: white;
+font-weight: bold;
+}
+a:hover {
+    text-decoration:underline;
+}
+button{
+margin:3px;
+}
+.popup_window {
+    display: none;
+    background-color: white;
+    font-family: "Lucida Console", "Courier New", Courier, monospace;
+    text-align: left;
+    font-size: 8pt;
+    padding:10px;
+    margin:20px;
+}
+/* -- report ------------------------------------------------------------------------ */
+#show_detail_line {
+    margin-top: 3ex;
+    margin-bottom: 1ex;
+}
+#result_table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #777;
+}
+#header_row {
+    font-weight: bold;
+    color: white;
+    background-color: #777;
+}
+#result_table td {
+    border: 1px solid #777;
+    padding: 2px;
+    word-wrap: break-word;
+    max-width:150px;
+}
+#total_row  { font-weight: bold; color: white; background-color: #777; }
+.passClass  { background-color: #53c653; }
+.failClass  { background-color: #ffb380;  }
+.errorClass { background-color: #ff8080; }
+.passCase   { background-color: #53c653; }
+.failCase   { background-color: #ffb380;  }
+.errorCase  { background-color: #ff8080;  }
+.hiddenRow  { display: none; }
+.testcase   { margin-left: 2em;}
+/* -- ending ---------------------------------------------------------------------- */
+#ending {
+}
+</style>
+<script>
+output_list = Array();
+/* level - 0:Summary; 1:Failed; 2:All */
+function showCase(level) {
+    trs = document.getElementsByTagName("tr");
+    for (var i = 0; i < trs.length; i++) {
+        tr = trs[i];
+        id = tr.id;
+        if (level == 0) {
+            if (id.substr(0,2) == 'ft' || id.substr(0,2) == 'pt'){
+                tr.className = 'hiddenRow';
+            }
+        }else if (level == 1) {
+            if (id.substr(0,2) == 'ft'){
+                tr.className = '';
+            }else if (id.substr(0,2) == 'pt'){
+                tr.className = 'hiddenRow';
+            }
+        }else if (level == 2) {
+            if (id.substr(0,2) == 'pt'){
+                tr.className = '';
+            }else if (id.substr(0,2) == 'ft'){
+                tr.className = 'hiddenRow';
+            }
+        }else {
+            if ((id.substr(0,2) == 'ft') || (id.substr(0,2) == 'pt')){
+                tr.className = '';
+            }
+        }
+    }
+}
+function showClassDetail(cid, count) {
+    var id_list = Array(count);
+    var toHide = 1;
+    for (var i = 0; i < count; i++) {
+        tid0 = 't' + cid.substr(1) + '.' + (i+1);
+        tid = 'f' + tid0;
+        tr = document.getElementById(tid);
+        if (!tr) {
+            tid = 'p' + tid0;
+            tr = document.getElementById(tid);
+        }
+        id_list[i] = tid;
+        if (tr){
+            if (tr.className) {
+            toHide = 0;
+        }
+        }
+    }
+    for (var i = 0; i < count; i++) {
+        tid = id_list[i];
+        if (toHide) {
+            document.getElementById('div_'+tid).style.display = 'none'
+            document.getElementById(tid).className = 'hiddenRow';
+        }
+        else {
+            document.getElementById(tid).className = '';
+        }
+    }
+}
+function showTestDetail(div_id){
+    var details_div = document.getElementById(div_id)
+    var displayState = details_div.style.display
+    // alert(displayState)
+    if (displayState != 'block' ) {
+        displayState = 'block'
+        details_div.style.display = 'block'
+    }
+    else {
+        details_div.style.display = 'none'
+    }
+}
+</script>
+    <style>
+        
+    </style>
+    <script>
+        
+    </script>
+</head>
+<body>
+<div class='heading'>
+    <h1 style="margin-left:1ex;">Test report</h1>
+    
+    <p class='attribute'><strong>Start Time : </strong> 2024-09-24 16:58:49</p>
+    
+    <p class='attribute'><strong>Duration : </strong> 0:00:07.045611</p>
+    
+    <p class='attribute'><strong>Status : </strong> Pass 2 Failure 2</p>
+    
+    <p class='attribute'><strong>Description : </strong> HTMLTestReport</p>
+    
+    <p class='attribute'><strong>Tested By : </strong> Unknown</p>
+    
+</div>
+<div>
+    <p id='show_detail_line'><b>Show</b>
+        <button><a href='javascript:showCase(0)' style="color:#660066;">Summary</a></button>
+        <button><a href='javascript:showCase(1)' style="color:#660066;">Failed</a></button>
+        <button><a href='javascript:showCase(2)' style="color:#660066;">Passed</a></button>
+        <button><a href='javascript:showCase(3)' style="color:#660066;">All</a></button>
+    </p>
+    <table id='result_table'>
+        <colgroup>
+            <col align='left'/>
+            <col align='right'/>
+            <col align='right'/>
+            <col align='right'/>
+            <col align='right'/>
+            <col align='right'/>
+        </colgroup>
+        <tr id='header_row'>
+            <td>Test Group/Test case</td>
+            <td>Count</td>
+            <td>Pass</td>
+            <td>Fail</td>
+            <td>Error</td>
+            <td>View</td>
+        </tr>
+        
+        <tr class='failClass' style="font-weight:bold;color:white;">
+            <td><a href="javascript:showClassDetail('c1','4')">console.test_modifyDetailReceiver.ModifyDetailReceiver</a></td>
+            <td>4</td>
+            <td>2</td>
+            <td>2</td>
+            <td>0</td>
+            <td>
+                <button><a href="javascript:showClassDetail('c1','4')"
+                           style="color:#660066;">Detail</a></button>
+            </td>
+        </tr>
+            
+            <tr id="ft1.1" class='none'>
+                <td class='failCase'>
+                    <div class='testcase'>
+                        <a class="popup_link" onfocus='this.blur();'
+                           href="javascript:showTestDetail('div_ft1.1')">test_modifyDetailReceiver_0_TC_01: 测试获取员工接口 [with *args=('TC-01', 'P0', 'POST', '/saasOr...6618', None, None, 1, 'SUCCESS')]</a>
+                    </div>
+                </td>
+                <td colspan='5' align='center'>
+                    <div>
+                        <!--css div popup start-->
+                        <button>
+                            <a class="popup_link" onfocus='this.blur();'
+                               href="javascript:showTestDetail('div_ft1.1')" style="color:#660066;">
+                                FAIL
+                            </a></button>
+                        <div id='div_ft1.1' class="popup_window">
+                            <div style='text-align: right; color:red;cursor:pointer'>
+                                <a onfocus='this.blur();'
+                                   onclick="document.getElementById('div_ft1.1').style.display = 'none'; "
+                                   style="color:red;">
+                                    [x]</a>
+                            </div>
+                            <pre>2024-09-24 16:58:50.550084 : {"code":0,"message":"SUCCESS","time":1727168330643}
+                             
+2024-09-24 16:58:50.933960 : {"code":0,"message":"SUCCESS","time":1727168331039}
+                             
+</pre>
+                            <pre style="color: red;">Traceback (most recent call last):
+  File "/Users/edy/Downloads/interfaceTest/.venv/lib/python3.12/site-packages/parameterized/parameterized.py", line 620, in standalone_func
+    return func(*(a + p.args), **p.kwargs, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 17, in wrapper
+    return test_func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 33, in wrapper
+    raise last_exception  # 如果所有重试都失败，抛出最后一个异常
+    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 30, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 42, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/cases/console/test_modifyDetailReceiver.py", line 76, in test_modifyDetailReceiver
+    self.checkResult()
+  File "/Users/edy/Downloads/interfaceTest/cases/console/test_modifyDetailReceiver.py", line 93, in checkResult
+    self.assertEqual(code, self.expected_code, f"期望代码: {self.expected_code}, 实际代码: {code}")
+AssertionError: '0' != '1'
+- 0
++ 1
+ : 期望代码: 1, 实际代码: 0
+</pre>
+                        </div>
+                        <!--css div popup end-->
+                    </div>
+                </td>
+            </tr>
+            
+            <tr id="ft1.2" class='none'>
+                <td class='failCase'>
+                    <div class='testcase'>
+                        <a class="popup_link" onfocus='this.blur();'
+                           href="javascript:showTestDetail('div_ft1.2')">test_modifyDetailReceiver_1_TC_02: 测试获取员工接口 [with *args=('TC-02', 'P1', 'POST', '/saasOr...6618', None, None, 0, 'SUCCESS')]</a>
+                    </div>
+                </td>
+                <td colspan='5' align='center'>
+                    <div>
+                        <!--css div popup start-->
+                        <button>
+                            <a class="popup_link" onfocus='this.blur();'
+                               href="javascript:showTestDetail('div_ft1.2')" style="color:#660066;">
+                                FAIL
+                            </a></button>
+                        <div id='div_ft1.2' class="popup_window">
+                            <div style='text-align: right; color:red;cursor:pointer'>
+                                <a onfocus='this.blur();'
+                                   onclick="document.getElementById('div_ft1.2').style.display = 'none'; "
+                                   style="color:red;">
+                                    [x]</a>
+                            </div>
+                            <pre>2024-09-24 16:58:52.001678 : {"code":1,"message":"不支持特殊字符！","time":1727168332137}
+                             
+2024-09-24 16:58:52.798193 : {"code":1,"message":"不支持特殊字符！","time":1727168332857}
+                             
+</pre>
+                            <pre style="color: red;">Traceback (most recent call last):
+  File "/Users/edy/Downloads/interfaceTest/.venv/lib/python3.12/site-packages/parameterized/parameterized.py", line 620, in standalone_func
+    return func(*(a + p.args), **p.kwargs, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 17, in wrapper
+    return test_func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 33, in wrapper
+    raise last_exception  # 如果所有重试都失败，抛出最后一个异常
+    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 30, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 42, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/cases/console/test_modifyDetailReceiver.py", line 76, in test_modifyDetailReceiver
+    self.checkResult()
+  File "/Users/edy/Downloads/interfaceTest/cases/console/test_modifyDetailReceiver.py", line 96, in checkResult
+    self.assertEqual(code, self.expected_code, f"期望代码: {self.expected_code}, 实际代码: {code}")
+AssertionError: '1' != '0'
+- 1
++ 0
+ : 期望代码: 0, 实际代码: 1
+</pre>
+                        </div>
+                        <!--css div popup end-->
+                    </div>
+                </td>
+            </tr>
+            
+            <tr id="pt1.3" class='hiddenRow'>
+                <td class='passCase'>
+                    <div class='testcase'>
+                        <a class="popup_link" onfocus='this.blur();'
+                           href="javascript:showTestDetail('div_pt1.3')">test_modifyDetailReceiver_2_TC_03: 测试获取员工接口 [with *args=('TC-03', 'P2', 'POST', '/saasOr...6618', None, None, 0, 'SUCCESS')]</a>
+                    </div>
+                </td>
+                <td colspan='5' align='center'>
+                    <div>
+                        <!--css div popup start-->
+                        <button>
+                            <a class="popup_link" onfocus='this.blur();'
+                               href="javascript:showTestDetail('div_pt1.3')" style="color:#660066;">
+                                PASS
+                            </a></button>
+                        <div id='div_pt1.3' class="popup_window">
+                            <div style='text-align: right; color:red;cursor:pointer'>
+                                <a onfocus='this.blur();'
+                                   onclick="document.getElementById('div_pt1.3').style.display = 'none'; "
+                                   style="color:red;">
+                                    [x]</a>
+                            </div>
+                            <pre>2024-09-24 16:58:54.015577 : {"code":0,"message":"SUCCESS","time":1727168334121}
+                             
+</pre>
+                            <pre style="color: red;"></pre>
+                        </div>
+                        <!--css div popup end-->
+                    </div>
+                </td>
+            </tr>
+            
+            <tr id="pt1.4" class='hiddenRow'>
+                <td class='passCase'>
+                    <div class='testcase'>
+                        <a class="popup_link" onfocus='this.blur();'
+                           href="javascript:showTestDetail('div_pt1.4')">test_modifyDetailReceiver_3_TC_04: 测试获取员工接口 [with *args=('TC-04', 'P3', 'POST', '/saasOr...6618', None, None, 0, 'SUCCESS')]</a>
+                    </div>
+                </td>
+                <td colspan='5' align='center'>
+                    <div>
+                        <!--css div popup start-->
+                        <button>
+                            <a class="popup_link" onfocus='this.blur();'
+                               href="javascript:showTestDetail('div_pt1.4')" style="color:#660066;">
+                                PASS
+                            </a></button>
+                        <div id='div_pt1.4' class="popup_window">
+                            <div style='text-align: right; color:red;cursor:pointer'>
+                                <a onfocus='this.blur();'
+                                   onclick="document.getElementById('div_pt1.4').style.display = 'none'; "
+                                   style="color:red;">
+                                    [x]</a>
+                            </div>
+                            <pre>2024-09-24 16:58:56.227240 : {"code":0,"message":"SUCCESS","time":1727168336365}
+                             
+</pre>
+                            <pre style="color: red;"></pre>
+                        </div>
+                        <!--css div popup end-->
+                    </div>
+                </td>
+            </tr>
+            
+        
+
+        <tr id='total_row'>
+            <td>Total</td>
+            <td>4</td>
+            <td>2</td>
+            <td>2</td>
+            <td>0</td>
+            <td>&nbsp;</td>
+        </tr>
+    </table>
+</div>
+<br><br>
+<div id='ending'><b>Time Elapsed: </b>0:00:07.045611</div>
+</body>
+</html>

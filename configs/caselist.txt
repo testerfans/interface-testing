@@ -1,0 +1,7 @@
+#bzfactory/testGetModelDeployRecordList
+#hr/test_getEmployeeByPage
+#admin/test_login
+console/test_modifyDetailReceiver
+console/test_edit
+console/test_orderDetailIndex
+console/test_query

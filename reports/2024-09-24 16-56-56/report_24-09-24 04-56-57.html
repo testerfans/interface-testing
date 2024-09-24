@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test report</title>
+    <meta name="generator" content="HTMLTestRunner 1.1.2"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <link rel="stylesheet" href="stylesheet.css">
+    <script src="script.js"></script>
+    <style>
+        
+    </style>
+    <script>
+        
+    </script>
+</head>
+<body>
+<div class='heading'>
+    <h1 style="margin-left:1ex;">Test report</h1>
+    
+    <p class='attribute'><strong>Start Time : </strong> 2024-09-24 16:56:57</p>
+    
+    <p class='attribute'><strong>Duration : </strong> 0:00:03.190532</p>
+    
+    <p class='attribute'><strong>Status : </strong> Failure 1</p>
+    
+    <p class='attribute'><strong>Description : </strong> HTMLTestReport</p>
+    
+    <p class='attribute'><strong>Tested By : </strong> Unknown</p>
+    
+</div>
+<div>
+    <p id='show_detail_line'><b>Show</b>
+        <button><a href='javascript:showCase(0)' style="color:#660066;">Summary</a></button>
+        <button><a href='javascript:showCase(1)' style="color:#660066;">Failed</a></button>
+        <button><a href='javascript:showCase(2)' style="color:#660066;">Passed</a></button>
+        <button><a href='javascript:showCase(3)' style="color:#660066;">All</a></button>
+    </p>
+    <table id='result_table'>
+        <colgroup>
+            <col align='left'/>
+            <col align='right'/>
+            <col align='right'/>
+            <col align='right'/>
+            <col align='right'/>
+            <col align='right'/>
+        </colgroup>
+        <tr id='header_row'>
+            <td>Test Group/Test case</td>
+            <td>Count</td>
+            <td>Pass</td>
+            <td>Fail</td>
+            <td>Error</td>
+            <td>View</td>
+        </tr>
+        
+        <tr class='failClass' style="font-weight:bold;color:white;">
+            <td><a href="javascript:showClassDetail('c1','1')">console.test_modifyDetailReceiver.ModifyDetailReceiver</a></td>
+            <td>1</td>
+            <td>0</td>
+            <td>1</td>
+            <td>0</td>
+            <td>
+                <button><a href="javascript:showClassDetail('c1','1')"
+                           style="color:#660066;">Detail</a></button>
+            </td>
+        </tr>
+            
+            <tr id="ft1.1" class='none'>
+                <td class='failCase'>
+                    <div class='testcase'>
+                        <a class="popup_link" onfocus='this.blur();'
+                           href="javascript:showTestDetail('div_ft1.1')">test_modifyDetailReceiver_0_TC_01: 测试获取员工接口 [with *args=('TC-01', 'P0', 'POST', '/saasOr...6618', None, None, 1, 'SUCCESS')]</a>
+                    </div>
+                </td>
+                <td colspan='5' align='center'>
+                    <div>
+                        <!--css div popup start-->
+                        <button>
+                            <a class="popup_link" onfocus='this.blur();'
+                               href="javascript:showTestDetail('div_ft1.1')" style="color:#660066;">
+                                FAIL
+                            </a></button>
+                        <div id='div_ft1.1' class="popup_window">
+                            <div style='text-align: right; color:red;cursor:pointer'>
+                                <a onfocus='this.blur();'
+                                   onclick="document.getElementById('div_ft1.1').style.display = 'none'; "
+                                   style="color:red;">
+                                    [x]</a>
+                            </div>
+                            <pre>2024-09-24 16:56:57.961291 : {"code":0,"message":"SUCCESS","time":1727168217973}
+                             
+2024-09-24 16:56:58.592460 : {"code":0,"message":"SUCCESS","time":1727168218717}
+                             
+</pre>
+                            <pre style="color: red;">Traceback (most recent call last):
+  File "/Users/edy/Downloads/interfaceTest/.venv/lib/python3.12/site-packages/parameterized/parameterized.py", line 620, in standalone_func
+    return func(*(a + p.args), **p.kwargs, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 17, in wrapper
+    return test_func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 33, in wrapper
+    raise last_exception  # 如果所有重试都失败，抛出最后一个异常
+    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 30, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 42, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/cases/console/test_modifyDetailReceiver.py", line 76, in test_modifyDetailReceiver
+    self.checkResult()
+  File "/Users/edy/Downloads/interfaceTest/cases/console/test_modifyDetailReceiver.py", line 93, in checkResult
+    self.assertEqual(code, self.expected_code, f"期望代码: {self.expected_code}, 实际代码: {code}")
+AssertionError: '0' != '1'
+- 0
++ 1
+ : 期望代码: 1, 实际代码: 0
+</pre>
+                        </div>
+                        <!--css div popup end-->
+                    </div>
+                </td>
+            </tr>
+            
+        
+
+        <tr id='total_row'>
+            <td>Total</td>
+            <td>1</td>
+            <td>0</td>
+            <td>1</td>
+            <td>0</td>
+            <td>&nbsp;</td>
+        </tr>
+    </table>
+</div>
+<br><br>
+<div id='ending'><b>Time Elapsed: </b>0:00:03.190532</div>
+</body>
+</html>

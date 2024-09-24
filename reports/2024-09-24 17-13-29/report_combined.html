@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test report</title>
+    <meta name="generator" content="HTMLTestRunner 1.1.2"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<style>
+
+body        {
+font-family: verdana, arial, helvetica, sans-serif;
+font-size: 80%;
+background-color:#ffecb3;
+}
+table       { font-size: 100%; }
+pre         {margin:5px;}
+/* -- heading ---------------------------------------------------------------------- */
+h1 {
+	font-size: 16pt;
+}
+.heading {
+    margin-top: 0ex;
+    margin-bottom: 1ex;
+    border-style:ridge;
+    color:white;
+    background-color:#999900;
+    font-weight:bold;
+}
+.heading .attribute {
+    margin-top: 1ex;
+    margin-bottom: 1ex;
+    margin-left:1ex;
+}
+.heading .description {
+    margin-top: 4ex;
+    margin-bottom: 6ex;
+}
+/* -- css div popup ------------------------------------------------------------------------ */
+a{
+text-decoration: none;
+color: white;
+font-weight: bold;
+}
+a:hover {
+    text-decoration:underline;
+}
+button{
+margin:3px;
+}
+.popup_window {
+    display: none;
+    background-color: white;
+    font-family: "Lucida Console", "Courier New", Courier, monospace;
+    text-align: left;
+    font-size: 8pt;
+    padding:10px;
+    margin:20px;
+}
+/* -- report ------------------------------------------------------------------------ */
+#show_detail_line {
+    margin-top: 3ex;
+    margin-bottom: 1ex;
+}
+#result_table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #777;
+}
+#header_row {
+    font-weight: bold;
+    color: white;
+    background-color: #777;
+}
+#result_table td {
+    border: 1px solid #777;
+    padding: 2px;
+    word-wrap: break-word;
+    max-width:150px;
+}
+#total_row  { font-weight: bold; color: white; background-color: #777; }
+.passClass  { background-color: #53c653; }
+.failClass  { background-color: #ffb380;  }
+.errorClass { background-color: #ff8080; }
+.passCase   { background-color: #53c653; }
+.failCase   { background-color: #ffb380;  }
+.errorCase  { background-color: #ff8080;  }
+.hiddenRow  { display: none; }
+.testcase   { margin-left: 2em;}
+/* -- ending ---------------------------------------------------------------------- */
+#ending {
+}
+</style>
+<script>
+output_list = Array();
+/* level - 0:Summary; 1:Failed; 2:All */
+function showCase(level) {
+    trs = document.getElementsByTagName("tr");
+    for (var i = 0; i < trs.length; i++) {
+        tr = trs[i];
+        id = tr.id;
+        if (level == 0) {
+            if (id.substr(0,2) == 'ft' || id.substr(0,2) == 'pt'){
+                tr.className = 'hiddenRow';
+            }
+        }else if (level == 1) {
+            if (id.substr(0,2) == 'ft'){
+                tr.className = '';
+            }else if (id.substr(0,2) == 'pt'){
+                tr.className = 'hiddenRow';
+            }
+        }else if (level == 2) {
+            if (id.substr(0,2) == 'pt'){
+                tr.className = '';
+            }else if (id.substr(0,2) == 'ft'){
+                tr.className = 'hiddenRow';
+            }
+        }else {
+            if ((id.substr(0,2) == 'ft') || (id.substr(0,2) == 'pt')){
+                tr.className = '';
+            }
+        }
+    }
+}
+function showClassDetail(cid, count) {
+    var id_list = Array(count);
+    var toHide = 1;
+    for (var i = 0; i < count; i++) {
+        tid0 = 't' + cid.substr(1) + '.' + (i+1);
+        tid = 'f' + tid0;
+        tr = document.getElementById(tid);
+        if (!tr) {
+            tid = 'p' + tid0;
+            tr = document.getElementById(tid);
+        }
+        id_list[i] = tid;
+        if (tr){
+            if (tr.className) {
+            toHide = 0;
+        }
+        }
+    }
+    for (var i = 0; i < count; i++) {
+        tid = id_list[i];
+        if (toHide) {
+            document.getElementById('div_'+tid).style.display = 'none'
+            document.getElementById(tid).className = 'hiddenRow';
+        }
+        else {
+            document.getElementById(tid).className = '';
+        }
+    }
+}
+function showTestDetail(div_id){
+    var details_div = document.getElementById(div_id)
+    var displayState = details_div.style.display
+    // alert(displayState)
+    if (displayState != 'block' ) {
+        displayState = 'block'
+        details_div.style.display = 'block'
+    }
+    else {
+        details_div.style.display = 'none'
+    }
+}
+</script>
+    <style>
+        
+    </style>
+    <script>
+        
+    </script>
+</head>
+<body>
+<div class='heading'>
+    <h1 style="margin-left:1ex;">Test report</h1>
+    
+    <p class='attribute'><strong>Start Time : </strong> 2024-09-24 17:13:30</p>
+    
+    <p class='attribute'><strong>Duration : </strong> 0:00:09.827409</p>
+    
+    <p class='attribute'><strong>Status : </strong> Pass 4 Failure 2 Error 1</p>
+    
+    <p class='attribute'><strong>Description : </strong> HTMLTestReport</p>
+    
+    <p class='attribute'><strong>Tested By : </strong> Unknown</p>
+    
+</div>
+<div>
+    <p id='show_detail_line'><b>Show</b>
+        <button><a href='javascript:showCase(0)' style="color:#660066;">Summary</a></button>
+        <button><a href='javascript:showCase(1)' style="color:#660066;">Failed</a></button>
+        <button><a href='javascript:showCase(2)' style="color:#660066;">Passed</a></button>
+        <button><a href='javascript:showCase(3)' style="color:#660066;">All</a></button>
+    </p>
+    <table id='result_table'>
+        <colgroup>
+            <col align='left'/>
+            <col align='right'/>
+            <col align='right'/>
+            <col align='right'/>
+            <col align='right'/>
+            <col align='right'/>
+        </colgroup>
+        <tr id='header_row'>
+            <td>Test Group/Test case</td>
+            <td>Count</td>
+            <td>Pass</td>
+            <td>Fail</td>
+            <td>Error</td>
+            <td>View</td>
+        </tr>
+        
+        <tr class='failClass' style="font-weight:bold;color:white;">
+            <td><a href="javascript:showClassDetail('c1','4')">console.test_modifyDetailReceiver.ModifyDetailReceiver</a></td>
+            <td>4</td>
+            <td>2</td>
+            <td>2</td>
+            <td>0</td>
+            <td>
+                <button><a href="javascript:showClassDetail('c1','4')"
+                           style="color:#660066;">Detail</a></button>
+            </td>
+        </tr>
+            
+            <tr id="ft1.1" class='none'>
+                <td class='failCase'>
+                    <div class='testcase'>
+                        <a class="popup_link" onfocus='this.blur();'
+                           href="javascript:showTestDetail('div_ft1.1')">test_modifyDetailReceiver_0_TC_01: 测试获取员工接口 [with *args=('TC-01', 'P0', 'POST', '/saasOr...6618', None, None, 1, 'SUCCESS')]</a>
+                    </div>
+                </td>
+                <td colspan='5' align='center'>
+                    <div>
+                        <!--css div popup start-->
+                        <button>
+                            <a class="popup_link" onfocus='this.blur();'
+                               href="javascript:showTestDetail('div_ft1.1')" style="color:#660066;">
+                                FAIL
+                            </a></button>
+                        <div id='div_ft1.1' class="popup_window">
+                            <div style='text-align: right; color:red;cursor:pointer'>
+                                <a onfocus='this.blur();'
+                                   onclick="document.getElementById('div_ft1.1').style.display = 'none'; "
+                                   style="color:red;">
+                                    [x]</a>
+                            </div>
+                            <pre>2024-09-24 17:13:31.637768 : {"code":0,"message":"SUCCESS","time":1727169211805}
+                             
+2024-09-24 17:13:32.177202 : {"code":0,"message":"SUCCESS","time":1727169212334}
+                             
+</pre>
+                            <pre style="color: red;">Traceback (most recent call last):
+  File "/Users/edy/Downloads/interfaceTest/.venv/lib/python3.12/site-packages/parameterized/parameterized.py", line 620, in standalone_func
+    return func(*(a + p.args), **p.kwargs, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 17, in wrapper
+    return test_func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 33, in wrapper
+    raise last_exception  # 如果所有重试都失败，抛出最后一个异常
+    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 30, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 42, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/cases/console/test_modifyDetailReceiver.py", line 76, in test_modifyDetailReceiver
+    self.checkResult()
+  File "/Users/edy/Downloads/interfaceTest/cases/console/test_modifyDetailReceiver.py", line 93, in checkResult
+    self.assertEqual(code, self.expected_code, f"期望代码: {self.expected_code}, 实际代码: {code}")
+AssertionError: '0' != '1'
+- 0
++ 1
+ : 期望代码: 1, 实际代码: 0
+</pre>
+                        </div>
+                        <!--css div popup end-->
+                    </div>
+                </td>
+            </tr>
+            
+            <tr id="ft1.2" class='none'>
+                <td class='failCase'>
+                    <div class='testcase'>
+                        <a class="popup_link" onfocus='this.blur();'
+                           href="javascript:showTestDetail('div_ft1.2')">test_modifyDetailReceiver_1_TC_02: 测试获取员工接口 [with *args=('TC-02', 'P1', 'POST', '/saasOr...6618', None, None, 0, 'SUCCESS')]</a>
+                    </div>
+                </td>
+                <td colspan='5' align='center'>
+                    <div>
+                        <!--css div popup start-->
+                        <button>
+                            <a class="popup_link" onfocus='this.blur();'
+                               href="javascript:showTestDetail('div_ft1.2')" style="color:#660066;">
+                                FAIL
+                            </a></button>
+                        <div id='div_ft1.2' class="popup_window">
+                            <div style='text-align: right; color:red;cursor:pointer'>
+                                <a onfocus='this.blur();'
+                                   onclick="document.getElementById('div_ft1.2').style.display = 'none'; "
+                                   style="color:red;">
+                                    [x]</a>
+                            </div>
+                            <pre>2024-09-24 17:13:33.246036 : {"code":1,"message":"不支持特殊字符！","time":1727169213410}
+                             
+2024-09-24 17:13:33.699937 : {"code":1,"message":"不支持特殊字符！","time":1727169213841}
+                             
+</pre>
+                            <pre style="color: red;">Traceback (most recent call last):
+  File "/Users/edy/Downloads/interfaceTest/.venv/lib/python3.12/site-packages/parameterized/parameterized.py", line 620, in standalone_func
+    return func(*(a + p.args), **p.kwargs, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 17, in wrapper
+    return test_func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 33, in wrapper
+    raise last_exception  # 如果所有重试都失败，抛出最后一个异常
+    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 30, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 42, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/cases/console/test_modifyDetailReceiver.py", line 76, in test_modifyDetailReceiver
+    self.checkResult()
+  File "/Users/edy/Downloads/interfaceTest/cases/console/test_modifyDetailReceiver.py", line 96, in checkResult
+    self.assertEqual(code, self.expected_code, f"期望代码: {self.expected_code}, 实际代码: {code}")
+AssertionError: '1' != '0'
+- 1
++ 0
+ : 期望代码: 0, 实际代码: 1
+</pre>
+                        </div>
+                        <!--css div popup end-->
+                    </div>
+                </td>
+            </tr>
+            
+            <tr id="pt1.3" class='hiddenRow'>
+                <td class='passCase'>
+                    <div class='testcase'>
+                        <a class="popup_link" onfocus='this.blur();'
+                           href="javascript:showTestDetail('div_pt1.3')">test_modifyDetailReceiver_2_TC_03: 测试获取员工接口 [with *args=('TC-03', 'P2', 'POST', '/saasOr...6618', None, None, 0, 'SUCCESS')]</a>
+                    </div>
+                </td>
+                <td colspan='5' align='center'>
+                    <div>
+                        <!--css div popup start-->
+                        <button>
+                            <a class="popup_link" onfocus='this.blur();'
+                               href="javascript:showTestDetail('div_pt1.3')" style="color:#660066;">
+                                PASS
+                            </a></button>
+                        <div id='div_pt1.3' class="popup_window">
+                            <div style='text-align: right; color:red;cursor:pointer'>
+                                <a onfocus='this.blur();'
+                                   onclick="document.getElementById('div_pt1.3').style.display = 'none'; "
+                                   style="color:red;">
+                                    [x]</a>
+                            </div>
+                            <pre>2024-09-24 17:13:35.403522 : {"code":0,"message":"SUCCESS","time":1727169215568}
+                             
+</pre>
+                            <pre style="color: red;"></pre>
+                        </div>
+                        <!--css div popup end-->
+                    </div>
+                </td>
+            </tr>
+            
+            <tr id="pt1.4" class='hiddenRow'>
+                <td class='passCase'>
+                    <div class='testcase'>
+                        <a class="popup_link" onfocus='this.blur();'
+                           href="javascript:showTestDetail('div_pt1.4')">test_modifyDetailReceiver_3_TC_04: 测试获取员工接口 [with *args=('TC-04', 'P3', 'POST', '/saasOr...6618', None, None, 0, 'SUCCESS')]</a>
+                    </div>
+                </td>
+                <td colspan='5' align='center'>
+                    <div>
+                        <!--css div popup start-->
+                        <button>
+                            <a class="popup_link" onfocus='this.blur();'
+                               href="javascript:showTestDetail('div_pt1.4')" style="color:#660066;">
+                                PASS
+                            </a></button>
+                        <div id='div_pt1.4' class="popup_window">
+                            <div style='text-align: right; color:red;cursor:pointer'>
+                                <a onfocus='this.blur();'
+                                   onclick="document.getElementById('div_pt1.4').style.display = 'none'; "
+                                   style="color:red;">
+                                    [x]</a>
+                            </div>
+                            <pre>2024-09-24 17:13:36.720195 : {"code":0,"message":"SUCCESS","time":1727169216869}
+                             
+</pre>
+                            <pre style="color: red;"></pre>
+                        </div>
+                        <!--css div popup end-->
+                    </div>
+                </td>
+            </tr>
+            
+        
+        <tr class='errorClass' style="font-weight:bold;color:white;">
+            <td><a href="javascript:showClassDetail('c2','1')">console.test_edit.Edit</a></td>
+            <td>1</td>
+            <td>0</td>
+            <td>0</td>
+            <td>1</td>
+            <td>
+                <button><a href="javascript:showClassDetail('c2','1')"
+                           style="color:#660066;">Detail</a></button>
+            </td>
+        </tr>
+            
+            <tr id="ft2.1" class='none'>
+                <td class='errorCase'>
+                    <div class='testcase'>
+                        <a class="popup_link" onfocus='this.blur();'
+                           href="javascript:showTestDetail('div_ft2.1')">test_edit_0_TC_01: 测试获取员工接口 [with *args=('TC-01', 'P0', 'POST', '/saasEx...\n  ]\n}', None, '0', 'success')]</a>
+                    </div>
+                </td>
+                <td colspan='5' align='center'>
+                    <div>
+                        <!--css div popup start-->
+                        <button>
+                            <a class="popup_link" onfocus='this.blur();'
+                               href="javascript:showTestDetail('div_ft2.1')" style="color:#660066;">
+                                ERROR
+                            </a></button>
+                        <div id='div_ft2.1' class="popup_window">
+                            <div style='text-align: right; color:red;cursor:pointer'>
+                                <a onfocus='this.blur();'
+                                   onclick="document.getElementById('div_ft2.1').style.display = 'none'; "
+                                   style="color:red;">
+                                    [x]</a>
+                            </div>
+                            <pre></pre>
+                            <pre style="color: red;">Traceback (most recent call last):
+  File "/Users/edy/Downloads/interfaceTest/.venv/lib/python3.12/site-packages/parameterized/parameterized.py", line 620, in standalone_func
+    return func(*(a + p.args), **p.kwargs, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 17, in wrapper
+    return test_func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 33, in wrapper
+    raise last_exception  # 如果所有重试都失败，抛出最后一个异常
+    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 30, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/caseMgmt.py", line 42, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/cases/console/test_edit.py", line 66, in test_edit
+    self.response = configHttp.send_request(path_vars=path_vars, params=self.params, data=self.data, file_name=self.file_name)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edy/Downloads/interfaceTest/common/configHttp.py", line 191, in send_request
+    self.set_data(json.loads(' '.join(data.split())))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 166 (char 165)
+</pre>
+                        </div>
+                        <!--css div popup end-->
+                    </div>
+                </td>
+            </tr>
+            
+        
+        <tr class='passClass' style="font-weight:bold;color:white;">
+            <td><a href="javascript:showClassDetail('c3','1')">console.test_orderDetailIndex.OrderDetailIndex</a></td>
+            <td>1</td>
+            <td>1</td>
+            <td>0</td>
+            <td>0</td>
+            <td>
+                <button><a href="javascript:showClassDetail('c3','1')"
+                           style="color:#660066;">Detail</a></button>
+            </td>
+        </tr>
+            
+            <tr id="pt3.1" class='hiddenRow'>
+                <td class='passCase'>
+                    <div class='testcase'>
+                        <a class="popup_link" onfocus='this.blur();'
+                           href="javascript:showTestDetail('div_pt3.1')">test_query_0_TC_01: 测试获取员工接口 [with *args=('TC-01', 'P0', 'GET', '/saasVie...'HH202409021974343', None, None)]</a>
+                    </div>
+                </td>
+                <td colspan='5' align='center'>
+                    <div>
+                        <!--css div popup start-->
+                        <button>
+                            <a class="popup_link" onfocus='this.blur();'
+                               href="javascript:showTestDetail('div_pt3.1')" style="color:#660066;">
+                                PASS
+                            </a></button>
+                        <div id='div_pt3.1' class="popup_window">
+                            <div style='text-align: right; color:red;cursor:pointer'>
+                                <a onfocus='this.blur();'
+                                   onclick="document.getElementById('div_pt3.1').style.display = 'none'; "
+                                   style="color:red;">
+                                    [x]</a>
+                            </div>
+                            <pre>2024-09-24 17:13:38.999199 : <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+                             
+                             
+                             
+                             
+                             
+                             
+                             
+                             <html lang="zh-CN">
+                             <head>
+                             <title>订单详情</title>
+                             
+                             <script src="/saas/plugin/jquery.min.js?v=20240924065136"></script>
+                             <script src="/saas/plugin/easyui/jquery.easyui.min.js?v=20240924065136"></script>
+                             <script src="/saas/plugin/easyui/locale/easyui-lang-zh_CN.js?v=20240924065136"></script>
+                             <script src="/saas/plugin/jquery/qrcode/jquery-barcode.js?v=20240924065136"></script>
+                             <script src="/saas/js/comm/utils.js?v=20240924065136"></script>
+                             <script src="/saas/js/comm/HashMap.js?v=20240924065136"></script>
+                             <script src="/saas/js/comm/Map.js?v=20240924065136"></script>
+                             <script src="/saas/js/comm/ajaxSimple.js?v=20240924065136"></script>
+                             <script src="/saas/js/comm/validatebox_extend.js?v=20240924065136"></script>
+                             
+                             <input id="mode" type="hidden" value="test">
+                             <script type="text/javascript">
+                                 var mapContextPath = new HashMap();
+                                 mapContextPath.put("contexPath", '');
+                             
+                                 $.ajaxSetup({
+                                     dataFilter(data, type) {
+                                         if (type == "json" && _isNotNull(data) && JSON.parse(data).code == 999999999) {
+                                             alert(JSON.parse(data).message);
+                                         } else if (type != "json" && data != null && typeof data == "string" && data.startsWith("<script>alert(")) {
+                                             try {
+                                                 var str = data.replace("<script>", "").replace("<\/script>", "");
+                                                 eval(str);
+                                             } catch (err) {
+                                                 return data;
+                                             }
+                                         } else {
+                                             return data;
+                                         }
+                                     }
+                                 });
+                             </script>
+                             <!-- <script>
+                             	(function() {
+                             		try{
+                             			var hostAttr = location.host.split('-')
+                             			var hm = document.createElement("script");
+                             			if(hostAttr.length === 2){
+                             				hm.src = "//"+ hostAttr[0] +"-data-security.edianzu.cn/fed-encryptor-sdk/encryptor.sdk.umd.js?v=20240924065136";
+                             			}else{
+                             				hm.src = "//data-security.edianzu.cn/fed-encryptor-sdk/encryptor.sdk.umd.js?v=20240924065136";
+                             			}
+                             			var s = document.getElementsByTagName("head")[0];
+                             			s.appendChild(hm);
+                             			hm.onload = function(){
+                             				if (window.EncryptorController) {
+                             					window.EncryptorController.analysisObserver()
+                             				}
+                             			}
+                             		}catch(ex){
+                             
+                             		}
+                             	})();
+                             </script> -->
+                             
+                             
+                             <meta name="viewport"
+                                   content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=2.0,user-scalable=no"/>
+                             <meta name="apple-mobile-web-app-capable" content="yes"/>
+                             <meta name="apple-mobile-web-app-status-bar-style" content="black"/>
+                             <meta http-equiv="pragma" content="no-cache">
+                             <meta http-equiv="cache-control" content="no-cache">
+                             <meta http-equiv="expires" content="0">
+                             <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+                             <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible">
+                             <meta name="keywords" content="首页" />
+                             <meta name="description" content="首页" />
+                             
+<style>
+
+body        {
+font-family: verdana, arial, helvetica, sans-serif;
+font-size: 80%;
+background-color:#ffecb3;
+}
+table       { font-size: 100%; }
+pre         {margin:5px;}
+/* -- heading ---------------------------------------------------------------------- */
+h1 {
+	font-size: 16pt;
+}
+.heading {
+    margin-top: 0ex;
+    margin-bottom: 1ex;
+    border-style:ridge;
+    color:white;
+    background-color:#999900;
+    font-weight:bold;
+}
+.heading .attribute {
+    margin-top: 1ex;
+    margin-bottom: 1ex;
+    margin-left:1ex;
+}
+.heading .description {
+    margin-top: 4ex;
+    margin-bottom: 6ex;
+}
+/* -- css div popup ------------------------------------------------------------------------ */
+a{
+text-decoration: none;
+color: white;
+font-weight: bold;
+}
+a:hover {
+    text-decoration:underline;
+}
+button{
+margin:3px;
+}
+.popup_window {
+    display: none;
+    background-color: white;
+    font-family: "Lucida Console", "Courier New", Courier, monospace;
+    text-align: left;
+    font-size: 8pt;
+    padding:10px;
+    margin:20px;
+}
+/* -- report ------------------------------------------------------------------------ */
+#show_detail_line {
+    margin-top: 3ex;
+    margin-bottom: 1ex;
+}
+#result_table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #777;
+}
+#header_row {
+    font-weight: bold;
+    color: white;
+    background-color: #777;
+}
+#result_table td {
+    border: 1px solid #777;
+    padding: 2px;
+    word-wrap: break-word;
+    max-width:150px;
+}
+#total_row  { font-weight: bold; color: white; background-color: #777; }
+.passClass  { background-color: #53c653; }
+.failClass  { background-color: #ffb380;  }
+.errorClass { background-color: #ff8080; }
+.passCase   { background-color: #53c653; }
+.failCase   { background-color: #ffb380;  }
+.errorCase  { background-color: #ff8080;  }
+.hiddenRow  { display: none; }
+.testcase   { margin-left: 2em;}
+/* -- ending ---------------------------------------------------------------------- */
+#ending {
+}
+</style>
+                                   href="/saas/plugin/easyui/themes/default/easyui.css?v=20240924065136"/>
+<style>
+
+body        {
+font-family: verdana, arial, helvetica, sans-serif;
+font-size: 80%;
+background-color:#ffecb3;
+}
+table       { font-size: 100%; }
+pre         {margin:5px;}
+/* -- heading ---------------------------------------------------------------------- */
+h1 {
+	font-size: 16pt;
+}
+.heading {
+    margin-top: 0ex;
+    margin-bottom: 1ex;
+    border-style:ridge;
+    color:white;
+    background-color:#999900;
+    font-weight:bold;
+}
+.heading .attribute {
+    margin-top: 1ex;
+    margin-bottom: 1ex;
+    margin-left:1ex;
+}
+.heading .description {
+    margin-top: 4ex;
+    margin-bottom: 6ex;
+}
+/* -- css div popup ------------------------------------------------------------------------ */
+a{
+text-decoration: none;
+color: white;
+font-weight: bold;
+}
+a:hover {
+    text-decoration:underline;
+}
+button{
+margin:3px;
+}
+.popup_window {
+    display: none;
+    background-color: white;
+    font-family: "Lucida Console", "Courier New", Courier, monospace;
+    text-align: left;
+    font-size: 8pt;
+    padding:10px;
+    margin:20px;
+}
+/* -- report ------------------------------------------------------------------------ */
+#show_detail_line {
+    margin-top: 3ex;
+    margin-bottom: 1ex;
+}
+#result_table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #777;
+}
+#header_row {
+    font-weight: bold;
+    color: white;
+    background-color: #777;
+}
+#result_table td {
+    border: 1px solid #777;
+    padding: 2px;
+    word-wrap: break-word;
+    max-width:150px;
+}
+#total_row  { font-weight: bold; color: white; background-color: #777; }
+.passClass  { background-color: #53c653; }
+.failClass  { background-color: #ffb380;  }
+.errorClass { background-color: #ff8080; }
+.passCase   { background-color: #53c653; }
+.failCase   { background-color: #ffb380;  }
+.errorCase  { background-color: #ff8080;  }
+.hiddenRow  { display: none; }
+.testcase   { margin-left: 2em;}
+/* -- ending ---------------------------------------------------------------------- */
+#ending {
+}
+</style>
+                             
+                             
+                             </head>
+                             <body>
+<style>
+
+body        {
+font-family: verdana, arial, helvetica, sans-serif;
+font-size: 80%;
+background-color:#ffecb3;
+}
+table       { font-size: 100%; }
+pre         {margin:5px;}
+/* -- heading ---------------------------------------------------------------------- */
+h1 {
+	font-size: 16pt;
+}
+.heading {
+    margin-top: 0ex;
+    margin-bottom: 1ex;
+    border-style:ridge;
+    color:white;
+    background-color:#999900;
+    font-weight:bold;
+}
+.heading .attribute {
+    margin-top: 1ex;
+    margin-bottom: 1ex;
+    margin-left:1ex;
+}
+.heading .description {
+    margin-top: 4ex;
+    margin-bottom: 6ex;
+}
+/* -- css div popup ------------------------------------------------------------------------ */
+a{
+text-decoration: none;
+color: white;
+font-weight: bold;
+}
+a:hover {
+    text-decoration:underline;
+}
+button{
+margin:3px;
+}
+.popup_window {
+    display: none;
+    background-color: white;
+    font-family: "Lucida Console", "Courier New", Courier, monospace;
+    text-align: left;
+    font-size: 8pt;
+    padding:10px;
+    margin:20px;
+}
+/* -- report ------------------------------------------------------------------------ */
+#show_detail_line {
+    margin-top: 3ex;
+    margin-bottom: 1ex;
+}
+#result_table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #777;
+}
+#header_row {
+    font-weight: bold;
+    color: white;
+    background-color: #777;
+}
+#result_table td {
+    border: 1px solid #777;
+    padding: 2px;
+    word-wrap: break-word;
+    max-width:150px;
+}
+#total_row  { font-weight: bold; color: white; background-color: #777; }
+.passClass  { background-color: #53c653; }
+.failClass  { background-color: #ffb380;  }
+.errorClass { background-color: #ff8080; }
+.passCase   { background-color: #53c653; }
+.failCase   { background-color: #ffb380;  }
+.errorCase  { background-color: #ff8080;  }
+.hiddenRow  { display: none; }
+.testcase   { margin-left: 2em;}
+/* -- ending ---------------------------------------------------------------------- */
+#ending {
+}
+</style>
+<style>
+
+body        {
+font-family: verdana, arial, helvetica, sans-serif;
+font-size: 80%;
+background-color:#ffecb3;
+}
+table       { font-size: 100%; }
+pre         {margin:5px;}
+/* -- heading ---------------------------------------------------------------------- */
+h1 {
+	font-size: 16pt;
+}
+.heading {
+    margin-top: 0ex;
+    margin-bottom: 1ex;
+    border-style:ridge;
+    color:white;
+    background-color:#999900;
+    font-weight:bold;
+}
+.heading .attribute {
+    margin-top: 1ex;
+    margin-bottom: 1ex;
+    margin-left:1ex;
+}
+.heading .description {
+    margin-top: 4ex;
+    margin-bottom: 6ex;
+}
+/* -- css div popup ------------------------------------------------------------------------ */
+a{
+text-decoration: none;
+color: white;
+font-weight: bold;
+}
+a:hover {
+    text-decoration:underline;
+}
+button{
+margin:3px;
+}
+.popup_window {
+    display: none;
+    background-color: white;
+    font-family: "Lucida Console", "Courier New", Courier, monospace;
+    text-align: left;
+    font-size: 8pt;
+    padding:10px;
+    margin:20px;
+}
+/* -- report ------------------------------------------------------------------------ */
+#show_detail_line {
+    margin-top: 3ex;
+    margin-bottom: 1ex;
+}
+#result_table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #777;
+}
+#header_row {
+    font-weight: bold;
+    color: white;
+    background-color: #777;
+}
+#result_table td {
+    border: 1px solid #777;
+    padding: 2px;
+    word-wrap: break-word;
+    max-width:150px;
+}
+#total_row  { font-weight: bold; color: white; background-color: #777; }
+.passClass  { background-color: #53c653; }
+.failClass  { background-color: #ffb380;  }
+.errorClass { background-color: #ff8080; }
+.passCase   { background-color: #53c653; }
+.failCase   { background-color: #ffb380;  }
+.errorCase  { background-color: #ff8080;  }
+.hiddenRow  { display: none; }
+.testcase   { margin-left: 2em;}
+/* -- ending ---------------------------------------------------------------------- */
+#ending {
+}
+</style>
+                             	<script type="text/javascript" src="/saas/js/order/order_details.js?v=20240924065136"></script>
+                             
+                             	<input type="hidden" id="order_detail_orderid" value="1765983" />
+                             	<div id="order_detailDIV">
+                             		<div class="top">
+                             			<ul class="top_dind">
+                             				<li>
+                             					2024-09-02  19:08:33
+                             				</li>
+                             				<li>订单号：HH202409021974343</li>
+                             				<li>
+                             					<span>
+                             							杨芳芳测试公司001
+                             					</span>（已审核）
+                             				</li>
+                             			</ul>
+                             			<div class="top_tab">
+                             				<h6>---订单信息---</h6>
+                             				<ul class="top_btn">
+                             					<a href="javascript:void(0)">
+                             						<li class="on" tabId="order_orderInfo">订单信息</li>
+                             					</a>
+                             					<a href="javascript:void(0)">
+                             						<li tabId="order_orderTrace">订单跟踪</li>
+                             					</a>
+                             					<a href="javascript:void(0)">
+                             						<li tabId="order_expressTrace">快递跟踪</li>
+                             					</a>
+                             				</ul>
+                             			</div>
+                             		</div>
+                             
+                             		<!-- 订单信息 -->
+                             		<div class="cont_cont cont_cont1" id="order_orderInfo">
+                             			<table id="tb">
+                             				<tr>
+                             					<td class="td_first">
+                             						<i class="first_i2">订单号：</i>
+                             					</td>
+                             					<td>HH202409021974343</td>
+                             				</tr>
+                             				<tr>
+                             					<td class="td_first">
+                             						<i class="first_i2">用户名：</i>
+                             					</td>
+                             					<td>
+                             						<span>
+                             								18798766618
+                             						</span>
+                             					</td>
+                             				</tr>
+                             				<tr>
+                             					<td class="td_first">
+                             						<i>下单时间：</i>
+                             					</td>
+                             					<td>
+                             						2024-09-02  19:08:33
+                             					</td>
+                             				</tr>
+                             				<tr>
+                             					<td class="td_first">
+                             						<i class="first_i2">收货人：</i>
+                             					</td>
+                             					<td>
+                             						<span>
+                             								匹配网管地址&nbsp;&nbsp;
+                             						</span>
+                             
+                             						<span>
+                             							18798766618
+                             						</span>
+                             					</td>
+                             				</tr>
+                             				<tr>
+                             					<td class="td_first">
+                             						<i>收货地址：</i>
+                             					</td>
+                             					<td id="order_detail_receiverAddress">
+                             						<span>
+                             								北京 北京市 海淀区 易点云大厦&nbsp;&nbsp;
+                             						</span>
+                             						
+                             							<a href="javascript:void(0)" onclick="loadModifyReceiverAddress(1765983,8,'订单管理详情')">修改</a>
+                             						
+                             					</td>
+                             				</tr>
+                             				<tr>
+                             					<td class="td_first">
+                             						<i>支付方式：</i>
+                             					</td>
+                             					<td>
+                             						
+                             						货到付款
+                             					</td>
+                             				</tr>
+                             				<tr>
+                             					<td class="td_first">
+                             						<i>
+                             							售后备注：
+                             							
+                             						</i>
+                             					</td>
+                             					<td></td>
+                             				</tr>
+                             				<tr>
+                             					<td class="td_first">
+                             						<i>客服备注：</i>
+                             					</td>
+                             					<td></td>
+                             				</tr>
+                             				<tr>
+                             					<td class="td_first">
+                             						<i>订单组备注：</i>
+                             					</td>
+                             					<td></td>
+                             				</tr>
+                             				
+                             				<tr>
+                             					<td class="td_first">
+                             						<i>销售：</i>
+                             					</td>
+                             					<td>
+                             						【电销】火玉&nbsp;&nbsp;
+                             						
+                             					</td>
+                             				</tr>
+                             				<tr>
+                             					<td class="td_first">
+                             						<i>客服：</i>
+                             					</td>
+                             					<td>
+                             						李彦昊
+                             					</td>
+                             				</tr>
+                             				<tr>
+                             					<td class="td_first">
+                             						<i>客户成功：</i>
+                             					</td>
+                             					<td>
+                             						杨芳芳
+                             					</td>
+                             				</tr>
+                             				<tr>
+                             					<td class="td_first">
+                             						<i class="first_i2" style="margin-left: 84px;">租期：</i>
+                             					</td>
+                             					<td>
+                             						<!-- 多个租赁方式显示简称 -->
+                             						
+                             
+                             						<!-- 单个租赁方式显示完全 -->
+                             						
+                             							
+                             								
+                             									
+                             										随租随还
+                             									
+                             									
+                             									
+                             									
+                             									
+                             									
+                             								
+                             								
+                             								
+                             									[36]
+                             								
+                             							
+                             						
+                             
+                             						
+                             						&nbsp;&nbsp;
+                             						<input type="hidden" id="orderDetail_rentDetail_h" value="com.edianzu.erp.procurement.model.vo.OrderVo@36cd06cb">
+                             						<span id="orderDetail_rentDetail"></span>
+                             						<span id="rentDateSpan"> 2024-09-03~2024-10-03&nbsp;&nbsp; </span>
+                             						<a href="javascript:void(0)" onclick="$('.rentDatebox').show();">调整</a>
+                             						<span style="color:red">没有销售授权，请不要私自修改起租日</span>
+                             					</td>
+                             				</tr>
+                             				
+                             				
+                             				<tr>
+                             					<td class="td_first">
+                             						<i>虚拟订单：</i>
+                             					</td>
+                             					<td>
+                             						否
+                             						
+                             					</td>
+                             				</tr>
+                             
+                             				<tr>
+                             					<td class="td_first">
+                             						<i>虚拟订单原因：</i>
+                             					</td>
+                             					<td>
+                             						
+                             					</td>
+                             				</tr>
+                             				<tr>
+                             					<td class="td_first">
+                             						<i>虚拟回收订单：</i>
+                             					</td>
+                             					<td>
+                             						
+                             					</td>
+                             				</tr>
+                             			</table>
+                             		</div>
+                             
+                             		<!-- 订单跟踪 -->
+                             		<div class="cont_cont cont_cont2" id="order_orderTrace">
+                             			<table>
+                             				<tr>
+                             					<th>操作时间</th>
+                             					<th>处理信息</th>
+                             					<th>操作人</th>
+                             				</tr>
+                             
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:02:29
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:06:32
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:38:00
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:38:36
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:45:44
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:45:45
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:45:45
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:45:46
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:48:32
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:48:33
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:48:35
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:48:37
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:55:58
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:56:00
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:56:01
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:56:02
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:56:47
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:56:48
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:56:48
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:56:50
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:56:51
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:57:48
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:57:49
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:57:50
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:57:51
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  15:57:52
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  16:01:02
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  16:01:03
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  16:01:04
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  16:01:05
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  16:01:07
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  16:03:37
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  16:03:37
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  16:50:57
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  16:50:58
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  16:51:44
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  16:51:46
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  16:56:57
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  16:56:58
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  16:58:02
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  16:58:03
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  16:58:04
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  16:58:06
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  16:58:50
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  16:58:51
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  16:58:54
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  16:58:56
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  17:07:48
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  17:07:48
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  17:07:52
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  17:07:53
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  17:13:31
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  17:13:32
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  17:13:35
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             					<tr>
+                             						<th>
+                             							2024-09-24  17:13:36
+                             						</th>
+                             						<th>
+                             							更改客服备注：（变更收货地址）
+                             						</th>
+                             						<th>（wuyue）</th>
+                             					</tr>
+                             				
+                             			</table>
+                             		</div>
+                             
+                             		<!-- 快递跟踪 -->
+                             		<div class="cont_cont cont_cont5" id="order_expressTrace" style="border-bottom: 0px">
+                             			<span style="float: left;">快递单号：</span>
+                             			
+                             			<div class="expressTraceClass" style="padding-top: 10px">
+                             				
+                             				
+                             					<table style="margin-bottom: 6px">
+                             						
+                             					</table>
+                             				</div>
+                             
+                             				<div id="order_expressTrace_detail_list"></div>
+                             			</div>
+                             
+                             			<div class="mengban mengban1">
+                             				<div class="mengban_div">
+                             					<h6 class="mengban_biaotou">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;操作：修改收货地址</h6>
+                             					原地址：北京 北京市 海淀区 易点云大厦
+                             					<br/>
+                             					输入新地址：
+                             					<br/>
+                             
+                             					<form id="dizhiform" style="margin-left: 26px;" method="post">
+                             						<table>
+                             							<tr>
+                             								<td>收货人：</td>
+                             								<td>
+                             									<input type="text" id="order_detail_receiverName" name="receiverName"
+                             										   value="匹配网管地址"/>
+                             								</td>
+                             							</tr>
+                             
+                             							<tr>
+                             								<td>地&nbsp;&nbsp;&nbsp;&nbsp;址：</td>
+                             								<td id="firstAdd">
+                             									<select id="order_detail_province" name="province" style="width: 70px;">
+                             										<option value="">请选择</option>
+                             									</select>
+                             									<select id="order_detail_city" name="City" style="width: 90px;">
+                             										<option value="">请选择</option>
+                             									</select>
+                             									<select id="order_detail_county" name="county" style="width: 100px;">
+                             										<option value="">请选择</option>
+                             									</select>
+                             									<input type="text" id="order_detail_receiverAddressNum" name="receiverAddress"
+                             										   style="width: 220px;"/>
+                             								</td>
+                             							</tr>
+                             
+                             							<tr>
+                             								<td>电&nbsp;&nbsp;&nbsp;&nbsp;话：</td>
+                             								<td>
+                             									<input type="text" id="order_detail_receiverTel" name="receiverTel"
+                             										   value="18798766618"/>
+                             								</td>
+                             							</tr>
+                             							<tr>
+                             								<td>
+                             									<p>
+                             										<input type="button" value="确定" class="queding" onclick="modifyAddress()"/>
+                             										<input type="button" value="取消" class="quxiao"/>
+                             									</p>
+                             								</td>
+                             							</tr>
+                             						</table>
+                             					</form>
+                             				</div>
+                             			</div>
+                             
+                             			<div class="mengban mengban2">
+                             				<div class="mengban_div">
+                             					<ul class="ipt_div">
+                             						<li>
+                             							<input type="radio" name="radio" value="0">
+                             							不限
+                             						</li>
+                             						<li>
+                             							<input type="radio" name="radio" value="1"/>
+                             							低
+                             						</li>
+                             						<li>
+                             							<input type="radio" name="radio" value="2"/>
+                             							普通
+                             						</li>
+                             						<li>
+                             							<input type="radio" name="radio" value="3"/>
+                             							高
+                             						</li>
+                             						<li>
+                             							<input type="radio" name="radio" value="4"/>
+                             							加急
+                             						</li>
+                             					</ul>
+                             					<p>
+                             						<input type="button" value="确定" class="queding" onclick="adjustmentPriority()"/>
+                             						<input type="button" value="取消" class="quxiao"/>
+                             					</p>
+                             				</div>
+                             			</div>
+                             			<div class="mengban rentDatebox" style="display: none;">
+                             				<div class="mengban_div" style="text-align: center; width: 250px; height: 300px;">
+                             					<div id="rentDateBox" class="easyui-calendar" style="width: 250px; height: 250px;"></div>
+                             					<p>
+                             						<input type="button" value="确定" class="queding"
+                             							   onclick="submitRentDate('2024-09-03', '1')"/>
+                             						<input type="button" value="取消" class="quxiao" onclick="$('.rentDatebox').hide();"/>
+                             					</p>
+                             				</div>
+                             			</div>
+                             		</div>
+                             	</div>
+                             </body>
+                             </html>
+                             
+</pre>
+                            <pre style="color: red;"></pre>
+                        </div>
+                        <!--css div popup end-->
+                    </div>
+                </td>
+            </tr>
+            
+        
+        <tr class='passClass' style="font-weight:bold;color:white;">
+            <td><a href="javascript:showClassDetail('c4','1')">console.test_query.Query</a></td>
+            <td>1</td>
+            <td>1</td>
+            <td>0</td>
+            <td>0</td>
+            <td>
+                <button><a href="javascript:showClassDetail('c4','1')"
+                           style="color:#660066;">Detail</a></button>
+            </td>
+        </tr>
+            
+            <tr id="pt4.1" class='hiddenRow'>
+                <td class='passCase'>
+                    <div class='testcase'>
+                        <a class="popup_link" onfocus='this.blur();'
+                           href="javascript:showTestDetail('div_pt4.1')">test_query_0_TC_01: 测试获取员工接口 [with *args=('TC-01', 'P0', 'POST', '/saasEx...gId":71}', None, '0', 'success')]</a>
+                    </div>
+                </td>
+                <td colspan='5' align='center'>
+                    <div>
+                        <!--css div popup start-->
+                        <button>
+                            <a class="popup_link" onfocus='this.blur();'
+                               href="javascript:showTestDetail('div_pt4.1')" style="color:#660066;">
+                                PASS
+                            </a></button>
+                        <div id='div_pt4.1' class="popup_window">
+                            <div style='text-align: right; color:red;cursor:pointer'>
+                                <a onfocus='this.blur();'
+                                   onclick="document.getElementById('div_pt4.1').style.display = 'none'; "
+                                   style="color:red;">
+                                    [x]</a>
+                            </div>
+                            <pre>2024-09-24 17:13:40.392200 : {"code":0,"data":{"endRow":10,"firstPage":1,"hasNextPage":true,"hasPreviousPage":false,"isFirstPage":false,"isLastPage":false,"lastPage":0,"list":[{"destinationCityId":17,"destinationCityName":"北京市","destinationProvinceId":2,"destinationProvinceName":"北京","expressFeeConfigId":71,"firstWeight":1.0,"firstWeightFee":12.0,"id":1455,"minFee":12.0,"secondWeightRangeDTOList":[{"canEqEnd":true,"canEqStart":false,"end":10.0,"price":2.7,"priceStr":"2.7","start":1.0},{"canEqEnd":true,"canEqStart":false,"end":20.0,"price":2.7,"priceStr":"2.7","start":10.0},{"canEqEnd":true,"canEqStart":false,"end":-1.0,"price":2.5,"priceStr":"2.5","start":20.0}],"sendCityId":17,"sendCityName":"北京市","sendProvinceId":2,"sendProvinceName":"北京"},{"destinationCityId":109,"destinationCityName":"邯郸市","destinationProvinceId":9,"destinationProvinceName":"河北","expressFeeConfigId":71,"firstWeight":1.0,"firstWeightFee":12.0,"id":1456,"minFee":12.0,"secondWeightRangeDTOList":[{"canEqEnd":true,"canEqStart":false,"end":10.0,"price":2.3,"priceStr":"2.3","start":1.0},{"canEqEnd":true,"canEqStart":false,"end":20.0,"price":2.0,"priceStr":"2","start":10.0},{"canEqEnd":true,"canEqStart":false,"end":-1.0,"price":2.0,"priceStr":"2","start":20.0}],"sendCityId":17,"sendCityName":"北京市","sendProvinceId":2,"sendProvinceName":"北京"},{"destinationCityId":104,"destinationCityName":"石家庄市","destinationProvinceId":9,"destinationProvinceName":"河北","expressFeeConfigId":71,"firstWeight":1.0,"firstWeightFee":12.0,"id":1457,"minFee":12.0,"secondWeightRangeDTOList":[{"canEqEnd":true,"canEqStart":false,"end":10.0,"price":2.3,"priceStr":"2.3","start":1.0},{"canEqEnd":true,"canEqStart":false,"end":20.0,"price":2.0,"priceStr":"2","start":10.0},{"canEqEnd":true,"canEqStart":false,"end":-1.0,"price":1.8,"priceStr":"1.8","start":20.0}],"sendCityId":17,"sendCityName":"北京市","sendProvinceId":2,"sendProvinceName":"北京"},{"destinationCityId":112,"destinationCityName":"保定市","destinationProvinceId":9,"destinationProvinceName":"河北","expressFeeConfigId":71,"firstWeight":1.0,"firstWeightFee":12.0,"id":1458,"minFee":12.0,"secondWeightRangeDTOList":[{"canEqEnd":true,"canEqStart":false,"end":10.0,"price":2.3,"priceStr":"2.3","start":1.0},{"canEqEnd":true,"canEqStart":false,"end":20.0,"price":2.0,"priceStr":"2","start":10.0},{"canEqEnd":true,"canEqStart":false,"end":-1.0,"price":2.0,"priceStr":"2","start":20.0}],"sendCityId":17,"sendCityName":"北京市","sendProvinceId":2,"sendProvinceName":"北京"},{"destinationCityId":111,"destinationCityName":"张家口市","destinationProvinceId":9,"destinationProvinceName":"河北","expressFeeConfigId":71,"firstWeight":1.0,"firstWeightFee":12.0,"id":1459,"minFee":12.0,"secondWeightRangeDTOList":[{"canEqEnd":true,"canEqStart":false,"end":10.0,"price":2.3,"priceStr":"2.3","start":1.0},{"canEqEnd":true,"canEqStart":false,"end":20.0,"price":2.0,"priceStr":"2","start":10.0},{"canEqEnd":true,"canEqStart":false,"end":-1.0,"price":2.0,"priceStr":"2","start":20.0}],"sendCityId":17,"sendCityName":"北京市","sendProvinceId":2,"sendProvinceName":"北京"},{"destinationCityId":110,"destinationCityName":"承德市","destinationProvinceId":9,"destinationProvinceName":"河北","expressFeeConfigId":71,"firstWeight":1.0,"firstWeightFee":14.0,"id":1460,"minFee":14.0,"secondWeightRangeDTOList":[{"canEqEnd":true,"canEqStart":false,"end":10.0,"price":2.1,"priceStr":"2.1","start":1.0},{"canEqEnd":true,"canEqStart":false,"end":20.0,"price":2.0,"priceStr":"2","start":10.0},{"canEqEnd":true,"canEqStart":false,"end":-1.0,"price":2.0,"priceStr":"2","start":20.0}],"sendCityId":17,"sendCityName":"北京市","sendProvinceId":2,"sendProvinceName":"北京"},{"destinationCityId":107,"destinationCityName":"唐山市","destinationProvinceId":9,"destinationProvinceName":"河北","expressFeeConfigId":71,"firstWeight":1.0,"firstWeightFee":12.0,"id":1461,"minFee":12.0,"secondWeightRangeDTOList":[{"canEqEnd":true,"canEqStart":false,"end":10.0,"price":2.3,"priceStr":"2.3","start":1.0},{"canEqEnd":true,"canEqStart":false,"end":20.0,"price":2.0,"priceStr":"2","start":10.0},{"canEqEnd":true,"canEqStart":false,"end":-1.0,"price":2.0,"priceStr":"2","start":20.0}],"sendCityId":17,"sendCityName":"北京市","sendProvinceId":2,"sendProvinceName":"北京"},{"destinationCityId":103,"destinationCityName":"廊坊市","destinationProvinceId":9,"destinationProvinceName":"河北","expressFeeConfigId":71,"firstWeight":1.0,"firstWeightFee":12.0,"id":1462,"minFee":12.0,"secondWeightRangeDTOList":[{"canEqEnd":true,"canEqStart":false,"end":10.0,"price":2.3,"priceStr":"2.3","start":1.0},{"canEqEnd":true,"canEqStart":false,"end":20.0,"price":2.0,"priceStr":"2","start":10.0},{"canEqEnd":true,"canEqStart":false,"end":-1.0,"price":1.8,"priceStr":"1.8","start":20.0}],"sendCityId":17,"sendCityName":"北京市","sendProvinceId":2,"sendProvinceName":"北京"},{"destinationCityId":102,"destinationCityName":"沧州市","destinationProvinceId":9,"destinationProvinceName":"河北","expressFeeConfigId":71,"firstWeight":1.0,"firstWeightFee":12.0,"id":1463,"minFee":12.0,"secondWeightRangeDTOList":[{"canEqEnd":true,"canEqStart":false,"end":10.0,"price":2.3,"priceStr":"2.3","start":1.0},{"canEqEnd":true,"canEqStart":false,"end":20.0,"price":2.0,"priceStr":"2","start":10.0},{"canEqEnd":true,"canEqStart":false,"end":-1.0,"price":2.0,"priceStr":"2","start":20.0}],"sendCityId":17,"sendCityName":"北京市","sendProvinceId":2,"sendProvinceName":"北京"},{"destinationCityId":106,"destinationCityName":"衡水市","destinationProvinceId":9,"destinationProvinceName":"河北","expressFeeConfigId":71,"firstWeight":1.0,"firstWeightFee":14.0,"id":1464,"minFee":14.0,"secondWeightRangeDTOList":[{"canEqEnd":true,"canEqStart":false,"end":10.0,"price":2.4,"priceStr":"2.4","start":1.0},{"canEqEnd":true,"canEqStart":false,"end":20.0,"price":2.0,"priceStr":"2","start":10.0},{"canEqEnd":true,"canEqStart":false,"end":-1.0,"price":2.0,"priceStr":"2","start":20.0}],"sendCityId":17,"sendCityName":"北京市","sendProvinceId":2,"sendProvinceName":"北京"}],"navigatePages":8,"navigatepageNums":[1,2,3,4,5,6,7,8],"nextPage":2,"pageNum":1,"pageSize":10,"pages":339,"prePage":0,"size":10,"startRow":1,"total":3390},"message":"success","time":1727169220422}
+                             
+</pre>
+                            <pre style="color: red;"></pre>
+                        </div>
+                        <!--css div popup end-->
+                    </div>
+                </td>
+            </tr>
+            
+        
+
+        <tr id='total_row'>
+            <td>Total</td>
+            <td>7</td>
+            <td>4</td>
+            <td>2</td>
+            <td>1</td>
+            <td>&nbsp;</td>
+        </tr>
+    </table>
+</div>
+<br><br>
+<div id='ending'><b>Time Elapsed: </b>0:00:09.827409</div>
+</body>
+</html>
