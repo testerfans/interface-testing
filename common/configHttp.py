@@ -54,13 +54,14 @@ class ConfigHttp:
         else:
             self.url = admin_scheme +'://'+admin_host+'/'+ uri
 
-    def set_headers(self, header):
+    def set_headers(self, headers):
         """
         set headers
         :param header:
         :return:
         """
-        self.headers = header
+        # 判断content-type是否为空，为空则不设置
+        self.headers = headers
 
     def set_params(self, param):
         """
@@ -91,8 +92,8 @@ class ConfigHttp:
             # 检查文件是否存在
             if os.path.exists(file_path):
                 # 使用 with 语句确保文件被正确关闭
-                with open(file_path, 'rb') as file:
-                    self.files = {'file': file}
+                # with open(file_path, 'rb') as file:
+                self.files = [('file', (filename, open(file_path, 'rb')))]
             else:
                 print(f"File {filename} does not exist at {file_path}")
         else:
@@ -168,9 +169,13 @@ class ConfigHttp:
         """
         GET请求支持构建路径参数数据：url = https://api.example.com/user/{user_id}/order/{order_id} path_vars = {"user_id": 123, "order_id": 456}
         """
-        if params != 'None':
+        content_type = ''
+        request_method = ''
+
+        if params != 'None' and params != '':
             self.set_params(params)
-        if data != 'None':
+
+        if data != 'None' and data != '':
             self.set_data(data)
 
         # 判断url是否包含路径参数, 有则替换
@@ -178,12 +183,17 @@ class ConfigHttp:
             self.url = self.url.format(**path_vars)
 
         # 如果请求有文件上传，则设置文件上传参数
-        if file_name != 'None':
+        if file_name != 'None' and file_name != '':
             self.set_files(file_name)
+            # self.headers = {'Cookie': self.headers['Cookie']}
 
-        request_method = self.method.lower()
-        content_type = str(self.headers['Content-Type']).lower()
-        response = None
+        if self.headers['Content-Type'] == '' or self.headers['Content-Type'] is None:
+            self.headers = {'Cookie': self.headers['Cookie']}
+        else:
+            content_type = str(self.headers['Content-Type']).lower()
+
+        if self.method != '' and self.method is not None:
+            request_method = self.method.lower()
 
         # 判断请求方法如果是post，且content_type为json，则调用post_json方法
         if request_method == 'post' and 'application/json' in content_type:
@@ -197,7 +207,8 @@ class ConfigHttp:
             response = self.post_form()
 
         # 判断请求方法如果是post，且content_type为multipart/form-data，则调用post_file方法
-        elif request_method == 'post' and 'multipart/form-data' in content_type:
+        # elif request_method == 'post' and 'multipart/form-data' in content_type:
+        elif request_method == 'post' and file_name != 'None' and content_type == '':
             response = self.post_file()
 
         # 判断请求方法如果是post，则调用post方法

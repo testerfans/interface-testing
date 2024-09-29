@@ -61,7 +61,9 @@ class Import(unittest.TestCase):
 
         # 第三步：设置请求头
         content_type = self.content_type
+
         header = {"Content-Type": content_type, "Cookie": self.cookies}
+
         configHttp.set_headers(header)
 
         # 第四步：发送请求,使用指定的参数发送请求,如果要发送带路径参数的请求，需要传入path_vars参数
