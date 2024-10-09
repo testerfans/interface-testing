@@ -13,7 +13,7 @@ class Log:
         self.pro_dir = readConfig.proDir
         self.report_path = report.get_report_path()
         config = readConfig.ReadConfig()  # 实例化 ReadConfig
-        self.log_enabled = str(config.get_log_on_off()).lower() == 'on'  # 从配置获取日志开关
+        self.log_enabled = str(config.get_log_on_off()).lower()  # 从配置获取日志开关
         self.logger = self._setup_logger() if self.log_enabled else None
 
     def _setup_logger(self):
@@ -33,7 +33,6 @@ class Log:
             # 返回一个空的logger，避免AttributeError
             return self._create_noop_logger()
 
-
     def _create_noop_logger(self):
         """创建一个不执行任何操作的logger"""
         class NoOpLogger:
@@ -46,19 +45,19 @@ class Log:
         return NoOpLogger()
 
     def build_start_line(self, case_no: str):
-        """Log the start of a test case."""
+        """Log the start of a test cases."""
         if self.log_enabled:
-            self.logger.info(f"-------- {case_no} START --------")
+            self.logger.info(f"{case_no} 开始")
 
     def build_end_line(self, case_no: str):
-        """Log the end of a test case."""
+        """Log the end of a test cases."""
         if self.log_enabled:
-            self.logger.info(f"-------- {case_no} END --------")
+            self.logger.info(f"{case_no} 结束")
 
-    def build_case_line(self, case_name: str, code: str, msg: str):
-        """Log a test case result."""
+    def build_case_line(self, case_name: str, status: str, duration: float):
+        """Log a test cases result."""
         if self.log_enabled:
-            self.logger.info(f"{case_name} - Code: {code} - Msg: {msg}")
+            self.logger.info(f"{case_name} {status} {duration:.2f} 秒")
 
 
 class MyLog:

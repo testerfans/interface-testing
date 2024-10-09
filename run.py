@@ -23,7 +23,7 @@ class AllTest:
     def __init__(self):
         self.report_path = report.report_path
         self.email_on_off = localReadConfig.get_email("on_off")
-        self.case_list_file = os.path.join(readConfig.proDir, 'configs', "caselist.txt")
+        self.case_list_file = os.path.join(readConfig.proDir, "runCaselist.txt")
         self.case_file = os.path.join(readConfig.proDir, "cases")
         self.dingding_on_off = localReadConfig.get_dingding("on_off")
         self.caseList = []
@@ -33,7 +33,7 @@ class AllTest:
 
     def set_case_list(self):
         """
-        set case list
+        set cases list
         :return:
         """
         fb = open(self.case_list_file)
@@ -45,7 +45,7 @@ class AllTest:
 
     def set_case_suite(self):
         """
-        Set case suite
+        Set cases suite
         :return: unittest.TestSuite or None
         """
         self.set_case_list()
@@ -78,33 +78,33 @@ class AllTest:
         :return:
         """
         logger.info('测试环境为%s', localReadConfig.get_env())
-        logger.info("*********TEST START*********")
+        logger.info("*********测试开始*********")
         try:
             suit = self.set_case_suite()
             if suit is not None:
-                runner = HTMLTestRunner(log=False, verbosity=1, output=self.report_path, title='Test report',
-                                        report_name='report', open_in_browser=True, description="HTMLTestReport")
+                runner = HTMLTestRunner(log=False, verbosity=1, output=self.report_path, title='自动化测试报告',
+                                        report_name='report', open_in_browser=True, description="自动化测试执行报告")
                 runner.run(suit)
 
                 # 创建聚合测试报告
                 report.create_combined_report()
             else:
-                logger.info("Have no case to test.")
+                logger.info("没有要执行的用例.")
         except Exception as ex:
             print(str(ex))
         finally:
-            logger.info("*********TEST END*********")
+            logger.info("*********测试结束*********")
             if self.dingding_on_off == 'on':
                 self.dingding.send_dingtalk_notification()
             elif self.dingding_on_off == 'off':
-                logger.info("Doesn't send dingding notification.")
+                logger.info("不发送钉钉通知.")
             else:
                 logger.warning("Unknow state.")
 
             if self.email_on_off == 'on':
                 self.email.send_email(report_path=report.get_report_path())
             elif self.email_on_off == 'off':
-                logger.info("Doesn't send report email to developer.")
+                logger.info("不发送邮件.")
             else:
                 logger.warning("Unknow state.")
 

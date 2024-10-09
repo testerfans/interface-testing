@@ -2,6 +2,7 @@ import time
 import random
 from functools import wraps
 from common.dataDecryptor import DataDecryptor
+import functools
 
 decryptor = DataDecryptor()
 def filter(priority_filter):
@@ -62,6 +63,8 @@ def decrypt_response(func):
         return func(self, *args, **kwargs)
 
     return wrapper
+
+
 # 示例用法
 @retry(retries=3)
 @delay(min_delay=100, max_delay=200)
@@ -69,6 +72,8 @@ def test_function():
     print("Executing function...")
     # 在这里引发异常以测试重试
     raise ValueError("An error occurred!")
+
+
 
 if __name__ == "__main__":
     try:

@@ -5,6 +5,8 @@ from common import excelParser
 from common import configHttp as ConfigHttp
 from common import bizCommon as bizCom
 from common.log import MyLog
+from common.wrappers import *
+from common.asserts import AssertionHandler
 
 log = MyLog.get_log()
 logger = log.get_logger()
@@ -25,50 +27,50 @@ class GetEmployeeByPage(unittest.TestCase):
         测试前的准备工作
         """
         self.cookies = bizCom.get_admin_cookie()
+        self.status = None
         self.info = None  # 初始化信息
         self.response = None  # 初始化响应
 
     @parameterized.expand(case_xls)
-    def test_getEmployeeByPage(self, case_name, priority,method, uri, path_vars, content_type, params, data, file_name, code, msg):
+    @filter(priority_filter)
+    @retry()
+    @delay()
+    def test_getEmployeeByPage(self, case_name, priority, method, uri, path_vars,
+                               content_type, params, data, file_name, assertions):
         """
         测试获取员工接口
         """
-        priority = priority.upper()  # 将当前测试用例的优先级转换为大写
-
-        # 如果 priority_filter 为空，则执行所有测试用例
-        if priority_filter != '' and priority not in priority_filter:
-            self.skipTest(f"Skipped test {case_name} due to priority filter.")
-
-        self.case_name = case_name
-        self.method = method
-        self.uri = uri
+        self.start_time = time.time()
+        self.case_name = self.__str__().split('(')[1].split(')')[0]
+        self.method = str(method)
+        self.uri = str(uri)
         self.path_vars = path_vars
-        self.content_type = content_type
-        self.params = params
-        self.data = data
-        self.file_name = file_name
-        self.expected_code = str(code)
-        self.expected_msg = msg
-
-        log.build_start_line(self.case_name)
-        log.build_case_line(self.case_name, self.expected_code, self.expected_msg)
+        self.content_type = str(content_type)
+        self.params = str(params)
+        self.data = str(data)
+        self.file_name = str(file_name)
+        self.assertions = str(assertions)
 
         # 第一步：设置请求方法
         configHttp.set_method(self.method)
 
-        # 第二步：设置URL
+        # 第二步：准备请求url
         configHttp.set_url(self.uri)
 
         # 第三步：设置请求头
-        header = {"Content-Type": content_type, "cookie": self.cookies}
+        header = {"Content-Type": self.content_type, "Cookie": self.cookies}
         configHttp.set_headers(header)
 
-        # 第四步：发送请求
-        self.response = configHttp.send_request(path_vars=path_vars,params=self.params, data=self.data, file_name=self.file_name)
+        # 第四步：发送请求,使用指定的参数发送请求,如果要发送带路径参数的请求，需要传入path_vars参数
+        self.response = configHttp.send_request(path_vars=path_vars, params=self.params, data=self.data,
+                                                file_name=self.file_name)
 
         # 第五步：检查结果
         self.checkResult()
-        log.build_end_line(self.case_name)
+
+        # 第六步：记录执行结果
+        self.end_time = time.time()
+        log.build_case_line(self.case_name, self.status, self.start_time - self.end_time)
 
     def tearDown(self):
         """
@@ -76,16 +78,18 @@ class GetEmployeeByPage(unittest.TestCase):
         """
         pass
 
+    @decrypt_response
     def checkResult(self):
         """
         检查测试结果
+        self.info 在装饰器decrypt_response内已经进行了赋值并且进行了解密动作，后面self.info可以直接进行使用。
         """
-        self.info = self.response.json()  # 获取响应的JSON数据
-        code = str(self.info.get('code'))
-        msg = self.info.get('message')
-        self.assertEqual(code, self.expected_code, "返回错误码错误！")
-        self.assertEqual(msg, self.expected_msg, "返回信息错误！")
+        # print(self.info)
+        handler = AssertionHandler(self)
+        self.status = handler.fun_assert(self.info, self.assertions)
 
 
 if __name__ == "__main__":
     unittest.main()
+
+

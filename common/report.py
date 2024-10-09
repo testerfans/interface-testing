@@ -3,6 +3,7 @@ from datetime import datetime
 import glob
 from email.mime.text import MIMEText
 
+folder = datetime.now().strftime("%Y-%m-%d %H-%M-%S")
 class Report:
     def __init__(self):
         pro_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -11,9 +12,8 @@ class Report:
         if not os.path.exists(self.report_path):
             os.mkdir(self.report_path)
 
-        folder = datetime.now().strftime("%Y-%m-%d %H-%M-%S")
+        # folder = datetime.now().strftime("%Y-%m-%d %H-%M-%S")
         self.report_path = os.path.join(self.report_path, folder)
-        self.report_path = self.report_path
 
         if not os.path.exists(self.report_path):
             os.mkdir(self.report_path)
