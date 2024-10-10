@@ -13,7 +13,7 @@ from common.configEmail import MyEmail
 from common import report
 from common.log import MyLog
 from common.configDingDing import DingTalkNotifier
-localReadConfig = readConfig.ReadConfig()
+config = readConfig.ReadConfig()
 log = MyLog.get_log()
 logger = log.get_logger()
 report = report.Report()
@@ -22,10 +22,10 @@ report = report.Report()
 class AllTest:
     def __init__(self):
         self.report_path = report.report_path
-        self.email_on_off = localReadConfig.get_email("on_off")
+        self.email_on_off = config.get_email("on_off")
         self.case_list_file = os.path.join(readConfig.proDir, "runCaselist.txt")
         self.case_file = os.path.join(readConfig.proDir, "cases")
-        self.dingding_on_off = localReadConfig.get_dingding("on_off")
+        self.dingding_on_off = config.get_dingding("on_off")
         self.caseList = []
         self.email = MyEmail.get_email()
         self.dingding = DingTalkNotifier()

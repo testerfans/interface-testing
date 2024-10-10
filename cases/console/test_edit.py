@@ -13,11 +13,11 @@ logger = log.get_logger()
 
 # 获取测试用例数据
 case_xls = excelParser.get_xls("console.edianzu.cn.xlsx", "edit")
-localReadConfig = readConfig.ReadConfig()
+config = readConfig.ReadConfig()
 configHttp = ConfigHttp.ConfigHttp()
 
 # 获取优先级过滤器并转换为大写
-priority_filter = localReadConfig.get_priority_filter()
+priority_filter = config.get_priority_filter()
 
 
 class Edit(unittest.TestCase):
@@ -84,9 +84,10 @@ class Edit(unittest.TestCase):
         检查测试结果
         self.info 在装饰器decrypt_response内已经进行了赋值并且进行了解密动作，后面self.info可以直接进行使用。
         """
-        print(self.info)
+        # print(self.info)
         handler = AssertionHandler(self)
-        self.status = handler.fun_assert(self.info, self.assertions)
+        handler.fun_assert(self.info, self.assertions)
+
 
 
 if __name__ == "__main__":

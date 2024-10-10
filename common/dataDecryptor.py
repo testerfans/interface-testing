@@ -3,11 +3,11 @@ import json
 import requests
 from readConfig import ReadConfig
 
-localReadConfig = ReadConfig()
+config = ReadConfig()
 
 class DataDecryptor:
     def __init__(self):
-        self.decrypt_url = localReadConfig.get_decorator('decrypt_url')  # 解密接口的URL
+        self.decrypt_url = config.get_decorator('decrypt_url')  # 解密接口的URL
 
     def _decrypt_value(self, key):
         """请求解密接口，获取解密后的值"""

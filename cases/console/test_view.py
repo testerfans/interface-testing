@@ -14,11 +14,11 @@ logger = log.get_logger()
 
 # 获取测试用例数据
 case_xls = excelParser.get_xls("console.edianzu.cn.xlsx", "view")
-localReadConfig = readConfig.ReadConfig()
+config = readConfig.ReadConfig()
 configHttp = ConfigHttp.ConfigHttp()
 
 # 获取优先级过滤器并转换为大写
-priority_filter = localReadConfig.get_priority_filter()
+priority_filter = config.get_priority_filter()
 
 
 class View(unittest.TestCase):

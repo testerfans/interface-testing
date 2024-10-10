@@ -1,13 +1,13 @@
 from common import configHttp
 import readConfig as readConfig
-localReadConfig = readConfig.ReadConfig()
+config = readConfig.ReadConfig()
 localConfigHttp = configHttp.ConfigHttp()
 
 
 def get_admin_cookie():
     uri = "/api/site/login"
-    username = localReadConfig.get_admin("username")
-    password = localReadConfig.get_admin("password")
+    username = config.get_admin("username")
+    password = config.get_admin("password")
     localConfigHttp.set_admin_url(uri)
     # set headers
     header = {'Content-Type': 'application/x-www-form-urlencoded'}

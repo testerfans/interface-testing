@@ -2,7 +2,7 @@ import pymysql
 import readConfig as readConfig
 
 # 从配置文件读取数据库配置信息
-localReadConfig = readConfig.ReadConfig()
+config = readConfig.ReadConfig()
 
 
 class MySQLDatabase:
@@ -10,10 +10,10 @@ class MySQLDatabase:
         """
         Initialize the MySQLDatabase class with connection parameters.
         """
-        self.host = localReadConfig.get_db("host")
-        self.user = localReadConfig.get_db("username")
-        self.password = localReadConfig.get_db("password")
-        self.port = int(localReadConfig.get_db("port"))  # 将端口转换为整数
+        self.host = config.get_db("host")
+        self.user = config.get_db("username")
+        self.password = config.get_db("password")
+        self.port = int(config.get_db("port"))  # 将端口转换为整数
         self.config = {
             "host": self.host,
             "user": self.user,

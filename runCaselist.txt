@@ -1,7 +1,11 @@
 #hr/test_getEmployeeByPage
 admin/test_login
-console/test_modifyDetailReceiver
 console/test_edit
+console/test_getUserMenusByParentId
+console/test_import
+console/test_modifyDetailReceiver
 console/test_orderDetailIndex
 console/test_query
-console/test_import
+console/test_queryAll
+console/test_queryProvinceAll
+console/test_view

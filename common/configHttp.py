@@ -4,7 +4,7 @@ from common.log import MyLog as Log
 import json
 import os
 
-localReadConfig = readConfig.ReadConfig()
+config = readConfig.ReadConfig()
 log = Log.get_log()
 logger = log.get_logger()
 proDir = readConfig.proDir
@@ -12,12 +12,12 @@ class ConfigHttp:
 
     def __init__(self):
         global scheme, host, port, timeout,admin_host, admin_scheme
-        scheme = localReadConfig.get_http("scheme")
-        host = localReadConfig.get_http("baseurl")
-        admin_host = localReadConfig.get_admin("baseurl")
-        admin_scheme = localReadConfig.get_admin("scheme")
-        port = localReadConfig.get_http("port")
-        timeout = localReadConfig.get_http("timeout")
+        scheme = config.get_http("scheme")
+        host = config.get_http("baseurl")
+        admin_host = config.get_admin("baseurl")
+        admin_scheme = config.get_admin("scheme")
+        port = config.get_http("port")
+        timeout = config.get_http("timeout")
         self.headers = {}
         self.params = {}
         self.data = {}
@@ -87,7 +87,7 @@ class ConfigHttp:
         """
         if filename:
             # 构建文件路径
-            file_path = os.path.join(proDir, 'testFile', 'upload', filename)
+            file_path = os.path.join(proDir, 'ddt', 'upload', filename)
 
             # 检查文件是否存在
             if os.path.exists(file_path):

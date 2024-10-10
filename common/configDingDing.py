@@ -6,12 +6,12 @@ from common.report import Report
 from readConfig import ReadConfig
 
 report = Report()
-localReadConfig = ReadConfig()
+config = ReadConfig()
 
 class DingTalkNotifier:
     def __init__(self):
         self.report_path = report.get_report_path()
-        self.callback_url = localReadConfig.get_dingding("callback_url")
+        self.callback_url = config.get_dingding("callback_url")
         self.message = ''
 
     def parse_report(self):

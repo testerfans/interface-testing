@@ -12,27 +12,27 @@ from common.report import Report
 from email import encoders
 
 report = Report()
-localReadConfig = readConfig.ReadConfig()
+config = readConfig.ReadConfig()
 
 
 class Email:
     def __init__(self):
         global host, user, password, port, sender, title
-        host = localReadConfig.get_email("mail_host")
-        user = localReadConfig.get_email("mail_user")
-        password = localReadConfig.get_email("mail_pass")
-        port = localReadConfig.get_email("mail_port")
-        sender = localReadConfig.get_email("sender")
-        title = localReadConfig.get_email("subject")
+        host = config.get_email("mail_host")
+        user = config.get_email("mail_user")
+        password = config.get_email("mail_pass")
+        port = config.get_email("mail_port")
+        sender = config.get_email("sender")
+        title = config.get_email("subject")
         # content = localReadConfig.get_email("content")
 
-        # get receiver list
-        self.value = localReadConfig.get_email("receiver")
+        # 获取收件人列表
+        self.value = config.get_email("receiver")
         self.receiver = []
         for n in str(self.value).split("/"):
             self.receiver.append(n)
 
-        # defined email subject
+        # 配置邮件主题 TODO：感觉用date并不合适，可以直接获取报告名称，后续优化
         date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         self.subject = "接口测试报告" + " " + date
         self.msg = MIMEMultipart('related')
