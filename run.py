@@ -38,7 +38,7 @@ class AllTest:
         """
         fb = open(self.case_list_file)
         for value in fb.readlines():
-            data = str(value)
+            data = str(value).strip()
             if data != '' and not data.startswith("#"):
                 self.caseList.append(data.replace("\n", ""))
         fb.close()
@@ -77,7 +77,7 @@ class AllTest:
         run test
         :return:
         """
-        logger.info('测试环境为%s', localReadConfig.get_env())
+        logger.info('测试环境为%s', config.get_env())
         logger.info("*********测试开始*********")
         try:
             suit = self.set_case_suite()

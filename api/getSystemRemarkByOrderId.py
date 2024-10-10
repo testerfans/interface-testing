@@ -1,27 +1,25 @@
-from common import configHttp as ConfigHttp
+import readConfig as readConfig
+from common import request_control
 from common import bizCommon as bizCom
 
-configHttp = ConfigHttp.ConfigHttp()
+config = readConfig.ReadConfig()
+
 def getSystemRemarkByOrderId(orderId):
     cookies = bizCom.get_admin_cookie()
+    uri = "/saasOrder/orderModify/getSystemRemarkByOrderId"
 
-    configHttp.set_method("POST")
+    headers = {"Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "Cookie": cookies}
 
-    configHttp.set_url("/saasOrder/orderModify/getSystemRemarkByOrderId")
+    data = f"orderId={orderId}"
 
-    header = {"Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "Cookie": cookies}
+    # set request control
+    rc = request_control.RequestControl("POST", uri, headers, "data", data)
+    # send request
+    response = rc.send_request()
 
-    configHttp.set_headers(header)
-
-    payload = f"orderId={orderId}"
-
-    configHttp.set_data(payload)
-
-    response = configHttp.post_form()
-
-    print(len(response.json()['data']))
-
+    return response
 
 
 if __name__ == "__main__":
-    getSystemRemarkByOrderId(1767039)
+    res = getSystemRemarkByOrderId(1767039)
+    print(res.json())

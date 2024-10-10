@@ -35,7 +35,7 @@ class GetEmployeeEntryInfo(unittest.TestCase):
     @retry()
     @delay()
     def test_getEmployeeEntryInfo(self, case_name, priority, method, uri,
-                  content_type, request_type, request_content, assertions):
+                               content_type, request_type, request_content, assertions):
         """
         case描述
         """

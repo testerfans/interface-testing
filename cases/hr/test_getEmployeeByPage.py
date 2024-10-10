@@ -2,7 +2,7 @@ import unittest
 from parameterized import parameterized
 import readConfig as readConfig
 from common import excelParser
-from common import configHttp as ConfigHttp
+from common import request_control as rc
 from common import bizCommon as bizCom
 from common.log import MyLog
 from common.wrappers import *
@@ -14,7 +14,6 @@ logger = log.get_logger()
 # 获取测试用例数据
 case_xls = excelParser.get_xls("hr.edianzu.cn.xlsx", "getEmployeeByPage")
 config = readConfig.ReadConfig()
-configHttp = ConfigHttp.ConfigHttp()
 
 # 获取优先级过滤器并转换为大写
 priority_filter = config.get_priority_filter()
@@ -35,40 +34,25 @@ class GetEmployeeByPage(unittest.TestCase):
     @filter(priority_filter)
     @retry()
     @delay()
-    def test_getEmployeeByPage(self, case_name, priority, method, uri, path_vars,
-                               content_type, params, data, file_name, assertions):
+    def test_getEmployeeByPage(self, case_name, priority, method, uri,
+                  content_type, request_type, request_content, assertions):
         """
-        测试获取员工接口
+        case描述
         """
         self.start_time = time.time()
         self.case_name = self.__str__().split('(')[1].split(')')[0]
-        self.method = str(method)
-        self.uri = str(uri)
-        self.path_vars = path_vars
-        self.content_type = str(content_type)
-        self.params = str(params)
-        self.data = str(data)
-        self.file_name = str(file_name)
-        self.assertions = str(assertions)
+        self.assertions = assertions
 
-        # 第一步：设置请求方法
-        configHttp.set_method(self.method)
+        # 第一步：设置请求头。因为请求头各个系统存在特殊的情况，比如token、cookie，所以需要单独在case内设置。
+        headers = {"Content-Type": content_type, "Cookie": self.cookies}
 
-        # 第二步：准备请求url
-        configHttp.set_url(self.uri)
+        # 第二步：发送请求
+        self.response = rc.RequestControl(method, uri, headers, request_type, request_content).send_request()
 
-        # 第三步：设置请求头
-        header = {"Content-Type": self.content_type, "Cookie": self.cookies}
-        configHttp.set_headers(header)
-
-        # 第四步：发送请求,使用指定的参数发送请求,如果要发送带路径参数的请求，需要传入path_vars参数
-        self.response = configHttp.send_request(path_vars=path_vars, params=self.params, data=self.data,
-                                                file_name=self.file_name)
-
-        # 第五步：检查结果
+        # 第三步：检查结果
         self.checkResult()
 
-        # 第六步：记录执行结果
+        # 第四步：记录执行结果
         self.end_time = time.time()
         log.build_case_line(self.case_name, self.status, self.start_time - self.end_time)
 
@@ -86,10 +70,11 @@ class GetEmployeeByPage(unittest.TestCase):
         """
         # print(self.info)
         handler = AssertionHandler(self)
-        self.status = handler.fun_assert(self.info, self.assertions)
+        handler.fun_assert(self.info, self.assertions)
 
 
 if __name__ == "__main__":
     unittest.main()
+
 
 

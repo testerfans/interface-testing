@@ -9,3 +9,6 @@ console/test_query
 console/test_queryAll
 console/test_queryProvinceAll
 console/test_view
+
+console/test_doExpressNoticeList
+console/test_lists
