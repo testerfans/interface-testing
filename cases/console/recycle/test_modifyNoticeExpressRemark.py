@@ -7,6 +7,7 @@ from common import bizCommon as bizCom
 from common.log import MyLog
 from common.wrappers import *
 from common.asserts import AssertionHandler
+from faker import Faker
 
 log = MyLog.get_log()
 logger = log.get_logger()
@@ -29,6 +30,8 @@ class ModifyNoticeExpressRemark(unittest.TestCase):
         self.status = None
         self.info = None  # 初始化信息
         self.response = None  # 初始化响应
+        self.fake = Faker(locale='zh_CN')
+        self.params = {}
 
     @parameterized.expand(case_xls)
     @filter(priority_filter)
@@ -46,13 +49,17 @@ class ModifyNoticeExpressRemark(unittest.TestCase):
         # 第一步：设置请求头。因为请求头各个系统存在特殊的情况，比如token、cookie，所以需要单独在case内设置。
         headers = {"Content-Type": content_type, "Cookie": self.cookies}
 
-        # 第二步：发送请求
+        # 第二步：对请求内容进行替换，比如：时间、姓名、手机号等，确保请求是不重复的
+        self.params = {"remark": self.fake.sentence()}
+        request_content = rc.replace_placeholder(request_content, **self.params)
+
+        # 第三步：发送请求
         self.response = rc.RequestControl(method, uri, headers, request_type, request_content).send_request()
 
-        # 第三步：检查结果
+        # 第四步：检查结果
         self.checkResult()
 
-        # 第四步：记录执行结果
+        # 第五步：记录执行结果
         self.end_time = time.time()
         log.build_case_line(self.case_name, self.status, self.start_time - self.end_time)
 

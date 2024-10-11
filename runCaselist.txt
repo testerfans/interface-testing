@@ -11,4 +11,6 @@ console/test_queryProvinceAll
 console/test_view
 
 console/test_doExpressNoticeList
-console/test_lists
+console/test_list
+console/test_modifyNoticeExpressRemark
+console/test_toIndex
