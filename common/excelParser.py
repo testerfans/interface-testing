@@ -96,9 +96,9 @@ def get_case_info_dict(file_name, sheet_name=None):
     return result
 
 if __name__ == "__main__":
-   # print(get_xls("hr.edianzu.cn.xlsx", "getEmployeeByPage"))
+   # print(get_xls("hr.xlsx", "getEmployeeByPage"))
     # 示例调用
-    file_name = "hr.edianzu.cn.xlsx"
+    file_name = "hr.xlsx"
     sheet_name = "getEmployeeByPage"
     data = get_case_info_dict(file_name, sheet_name)
     print(data)

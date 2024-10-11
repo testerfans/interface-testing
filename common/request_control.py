@@ -3,13 +3,13 @@ import readConfig as readConfig
 from common.log import MyLog as Log
 import json
 import os
+import re
 
 config = readConfig.ReadConfig()
 log = Log.get_log()
 logger = log.get_logger()
 proDir = readConfig.proDir
 timeout = 10
-
 
 def replace_placeholder(data, **kwargs):
     """
@@ -18,18 +18,26 @@ def replace_placeholder(data, **kwargs):
     :param kwargs: 要替换的键值对
     :return: 替换后的字符串
     """
-    # 检查 data 中是否包含需要替换的占位符
-    if '{' in data and '}' in data:
-        # 使用 .format() 来自动替换 kwargs 中的键值
-        try:
-            formatted_data = data.format(**kwargs)
-            return formatted_data
-        except KeyError as e:
-            print(f"占位符 {e} 没有对应的值，未能替换")
-            return data
-    else:
-        # 如果没有占位符，直接返回原始的 data
-        return data
+    # 检查 kwargs 是否为空
+    if not kwargs:
+        print("没有传入任何替换参数")
+        return data  # 没有参数时直接返回原始数据
+
+    # 使用正则表达式确保只替换 {} 中的内容
+    placeholder_pattern = re.compile(r'\{(\w+)\}')
+
+    # 定义替换函数，确保只替换 kwargs 中有的占位符
+    def replace_match(match):
+        placeholder = match.group(1)  # 获取占位符名
+        if placeholder in kwargs:
+            return str(kwargs[placeholder])  # 如果占位符在 kwargs 中，则替换
+        else:
+            print(f"占位符 {placeholder} 没有对应的值，未能替换")
+            return match.group(0)  # 未找到匹配的占位符，保持原样
+
+    # 使用 sub 方法替换字符串中的占位符
+    formatted_data = placeholder_pattern.sub(replace_match, data)
+    return formatted_data
 
 
 class RequestControl:

@@ -9,9 +9,6 @@ class AssertionHandler:
         self.test_case = test_case
         self.assert_status = "PASS"
 
-    def get_assert_status(self):
-        return self.assert_status
-
     def fun_assert(self, response, asserts):
         """
         根据指定的断言类型对响应进行检查，并记录执行结果。
@@ -95,10 +92,9 @@ class AssertionHandler:
                     else:
                         self.assert_status = "FAILED"
                         raise ValueError(f"不支持的断言类型: {assert_type}")
-                except AssertionError as e:
+                except Exception as e:
                     self.assert_status = "FAILED"
                     raise
-
             else:
                 self.assert_status = "FAILED"
                 raise ValueError(f"未知断言类型: {assert_type}")
