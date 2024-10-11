@@ -1,0 +1,204 @@
+import requests
+import readConfig as readConfig
+from common.log import MyLog as Log
+import json
+import os
+
+config = readConfig.ReadConfig()
+log = Log.get_log()
+logger = log.get_logger()
+proDir = readConfig.proDir
+timeout = 10
+
+
+def replace_placeholder(data, **kwargs):
+    """
+    如果 data 包含 {key} 形式的占位符，则用 kwargs 中对应的值进行替换
+    :param data: 要处理的字符串
+    :param kwargs: 要替换的键值对
+    :return: 替换后的字符串
+    """
+    # 检查 data 中是否包含需要替换的占位符
+    if '{' in data and '}' in data:
+        # 使用 .format() 来自动替换 kwargs 中的键值
+        try:
+            formatted_data = data.format(**kwargs)
+            return formatted_data
+        except KeyError as e:
+            print(f"占位符 {e} 没有对应的值，未能替换")
+            return data
+    else:
+        # 如果没有占位符，直接返回原始的 data
+        return data
+
+
+class RequestControl:
+
+    def __init__(self, method, uri, headers, request_type, request_content):
+        self.scheme = config.get_http("scheme")
+        self.host = config.get_http("baseurl")
+        self.admin_host = config.get_admin("baseurl")
+        self.admin_scheme = config.get_admin("scheme")
+        self.port = config.get_http("port")
+        self.timeout = config.get_http("timeout")
+
+        self.method = method
+        self.headers = headers
+        self.uri = uri
+        self.request_type = request_type
+        self.request_content = request_content
+        self.response = None
+        self.url = None
+        self.files = {}
+
+    def set_url(self, uri):
+        """
+        根据uri拼接url, 如：/api/v1/user/1
+        """
+        if uri.startswith('/'):
+            self.url = self.scheme+'://'+self.host + uri
+        else:
+            self.url = self.scheme+'://'+self.host+'/' + uri
+
+    def set_admin_url(self, uri):
+        """
+        设置admin的url
+        """
+        if uri.startswith('/'):
+            self.url = self.admin_scheme + '://' + self.admin_host+ uri
+        else:
+            self.url = self.admin_scheme + '://' + self.admin_host+'/' + uri
+
+    def set_files(self, filenames):
+        """
+        设置上传文件，支持多文件上传
+        :param filenames: 以逗号分隔的文件名字符串，如 'file1.txt,file2.txt'
+        """
+        if filenames:
+            file_list = filenames.split(',')
+
+            for file in file_list:
+                # 构建文件路径
+                file_path = os.path.join(proDir, 'ddt', 'upload', file)
+
+                # 检查文件是否存在
+                if os.path.exists(file_path):
+                    self.files[file] = open(file_path, 'rb')
+                else:
+                    print(f"{file} 在 {file_path} 不存在")
+        else:
+            print("没有选择要上传的文件。")
+
+    def close_files(self):
+        """
+        关闭所有已打开的文件资源
+        """
+        for file in self.files.values():
+            file.close()
+        self.files.clear()
+
+    def send_request(self):
+        """
+        根据不同的请求参数调用不同的请求方法
+        """
+        if self.request_type is None or self.request_type == '':
+            self.response = self.request_type_for_none()
+        elif self.request_type == 'params':
+            self.response = self.request_type_for_params()
+        elif self.request_type == 'path_vars':
+            self.response = self.request_type_for_path_vars()
+        elif self.request_type == 'json':
+            self.response = self.request_type_for_json()
+        elif self.request_type == 'data':
+            self.response = self.request_type_for_data()
+        elif self.request_type == 'file':
+            self.set_files(self.request_content)
+            self.response = self.request_type_for_file()
+            self.close_files()
+        elif self.request_type == 'export': # TODO:方法未完全实现
+            self.response = self.request_type_for_file()
+        else:
+            print("Invalid request type")
+            return None
+        return self.response
+
+    def request_type_for_none(self):
+        # 没有设置请求参数，直接发送请求
+        self.set_url(self.uri)
+
+        res = requests.request(
+            method=self.method,
+            url=self.url,
+            data=None,
+            headers=self.headers,
+            params=None,
+            timeout=timeout
+        )
+        return res
+
+    def request_type_for_params(self):
+        self.set_url(self.uri)
+
+        res = requests.request(
+            method=self.method,
+            url=self.url,
+            data=None,
+            headers=self.headers,
+            params=self.request_content,
+            timeout=timeout
+        )
+        return res
+
+    def request_type_for_path_vars(self):   # TODO:目前还未遇到有路径参数的请求
+        self.set_url(self.uri)
+        # 判断url是否包含路径参数, 有则替换
+        request_content = json.loads(self.request_content)
+        if '{' in self.url:
+            self.url = self.url.format(**request_content)
+        res = requests.request(
+            method=self.method,
+            url=self.url,
+            data=None,
+            headers=self.headers,
+            params=None,
+            timeout=timeout
+        )
+        return res
+
+    def request_type_for_json(self):
+        self.set_url(self.uri)
+        res = requests.request(
+            method=self.method,
+            url=self.url,
+            data=None,
+            headers=self.headers,
+            json=json.loads(self.request_content),
+            timeout=timeout
+        )
+        return res
+
+    def request_type_for_file(self): # TODO:目前还未实现文件上传的请求，文件请求上传报错
+        self.set_url(self.uri)
+        res = requests.request(
+            method=self.method,
+            url=self.url,
+            headers=self.headers,
+            data=None,
+            files=self.files,
+            timeout=timeout
+        )
+        return res
+
+    def request_type_for_data(self):
+        self.set_url(self.uri)
+        res = requests.request(
+            method=self.method,
+            url=self.url,
+            data=self.request_content,
+            headers=self.headers,
+            timeout=timeout
+        )
+        return res
+
+    # def request_type_for_export(self):
+    #    TODO
