@@ -9,6 +9,7 @@ class AssertionHandler:
 
         self.test_case = test_case
         self.assert_status = "PASS"
+        self.test = 'test dev'
 
     def fun_assert(self, response:str, asserts:str):
         """
@@ -501,3 +502,4 @@ class MyTestCase(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+    # 对开发分支进行测试
