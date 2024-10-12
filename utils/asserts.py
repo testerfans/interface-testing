@@ -9,6 +9,7 @@ class AssertionHandler:
 
         self.test_case = test_case
         self.assert_status = "PASS"
+        self.test = 'test dev'
 
     def fun_assert(self, response:str, asserts:str):
         """
