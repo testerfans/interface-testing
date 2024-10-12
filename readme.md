@@ -166,13 +166,13 @@ master
 针对 request_content 内的内容需要进行变化的,比如一个创建 SKU 的接口要求 SKU 的名称是变化，所以我们就需要确保 skuname 随机性和唯一性,这种情况如何来做?
 
 ```python
-正常请求：
+正常请求:
 request_content = {
 "sku_name": "联想蓝色笔记本",
 "sku_remark":"这个笔记本比较贵",
 }
 
-调整后：将sku_name 
+调整后:将sku_name 
 request_content = {
 "sku_name": "{sku_name}",
 "sku_remark":"这个笔记本比较贵",
