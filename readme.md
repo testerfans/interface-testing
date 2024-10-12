@@ -4,22 +4,22 @@
 
 本框架使用python+unittest+requests+httmrunner+excel+log+jenkins(ci部分待接入)实现的接口自动化框架。
 
-* Git地址：http://git.edianzuno.cn/qa1/interface-testing。
-* 项目维护人：吴越。
-* python版本：3.12.3。
+* Git地址：http://git.edianzuno.cn/qa1/interface-testing
+* 项目维护人：吴越
+* python版本：3.12.3
 
 ### 目录结构
 
 ```python
 interfaceTest                                           // 测试框架名称
-├── api/                                                // 在 setup 或者 teardown 方法中可能会调用的 api，可以对 api 进行封装
+├── api/                                                // 在 setup 或者 teardown 方法中可能会调用的 api,可以对 api 进行封装
 │   └── shipment.py
 ├── cases/                                              // 用例脚本管理目录，用例执行会从此目录开始找 test_*.py 文件
-│   ├── console/                                        // 系统名称:console 代表华清工作台，随意起名即可
-│   │   ├── recycle/                                    // 模块名称:组织管理这个模块下的接口用例，模块名必须与ddt.cases 目录中的某个 excel 同名
-│   │   │   ├── __init__.py                                 // init 文件，代表此目录是包文件，否则会找不到 case
-│   │   │   └── test_doExpressNoticeList.py             // 用例名称: test_doExpressNoticeList.py 中的 doExpressNoticeList 必须在 ddt.case 中存在 recycle.xlsx 文件
-│   │   ├── shipment/                                   // 华清的发货管理功能模块，标识分模块管理用例，否则在一个 Excel 内 sheet 页太多用例不好维护
+│   ├── console/                                        // 系统名称:console 代表华清工作台,随意起名即可
+│   │   ├── recycle/                                    // 模块名称:组织管理这个模块下的接口用例,模块名必须与ddt.cases 目录中的某个 excel 同名
+│   │   │   ├── __init__.py                             // init 文件,代表此目录是包文件,否则会找不到 case
+│   │   │   └── test_doExpressNoticeList.py             // 用例名称:test_doExpressNoticeList.py 中的 doExpressNoticeList 必须在 ddt.case 中存在 recycle.xlsx 文件
+│   │   ├── shipment/                                   // 华清的发货管理功能模块,标识分模块管理用例，否则在一个 Excel 内 sheet 页太多用例不好维护
 │   │   │   ├── __init__.py
 │   │   │   └── test_edit.py
 │   │   ├── system/
@@ -28,10 +28,10 @@ interfaceTest                                           // 测试框架名称
 │   │   │   └── test_select.py
 ├── common/                                             // 公共方法目录
 │   ├── __init__.py
-│   └── common.py                                       // 一些公共方法,比如或者cookie、登录token获取其他方法可以放到common
+│   └── common.py                                       // 一些公共方法,比如或者cookie或登录token获取其他方法可以放到common
 ├── configs/                                            // 配置文件目录
 │   ├── email_style.txt                                 // 邮件样式
-│   ├── pre_config.ini                                  // pre环境配置
+│   ├── pre_config.ini                                  // pre 环境配置
 │   └── test_config.ini                                 // test 环境配置
 ├── ddt/                                                // 数据驱动 Excel 文件和用例执行需要依赖的文件
 │   ├── cases/                                          // 用例 Excel文件,支持xlsx 和 .csv 格式，但模板要保持统一
@@ -62,7 +62,7 @@ interfaceTest                                           // 测试框架名称
 ├── read_config.py                                      // 配置操作
 ├── readme.md                                           // readme.md 文档
 ├── requirements.txt                                    // 依赖清单
-├── run.ini                                             // 全局的运行配置,包括运行case级别、使用环境
+├── run.ini                                             // 全局的运行配置,包括运行case级别 使用环境
 ├── run.py                                              // 框架执行入口
 └── run_caselist.txt                                    // 用例管理
 ```
@@ -99,8 +99,8 @@ urllib3==2.2.3
 
 * 安装python 3.12 版本。
 * 安装pycharm 开发工具。
-* 从 gitlab 上通过`git pull git@git.edianzuno.cn:qa1/interface-testing.git`获取代码。
-* 安装依赖包 `pip3 install requirements.txt`。
+* 从 gitlab 上通过`git pull git@git.edianzuno.cn:qa1/interface-testing.git`获取代码
+* 安装依赖包 `pip3 install requirements.txt`
 
 ### 分支开发
 
@@ -114,24 +114,24 @@ master
 └── dev_system_branch       // xx系统分支
 ```
 
-**创建自己系统分支的步骤：**
+**创建自己系统分支的步骤**
 
-* 创建自己分支 `git checkout -b dev_console_branch`。
-* 关联创建远端分支`git push -u origin dev_console_branch` 这时在 Gitlab 上可以看到自己创建的分支。
+* 创建自己分支 `git checkout -b dev_console_branch`
+* 关联创建远端分支`git push -u origin dev_console_branch` 这时在 Gitlab 上可以看到自己创建的分支
 
 ![gitlab.png](pictures/gitlab远端分支.png?t=1728730182783)
 
-* 使用 `git branch` 查看自己目前所在分支，如果dev_console_branch是绿色，就代表我们处于当前分支了。
+* 使用 `git branch` 查看自己目前所在分支，如果dev_console_branch是绿色，就代表我们处于当前分支了
 
 ![image.png](pictures/查看当前分支.png)
 
-* 在自己的分支进行脚本开发，开发过程中尽量不要动utils/templates/run.py/read_config.py等公共使用的内容，有需要新增的功能或者发现框架BUG反馈给 @吴越 进行修改。
+* 在自己的分支进行脚本开发，开发过程中尽量不要动utils/templates/run.py/read_config.py等公共使用的内容，有需要新增的功能或者发现框架BUG反馈给 @吴越 进行修改
 
-**从master合并代码的步骤：**
+**从master合并代码的步骤**
 
-当一些公共方法或者框架上有一些 BUG 修复后需要更新的时候，可以从master上来拉取最新的代码。
+当一些公共方法或者框架上有一些 BUG 修复后需要更新的时候，可以从master上来拉取最新的代码
 
-* 从远端的master拉取代码 `git merge origin/master` 。
+* 从远端的master拉取代码 `git merge origin/master`
 
 ## 二、Excel模板
 
@@ -140,11 +140,11 @@ master
 | ---------- | ---------- | ------------ | ------------- | ------------------ | ------------- | ---------------- | ---------- | ------------------------ |
 | 用例名称   | 用例优先级 | 请求方法类型 | 请求接口的uri | 请求的content_type | 请求的类型    | 请求的具体数据   | 断言       | 是否需要进行teardown处理 |
 
-* case_name:测试用例的名称，例如：TC-01-正常登录/TC-02-用户名错误。
-* priority:用例的优先级，选择项：P0~P4。用例执行会根据配置的优先级判断这条 case 是否执行。
-* method:请求方法，选择项：GET/POST 等。
-* uri:请求的uri，接口路径。
-* content\_type:接口实际的请求content_type，当请求是上传文件的时候不需要指定content_type。
+* case_name:测试用例的名称,例如:TC-01-正常登录/TC-02-用户名错误
+* priority:用例的优先级，选择项:P0~P4 用例执行会根据配置的优先级判断这条 case 是否执行
+* method:请求方法，选择项：GET/POST 等
+* uri:请求的uri，接口路径
+* content\_type:接口实际的请求content_type,当请求是上传文件的时候不需要指定content_type
 
 ![image.png](pictures/获取content_type.png)
 
@@ -159,11 +159,11 @@ master
 | file          | filename                           | 将要使用的文件放置到cases.upload文件夹下，将文件名字填写到request\_content内。<br/>注意：当上传文件的时候content\_type是不需要填写的。                             |
 | path\_vars    | 路径参数                           | 当参数是拼接到路径上的时候，需要对路径参数进行参数化。比如：/get/user/info/{userId}<br/>request\_content内使用字典形式组织参数{"userId":123}，框架会自动进行替换。 |
 
-* request\_content:请求的实际数据，如果在F12中我们直接将[载荷—查看源代码]的数据拷贝过来就可以。
+* request\_content:请求的实际数据，如果在F12中我们直接将[载荷—查看源代码]的数据拷贝过来就可以
 
 ![image.png](pictures/查看源代码.png)
 
-针对 request_content 内的内容需要进行变化的，比如一个创建 SKU 的接口要求 SKU 的名称是变化，所以我们就需要确保 skuname 随机性和唯一性，这种情况如何来做？
+针对 request_content 内的内容需要进行变化的,比如一个创建 SKU 的接口要求 SKU 的名称是变化，所以我们就需要确保 skuname 随机性和唯一性,这种情况如何来做?
 
 ```python
 正常请求：
@@ -185,13 +185,13 @@ request_content = {
 
 * assertions:
 
-断言请求采取了使用与assert类相同的方式，虽然有些难以记忆，但框架针对断言部分会相对好实现一些。框架支持了几乎所有的断言方式，包括：assertEqual、assertNotEqual、assertIn等常用断言。
+断言请求采取了使用与assert类相同的方式,虽然有些难以记忆,但框架针对断言部分会相对好实现一些。框架支持了几乎所有的断言方式,包括：assertEqual assertNotEqual assertIn 等常用断言。
 
-断言在 Excel 内编写的时候需要特别注意：断言的书写不区分大小写，但字母顺序不能错，否则无法匹配。我用华清接口验证了一下，大部分接口都是可以使用assertEqual和assertIn完成断言的。
+断言在 Excel 内编写的时候需要特别注意:断言的书写不区分大小写，但字母顺序不能错,否则无法匹配。我用华清接口验证了一下,大部分接口都是可以使用assertEqual和assertIn完成断言的。
 
-下面给出几个示例：
+下面给出几个示例:
 
-**断言示例 1：返回JSON数据**
+**断言示例 1:返回JSON数据**
 
 ```python
 response_data = {
@@ -247,7 +247,7 @@ response_data = {
                 """
 ```
 
-**断言示例 2：返回文本数据**
+**断言示例 2:返回文本数据**
 
 ```python
         response_data = """
@@ -259,11 +259,11 @@ response_data = {
         """
 ```
 
-* cleanup\_needed:是否需要进行teardown数据清理，但为True的时候需要进行清理,完成自己的清理代码。![image.png](pictures/cleanup_needed.png)
+* cleanup\_needed:是否需要进行teardown数据清理，但为True的时候需要进行清理,完成自己的清理代码![image.png](pictures/cleanup_needed.png)
 
 ## 三、用例脚本
 
-用例管理 Excel 每个sheet 页都会有一个 test_sheet同名.py 的 python 脚本文件，脚本整体的代码如下。
+用例管理 Excel 每个sheet 页都会有一个 test_sheet同名.py 的 python 脚本文件，脚本整体的代码如下
 
 ```python
 import unittest
@@ -370,13 +370,13 @@ if __name__ == "__main__":
 
 ## 四、用例的管理
 
-测试用例的组织管理是在 run_caselist.txt 文件内进行管理。
+测试用例的组织管理是在 run_caselist.txt 文件内进行管理
 
-* case 名称 为 test_xxx，不带 .py 后缀。
-* case 带文件夹路径名 admin/test_login。
-* 当 case 前被标记成 # 的时候代表执行的时候不执行这条 case。
+* case 名称 为 test_xxx，不带 .py 后缀
+* case 带文件夹路径名 admin/test_login
+* 当 case 前被标记成 # 的时候代表执行的时候不执行这条 case
 
-```ini
+```python
 #hr/test_getEmployeeByPage
 admin/test_login
 console/test_edit
@@ -397,7 +397,7 @@ console/test_toIndex
 
 ## 五、用例的执行
 
-用例的执行入口在run.py，在执行 case 之前需要配置好环境配置和 run.ini 配置。
+用例的执行入口在run.py，在执行 case 之前需要配置好环境配置和 run.ini 配置
 
 ### 环境配置
 
@@ -458,7 +458,7 @@ on_off = on    # 是否打印 log 文件
 
 ### 测试报告
 
-测试报告会在 reports 目路下根据日期生成一个 测试报告目录。如果打开邮件发送测试报告，聚合测试报告会发送到 receiver。
+测试报告会在 reports 目路下根据日期生成一个 测试报告目录。如果打开邮件发送测试报告，聚合测试报告会发送到 receiver
 
 ![image.png](pictures/测试报告目录.png)
 
