@@ -98,7 +98,7 @@ urllib3==2.2.3
 ### 安装教程
 
 * 从 gitlab 上通过`git pull git@git.edianzuno.cn:qa1/interface-testing.git`获取代码
-*
+* 新建
 
 
 
