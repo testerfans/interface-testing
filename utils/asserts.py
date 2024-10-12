@@ -465,12 +465,11 @@ class MyTestCase(unittest.TestCase):
                 assertIsNotNone:$.data.user.id  
                 assertIsInstance:$.data.user.id=int  
                 assertNotIsInstance:$.data.user.id=str
+                assertIs:$.data.success=True
+                assertIsNot:$.data.success=False
+                assertAlmostEqual:$.data.user.balance=2000.0
+                assertNotAlmostEqual:$.data.user.balance=2000.0
                 """
-            # assertIs:$.data.success=True
-            # assertIsNot:$.data.success=False
-            # assertAlmostEqual:$.data.user.balance=2000.0
-            # assertNotAlmostEqual:$.data.user.balance=2000.0
-
 
         handler = AssertionHandler(self)
         handler.fun_assert(response_data, asserts)
@@ -480,7 +479,6 @@ class MyTestCase(unittest.TestCase):
             <link rel="canonical" href="https://blog.csdn.net/care5752/article/details/104476355">
         """
 
-        # 更新后的 asserts 字符串示例：
         asserts = """\
         assertIn:104476355
         """

@@ -12,10 +12,10 @@
 
 ```python
 interfaceTest                                           // 测试框架名称
-├── api/                                                // 在 setup 或者 teardown 方法中可能会调用的 api,可以对 api 进行封装
+├── api/                                                // 在 setup 或者 teardown 方法中可能会调用的 api，可以对 api 进行封装
 │   └── shipment.py
-├── cases/                                              // 用例脚本管理目录,用例执行会从此目录开始找 test_*.py 文件
-│   ├── console/                                        // 系统名称:console 代表华清工作台,随意起名即可
+├── cases/                                              // 用例脚本管理目录，用例执行会从此目录开始找 test_*.py 文件
+│   ├── console/                                        // 系统名称:console 代表华清工作台，随意起名即可
 │   │   ├── recycle/                                    // 模块名称:组织管理这个模块下的接口用例，模块名必须与ddt.cases 目录中的某个 excel 同名
 │   │   │   ├── __init__.py                                 // init 文件，代表此目录是包文件，否则会找不到 case
 │   │   │   └── test_doExpressNoticeList.py             // 用例名称: test_doExpressNoticeList.py 中的 doExpressNoticeList 必须在 ddt.case 中存在 recycle.xlsx 文件
@@ -97,17 +97,369 @@ urllib3==2.2.3
 
 ### 安装教程
 
+* 安装python 3.12 版本
+* 安装pycharm 开发工具
 * 从 gitlab 上通过`git pull git@git.edianzuno.cn:qa1/interface-testing.git`获取代码
-* 新建
+* 安装依赖包 `pip3 install requirements.txt`
 
+### 分支开发
 
+为了避免大家使用同一个主干master分支编写脚本，导致彼此之间相互影响，也方便公共库在维护后大家能及时更新和拉取，各个团队的自动化脚本采用分支开发的模式。一个系统有多个人共同维护的时候，代码都对相同一个自建分支去push和pull代码即可。
+
+```python
+master
+├── dev_console_branch      // 华清分支
+├── dev_hr_branch           // 人力分支
+├── dev_crm_branch          // crm分支
+└── dev_system_branch       // xx系统分支
+```
+
+**创建自己系统分支的步骤：**
+
+* 创建自己分支 `git checkout -b dev_console_branch`
+* 关联创建远端分支`git push -u origin dev_console_branch` 这时在 Gitlab 上可以看到自己创建的分支
+
+![gitlab.png](pictures/gitlab远端分支.png?t=1728730182783)
+
+* 使用 `git branch` 查看自己目前所在分支，如果dev_console_branch是绿色，就代表我们处于当前分支了
+
+![image.png](pictures/查看当前分支.png)
+
+* 在自己的分支进行脚本开发，开发过程中尽量不要动utils/templates/run.py/read_config.py等公共使用的内容，有需要新增的功能或者发现框架BUG反馈给 @吴越 进行修改
+
+**从master合并代码的步骤：**
+
+当一些公共方法或者框架上有一些 BUG 修复后需要更新的时候，可以从master上来拉取最新的代码。
+
+* 从远端的master拉取代码 `git merge origin/master`
 
 ## 二、Excel模板
 
+
+| case\_name | priority   | method       | uri           | content\_type      | request\_type | request\_content | assertions | cleanup\_needed          |
+| ---------- | ---------- | ------------ | ------------- | ------------------ | ------------- | ---------------- | ---------- | ------------------------ |
+| 用例名称   | 用例优先级 | 请求方法类型 | 请求接口的uri | 请求的content_type | 请求的类型    | 请求的具体数据   | 断言       | 是否需要进行teardown处理 |
+
+* case_name:测试用例的名称，例如：TC-01-正常登录/TC-02-用户名错误。
+* priority:用例的优先级，选择项：P0~P4。用例执行会根据配置的优先级判断这条 case 是否执行。
+* method:请求方法，选择项：GET/POST 等。
+* uri:请求的uri，接口路径。
+* content\_type:接口实际的请求content_type，当请求是上传文件的时候不需要指定content_type。
+
+![image.png](pictures/获取content_type.png)
+
+* request\_type:请求的参数类型。
+
+
+| request\_type | request\_content                   | 说明                                                                                                                                                               |
+| ------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| params        | id=1765983                         | 这种请求大多用于GET请求，会讲参数拼到请求路径上                                                                                                                    |
+| data          | userName=wuyue&password=11223344aA | 这种请求大多用于POST请求，以表单形式进行请求                                                                                                                       |
+| json          | {"userName":"吴越","age":18}       | 用于POST请求，请求参数是JSON                                                                                                                                       |
+| file          | filename                           | 将要使用的文件放置到cases.upload文件夹下，将文件名字填写到request\_content内。<br/>注意：当上传文件的时候content\_type是不需要填写的。                             |
+| path\_vars    | 路径参数                           | 当参数是拼接到路径上的时候，需要对路径参数进行参数化。比如：/get/user/info/{userId}<br/>request\_content内使用字典形式组织参数{"userId":123}，框架会自动进行替换。 |
+
+* request\_content:请求的实际数据，如果在F12中我们直接将[载荷—查看源代码]的数据拷贝过来就可以。
+
+![image.png](pictures/查看源代码.png)
+
+针对 request_content 内的内容需要进行变化的，比如一个创建 SKU 的接口要求 SKU 的名称是变化，所以我们就需要确保 skuname 随机性和唯一性，这种情况如何来做？
+
+```python
+正常请求：
+request_content = {
+"sku_name": "联想蓝色笔记本",
+"sku_remark":"这个笔记本比较贵",
+}
+
+调整后：将sku_name 
+request_content = {
+"sku_name": "{sku_name}",
+"sku_remark":"这个笔记本比较贵",
+}
+```
+
+在测试脚本中对{}中的内容进行参数化替换：
+
+![image.png](pictures/替换花括号参数.png)
+
+* assertions:
+
+断言请求采取了使用与assert类相同的方式，虽然有些难以记忆，但框架针对断言部分会相对好实现一些。框架支持了几乎所有的断言方式，包括：assertEqual、assertNotEqual、assertIn等常用断言。
+
+断言在 Excel 内编写的时候需要特别注意：断言的书写不区分大小写，但字母顺序不能错，否则无法匹配。我用华清接口验证了一下，大部分接口都是可以使用assertEqual和assertIn完成断言的。
+
+下面给出几个示例：
+
+**断言示例 1：返回JSON数据**
+
+```python
+response_data = {
+            "status": 200,
+            "message": "operation successful",
+            "data": {
+                "user": {
+                    "id": 12345,
+                    "name": "Alice",
+                    "roles": ["admin", "user"],
+                    "profile": {
+                        "age": 30,
+                        "hobbies": ["reading", "cycling"],
+                        "location": {"country": "USA", "state": "California"}
+                    },
+                    "tags": {"tag1": "A", "tag2": "B", "tag3": "C"},
+                    "balance": 2000.00000001,
+                    "threshold": 1000.0,
+                    "list_value": [5, 10, 15],
+                    "tuple_value": (1, 2, 3),
+                    "set_value": {1, 2, 3},
+                    "history": None,
+                },
+                "success": True,
+            }
+        }
+
+        asserts = """
+                assertEqual:$.status=200
+                assertEqual:$.data.user.roles[0]=admin  
+                assertNotEqual:$.message=failed  
+                assertSequenceEqual:$.data.user.roles=['admin', 'user']
+                assertListEqual:$.data.user.roles=['admin', 'user']  
+                assertTupleEqual:$.data.user.tuple_value=(1, 2, 3)  
+                assertSetEqual:$.data.user.set_value={1, 2, 3}  
+                assertIn:operation successful  
+                assertNotIn:error  
+                assertDictEqual:$.data.user.tags={'tag1': 'A', 'tag2': 'B', 'tag3': 'C'}  
+                assertCountEqual:$.data.user.tags={'tag1': 'A', 'tag2': 'B', 'tag3': 'C'}  
+                assertMultiLineEqual:$.data.user.name=Alice  
+                assertLess:$.data.user.profile.age=40 
+                assertLessEqual:$.data.user.profile.age=30  
+                assertGreater:$.data.user.profile.age=20
+                assertGreaterEqual:$.data.user.profile.age=30  
+                assertIsNone:$.data.user.history  
+                assertIsNotNone:$.data.user.id  
+                assertIsInstance:$.data.user.id=int  
+                assertNotIsInstance:$.data.user.id=str
+                assertIs:$.data.success=True
+                assertIsNot:$.data.success=False
+                assertAlmostEqual:$.data.user.balance=2000.0
+                assertNotAlmostEqual:$.data.user.balance=2000.0
+                """
+```
+
+**断言示例 2：返回文本数据**
+
+```python
+        response_data = """
+            <link rel="canonical" href="https://blog.csdn.net/care5752/article/details/104476355">
+        """
+
+        asserts = """\
+        assertIn:104476355
+        """
+```
+
+* cleanup\_needed:是否需要进行teardown数据清理，但为True的时候需要进行清理,完成自己的清理代码。![image.png](pictures/cleanup_needed.png)
+
 ## 三、用例脚本
+
+用例管理 Excel 每个sheet 页都会有一个 test_sheet同名.py 的 python 脚本文件，脚本整体的代码如下。
+
+```python
+import unittest
+import os
+import inspect
+from parameterized import parameterized
+import read_config as readConfig
+from utils import excel_parser, request_control as rc
+from common import common as bizCom
+from utils.log import MyLog
+from utils.wrappers import *
+from utils.asserts import AssertionHandler
+from faker import Faker
+
+
+log = MyLog.get_log()
+logger = log.get_logger()
+
+# 获取当前脚本的文件名（不带扩展名）,脚本名称和Excel sheet页名称保持一致，否则找不到。
+sheet_name = os.path.splitext(os.path.basename(inspect.getfile(inspect.currentframe())))[0].split('_')[1]
+
+# 获取当前脚本所在的目录名
+script_dir = os.path.basename(os.path.dirname(inspect.getfile(inspect.currentframe())))
+
+# 获取测试用例数据
+case_xls = excel_parser.get_xls(f"{script_dir}.xlsx", sheet_name)
+
+config = readConfig.ReadConfig()
+
+# 获取优先级过滤器并转换为大写
+priority_filter = config.get_priority_filter()
+
+
+class ModifySystemRemark(unittest.TestCase):
+
+    def setUp(self):
+        """
+        测试前的准备工作
+        """
+        self.cookies = bizCom.get_admin_cookie()
+        self.info = None  # 初始化信息
+        self.response = None  # 初始化响应
+        self.fake = Faker(locale='zh_CN')
+        self.params = {}
+        self.handler = AssertionHandler(self)
+
+    @parameterized.expand(case_xls)
+    @filter(priority_filter)
+    @retry()
+    @delay()
+    def test_modifySystemRemark(self, case_name, priority, method, uri,
+                                  content_type, request_type, request_content, assertions, cleanup_needed):
+        """
+        case描述
+        """
+        self.start_time = time.time()
+        self.case_name = self.__str__().split('(')[1].split(')')[0]
+        self.assertions = assertions
+        self.cleanup_needed = cleanup_needed
+
+        # 第一步：设置请求头。因为请求头各个系统存在特殊的情况，比如token、cookie，所以需要单独在case内设置。
+        headers = {"Content-Type": content_type, "Cookie": self.cookies}
+
+        # 第二步：对请求内容进行替换，比如：时间、姓名、手机号等，确保请求是不重复的
+        self.params = {}
+        request_content = rc.replace_placeholder(request_content, **self.params)
+
+        # 第三步：发送请求
+        self.response = rc.RequestControl(method, uri, headers, request_type, request_content).send_request()
+
+        # 第四步：检查结果
+        self.checkResult()
+
+    def tearDown(self):
+        """
+        测试后的清理工作
+        """
+        if self.cleanup_needed:
+            # 根据自己的数据进行清理
+            from utils.config_db import MySQLDatabase
+            update_remark_sql = "update db_saas_workbench.t_order set system_remark = null where id = 1767039"
+            db = MySQLDatabase()
+            db.execute_sql(db_name="db_saas_workbench", sql=update_remark_sql)
+
+        # 第五步：记录执行结果
+        self.end_time = time.time()
+        log.build_case_line(self.case_name, self.handler.assert_status, self.start_time - self.end_time)
+
+    @decrypt_response
+    def checkResult(self):
+        """
+        检查测试结果
+        self.info 在装饰器decrypt_response内已经进行了赋值并且进行了解密动作，后面self.info可以直接进行使用。
+        """
+        # print(self.info)
+        self.handler.fun_assert(self.info, self.assertions)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+```
 
 ## 四、用例的管理
 
+测试用例的组织管理是在 run_caselist.txt 文件内进行管理。
+
+* case 名称 为 test_xxx，不带 .py 后缀
+* case 带文件夹路径名 admin/test_login
+* 当 case 前被标记成 # 的时候代表执行的时候不执行这条 case
+
+```ini
+#hr/test_getEmployeeByPage
+admin/test_login
+console/test_edit
+console/test_getUserMenusByParentId
+console/test_import
+console/test_modifyDetailReceiver
+console/test_orderDetailIndex
+console/test_query
+console/test_queryAll
+console/test_queryProvinceAll
+console/test_view
+
+console/test_doExpressNoticeList
+console/test_list
+console/test_modifyNoticeExpressRemark
+console/test_toIndex
+```
+
 ## 五、用例的执行
 
-### 六、用例的执行
+用例的执行入口在run.py，在执行 case 之前需要配置好环境配置和 run.ini 配置。
+
+### 环境配置
+
+```ini
+ [EMAIL]
+mail_host = smtp.exmail.qq.com
+mail_user = wuyue1@edianyun.com
+mail_pass = Woodward123!@#
+mail_port = 465
+sender = wuyue1@edianyun.com
+receiver = wuyue1@edianyun.com  # 邮件接收方，多人用 email1/email2 方式隔开
+subject = 测试邮件
+content = 测试邮件内容
+on_off = off  # 是否发送邮件开关
+
+[DINGDING]
+on_off = off  # 是否发送钉钉消息开关
+callback_url = https://oapi.dingtalk.com/robot/send?access_token=9635733cefcc9133a22c59f1d9ca4f33dd1ca52af13ca261d44c89bcd96126dd   # 钉钉机器人回调地址，安全认证写【测试】
+
+[HTTP]
+scheme = https
+;baseurl = test-hr.edianzu.cn
+baseurl = test-console.edianzu.cn    # 系统域名
+port = 443
+timeout = 10.0
+
+[DATABASE]
+host = test-database.edianzu.cn
+username = db_public_w
+password = Mysql_123
+port = 3306
+
+[ADMIN]
+scheme = https
+baseurl = test-admin.edianzu.cn   # admin 系统域名
+username = wuyue    # admin 系统用户名
+password = 11223344aA   # admin 系统密码
+
+
+[DECORATOR]
+decrypt_url = https://test-data-security.edianzu.cn/data/decry    # 加解密请求域名
+```
+
+### 运行配置
+
+```ini
+[ENV]
+env = test    # 读取哪个环境配置文件
+
+# env = pre
+# env = prod
+[PRIORITY]
+priority =    # 要执行用例的优先级 不写默认全部执行。P0,P1,P2,P3,P4 逗号分割
+
+[LOG]
+on_off = on    # 是否打印 log 文件
+```
+
+### 测试报告
+
+测试报告会在 reports 目路下根据日期生成一个 测试报告目录。如果打开邮件发送测试报告，聚合测试报告会发送到 receiver。
+
+![image.png](pictures/测试报告目录.png)
+
+![image.png](pictures/测试报告.png)

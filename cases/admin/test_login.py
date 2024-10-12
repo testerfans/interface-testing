@@ -59,7 +59,7 @@ class Login(unittest.TestCase):
         headers = {"Content-Type": content_type, "Cookie": self.cookies}
 
         # 第二步：对请求内容进行替换，比如：时间、姓名、手机号等，确保请求是不重复的
-        self.params = {}
+        self.params = {"sku_name": self.fake.word()}
         request_content = rc.replace_placeholder(request_content, **self.params)
 
         # 第三步：发送请求
