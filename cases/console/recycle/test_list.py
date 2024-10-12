@@ -2,13 +2,12 @@ import unittest
 import os
 import inspect
 from parameterized import parameterized
-import readConfig as readConfig
-from common import excelParser
-from common import request_control as rc
-from common import bizCommon as bizCom
-from common.log import MyLog
-from common.wrappers import *
-from common.asserts import AssertionHandler
+import read_config as readConfig
+from utils import excel_parser, request_control as rc
+from common import common as bizCom
+from utils.log import MyLog
+from utils.wrappers import *
+from utils.asserts import AssertionHandler
 from faker import Faker
 
 log = MyLog.get_log()
@@ -21,7 +20,7 @@ sheet_name = os.path.splitext(os.path.basename(inspect.getfile(inspect.currentfr
 script_dir = os.path.basename(os.path.dirname(inspect.getfile(inspect.currentframe())))
 
 # 获取测试用例数据
-case_xls = excelParser.get_xls(f"{script_dir}.xlsx", sheet_name)
+case_xls = excel_parser.get_xls(f"{script_dir}.xlsx", sheet_name)
 
 config = readConfig.ReadConfig()
 

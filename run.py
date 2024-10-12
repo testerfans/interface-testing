@@ -7,12 +7,12 @@
 
 import os
 import unittest
-import readConfig as readConfig
+import read_config as readConfig
 from HTMLTestRunner import HTMLTestRunner
-from common.configEmail import MyEmail
-from common import report
-from common.log import MyLog
-from common.configDingDing import DingTalkNotifier
+from utils.config_email import MyEmail
+from utils import report
+from utils.log import MyLog
+from utils.config_dingding import DingTalkNotifier
 config = readConfig.ReadConfig()
 log = MyLog.get_log()
 logger = log.get_logger()
@@ -23,8 +23,8 @@ class AllTest:
     def __init__(self):
         self.report_path = report.report_path
         self.email_on_off = config.get_email("on_off")
-        self.case_list_file = os.path.join(readConfig.proDir, "runCaselist.txt")
-        self.case_file = os.path.join(readConfig.proDir, "cases")
+        self.case_list_file = os.path.join(readConfig.pro_dir, "run_caselist.txt")
+        self.case_file = os.path.join(readConfig.pro_dir, "cases")
         self.dingding_on_off = config.get_dingding("on_off")
         self.caseList = []
         self.email = MyEmail.get_email()

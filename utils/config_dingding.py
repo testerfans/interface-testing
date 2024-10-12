@@ -2,8 +2,8 @@ import os
 import requests
 import json
 from bs4 import BeautifulSoup
-from common.report import Report
-from readConfig import ReadConfig
+from utils.report import Report
+from read_config import ReadConfig
 
 report = Report()
 config = ReadConfig()

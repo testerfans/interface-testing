@@ -1,15 +1,16 @@
 import requests
-import readConfig as readConfig
-from common.log import MyLog as Log
+import read_config
+from utils.log import MyLog as Log
 import json
 import os
 import re
 
-config = readConfig.ReadConfig()
 log = Log.get_log()
 logger = log.get_logger()
-proDir = readConfig.proDir
+config = read_config.ReadConfig()
+pro_dir = read_config.pro_dir
 timeout = 10
+
 
 def replace_placeholder(data, **kwargs):
     """
@@ -77,33 +78,26 @@ class RequestControl:
         else:
             self.url = self.admin_scheme + '://' + self.admin_host+'/' + uri
 
-    def set_files(self, filenames):
-        """
-        设置上传文件，支持多文件上传
-        :param filenames: 以逗号分隔的文件名字符串，如 'file1.txt,file2.txt'
-        """
-        if filenames:
-            file_list = filenames.split(',')
+    def set_file(self, filename):
+        if filename:
+            # 构建文件路径
+            file_path = os.path.join(pro_dir, 'ddt', 'upload', filename)
 
-            for file in file_list:
-                # 构建文件路径
-                file_path = os.path.join(proDir, 'ddt', 'upload', file)
-
-                # 检查文件是否存在
-                if os.path.exists(file_path):
-                    self.files[file] = open(file_path, 'rb')
-                else:
-                    print(f"{file} 在 {file_path} 不存在")
+            # 检查文件是否存在
+            if os.path.exists(file_path):
+                self.files['file'] = (filename, open(file_path, 'rb'))
+            else:
+                print(f"File {filename} does not exist at {file_path}")
         else:
-            print("没有选择要上传的文件。")
+            print("No file specified for upload.")
 
-    def close_files(self):
+    def close_file(self):
         """
         关闭所有已打开的文件资源
         """
-        for file in self.files.values():
-            file.close()
-        self.files.clear()
+        file = self.file['file']
+        file.close()
+        file.clear()
 
     def send_request(self):
         """
@@ -120,9 +114,9 @@ class RequestControl:
         elif self.request_type == 'data':
             self.response = self.request_type_for_data()
         elif self.request_type == 'file':
-            self.set_files(self.request_content)
+            self.set_file(self.request_content)
             self.response = self.request_type_for_file()
-            self.close_files()
+            # self.close_file()
         elif self.request_type == 'export': # TODO:方法未完全实现
             self.response = self.request_type_for_file()
         else:

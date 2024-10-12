@@ -1,5 +1,6 @@
 import difflib
 import unittest
+import json
 import re
 
 
@@ -9,7 +10,7 @@ class AssertionHandler:
         self.test_case = test_case
         self.assert_status = "PASS"
 
-    def fun_assert(self, response, asserts):
+    def fun_assert(self, response:str, asserts:str):
         """
         根据指定的断言类型对响应进行检查，并记录执行结果。
         :param response: 接口响应
@@ -25,6 +26,7 @@ class AssertionHandler:
             if not assertion.strip():
                 continue
 
+            # 提取断言类型和内容
             assert_type, assert_content = assertion.split(':', 1)
             assert_type = assert_type.strip()
             assert_type = assert_type.upper()
@@ -99,11 +101,35 @@ class AssertionHandler:
                 self.assert_status = "FAILED"
                 raise ValueError(f"未知断言类型: {assert_type}")
 
+    # 定义具体的断言方法
+    # 示例：assertEqual(response, '$.data.id=1')
     def assert_equal(self, response, content):
         path, expected_value = content.split('=')
-        actual_value = self.get_json_value(response, path)
+
+        # 当 path 为空时，直接比较 response 和 expected_value
+        if path == '$':
+            actual_value = str(response)
+        else:
+            # 如果是 JSON 格式，尝试获取路径值
+            try:
+                actual_value = self.get_json_value(response, path)
+            except (json.JSONDecodeError, KeyError):
+                # 如果解析 JSON 出错或路径不存在，直接用 response 进行比对
+                actual_value = response
+
+        # 处理 expected_value 类型,对期望值进行类型转换
         if isinstance(actual_value, int):
             expected_value = int(expected_value)
+        elif isinstance(actual_value, float):
+            expected_value = float(expected_value)
+        elif isinstance(actual_value, bool):
+            expected_value = expected_value.lower() == 'true'  # 将字符串 'true' 转换为布尔值 True，'false' 转换为 False
+        elif isinstance(actual_value, list):
+            expected_value = json.loads(expected_value)  # 如果是列表或字典类型，从字符串转换为对应的 Python 对象
+        elif isinstance(actual_value, dict):
+            expected_value = json.loads(expected_value)  # 将 JSON 字符串转换为字典
+
+        # 执行断言
         self.test_case.assertEqual(actual_value, expected_value)
 
     def assert_not_equal(self, response, content):
@@ -265,6 +291,7 @@ class AssertionHandler:
         value = re.sub(r'[“”‘’]', '"', value)  # 替换中文引号
         # 可以继续添加更多替换规则
         return value.strip()  # 去掉首尾空格
+
     def _assert_type_similarity(self, assert_type, threshold=1):
         # 获取相似的断言类型
         standard_assert_types = [
@@ -282,6 +309,7 @@ class AssertionHandler:
             if similarity >= threshold:  # 相似度阈值为 80%
                 return standard_type
         return None
+
     def get_json_value(self, json_data, jsonpath_expr):
         # 解析 JSONPath 表达式并提取对应值
         keys = jsonpath_expr.replace('$.', '').split('.')

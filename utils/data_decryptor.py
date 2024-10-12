@@ -1,7 +1,7 @@
 import re
 import json
 import requests
-from readConfig import ReadConfig
+from read_config import ReadConfig
 
 config = ReadConfig()
 
