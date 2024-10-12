@@ -4,9 +4,9 @@
 
 本框架使用python+unittest+requests+httmrunner+excel+log+jenkins(ci部分待接入)实现的接口自动化框架。
 
-* Git地址：http://git.edianzuno.cn/qa1/interface-testing
-* 项目维护人：吴越
-* python版本：3.12.3
+* Git地址：http://git.edianzuno.cn/qa1/interface-testing。
+* 项目维护人：吴越。
+* python版本：3.12.3。
 
 ### 目录结构
 
@@ -97,10 +97,10 @@ urllib3==2.2.3
 
 ### 安装教程
 
-* 安装python 3.12 版本
-* 安装pycharm 开发工具
-* 从 gitlab 上通过`git pull git@git.edianzuno.cn:qa1/interface-testing.git`获取代码
-* 安装依赖包 `pip3 install requirements.txt`
+* 安装python 3.12 版本。
+* 安装pycharm 开发工具。
+* 从 gitlab 上通过`git pull git@git.edianzuno.cn:qa1/interface-testing.git`获取代码。
+* 安装依赖包 `pip3 install requirements.txt`。
 
 ### 分支开发
 
@@ -116,22 +116,22 @@ master
 
 **创建自己系统分支的步骤：**
 
-* 创建自己分支 `git checkout -b dev_console_branch`
-* 关联创建远端分支`git push -u origin dev_console_branch` 这时在 Gitlab 上可以看到自己创建的分支
+* 创建自己分支 `git checkout -b dev_console_branch`。
+* 关联创建远端分支`git push -u origin dev_console_branch` 这时在 Gitlab 上可以看到自己创建的分支。
 
 ![gitlab.png](pictures/gitlab远端分支.png?t=1728730182783)
 
-* 使用 `git branch` 查看自己目前所在分支，如果dev_console_branch是绿色，就代表我们处于当前分支了
+* 使用 `git branch` 查看自己目前所在分支，如果dev_console_branch是绿色，就代表我们处于当前分支了。
 
 ![image.png](pictures/查看当前分支.png)
 
-* 在自己的分支进行脚本开发，开发过程中尽量不要动utils/templates/run.py/read_config.py等公共使用的内容，有需要新增的功能或者发现框架BUG反馈给 @吴越 进行修改
+* 在自己的分支进行脚本开发，开发过程中尽量不要动utils/templates/run.py/read_config.py等公共使用的内容，有需要新增的功能或者发现框架BUG反馈给 @吴越 进行修改。
 
 **从master合并代码的步骤：**
 
 当一些公共方法或者框架上有一些 BUG 修复后需要更新的时候，可以从master上来拉取最新的代码。
 
-* 从远端的master拉取代码 `git merge origin/master`
+* 从远端的master拉取代码 `git merge origin/master` 。
 
 ## 二、Excel模板
 
@@ -372,9 +372,9 @@ if __name__ == "__main__":
 
 测试用例的组织管理是在 run_caselist.txt 文件内进行管理。
 
-* case 名称 为 test_xxx，不带 .py 后缀
-* case 带文件夹路径名 admin/test_login
-* 当 case 前被标记成 # 的时候代表执行的时候不执行这条 case
+* case 名称 为 test_xxx，不带 .py 后缀。
+* case 带文件夹路径名 admin/test_login。
+* 当 case 前被标记成 # 的时候代表执行的时候不执行这条 case。
 
 ```ini
 #hr/test_getEmployeeByPage
