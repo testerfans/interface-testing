@@ -262,7 +262,7 @@ response_data = {
 
 * cleanup\_needed:是否需要进行teardown数据清理，但为True的时候需要进行清理,完成自己的清理代码![image.png](pictures/cleanup_needed.png)
 
-## 四、用例的管理
+## 三、用例的管理
 
 ### 创建用例模板
 
@@ -423,7 +423,7 @@ test_importFromFile
 test_select
 ```
 
-## 五、用例的执行
+## 四、用例的执行
 
 用例的执行入口在run.py，在执行 case 之前需要配置好环境配置和 run.ini 配置
 
@@ -484,7 +484,7 @@ priority =    # 要执行用例的优先级 不写默认全部执行。P0,P1,P2,
 on_off = on    # 是否打印 log 文件
 ```
 
-### 测试报告
+## 五、测试报告
 
 测试报告会在 reports 目路下根据日期生成一个 测试报告目录。如果打开邮件发送测试报告，聚合测试报告会发送到 receiver
 
