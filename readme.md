@@ -34,7 +34,7 @@ interfaceTest                                           // 测试框架名称
 |   |-- pre_config.ini                                  // pre 环境配置
 |   |-- test_config.ini                                 // test 环境配置
 |-- ddt/                                                // 数据驱动 Excel 文件和用例执行需要依赖的文件
-|   |-- cases/                                          // 用例 Excel文件,支持xlsx 和 .csv 格式，但模板要保持统一
+|   |-- cases/                                          // 用例 Excel文件,支持xlsx 和 .csv 格式,但模板要保持统一
 |   |   |-- recycle.xlsx
 |   |   |-- shipment.xlsx
 |   |   |-- system.xlsx
@@ -58,7 +58,7 @@ interfaceTest                                           // 测试框架名称
 |   |-- log.py                                          // 日志打印
 |   |-- report.py                                       // 测试报告生成和聚合
 |   |-- request_control.py                              // http请求
-|   |-- wrappers.py                                     // 装饰器,包括重试、延迟、解密
+|   |-- wrappers.py                                     // 装饰器,包括重试 延迟 解密
 |-- read_config.py                                      // 配置操作
 |-- readme.md                                           // readme.md 文档
 |-- requirements.txt                                    // 依赖清单
