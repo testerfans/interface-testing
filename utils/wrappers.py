@@ -10,10 +10,13 @@ def filter(priority_filter):
         def wrapper(self, *args, **kwargs):
             case_name = args[0]
             priority = args[1].upper()  # 将当前测试用例的优先级转换为大写
-
             # 如果 priority_filter 为空，则执行所有测试用例
             if priority_filter != '' and priority not in priority_filter:
-                self.skipTest(f"Skipped test {case_name} due to priority filter.")
+                self._skipped = True  # 标志该用例被跳过
+                self.skipTest(f"跳过： {case_name} 因为设定优先级不匹配.")
+            else:
+                self._skipped = False  # 标志该用例未被跳过
+
             return test_func(self, *args, **kwargs)
 
         return wrapper
@@ -72,6 +75,23 @@ def test_function():
     # 在这里引发异常以测试重试
     raise ValueError("An error occurred!")
 
+
+def skip_teardown_if_skipped(teardown_func):
+    """
+    装饰器：检查测试用例是否被跳过，如果被跳过则不执行 teardown
+    """
+
+    @wraps(teardown_func)
+    def wrapper(self, *args, **kwargs):
+        # 如果测试用例被跳过，则不执行 teardown
+        if hasattr(self, '_skipped') and self._skipped:
+            self.log.build_case_skipped(self.case_name, 'skipped')
+            return  # 跳过清理操作
+
+        # 正常执行 teardown 方法
+        return teardown_func(self, *args, **kwargs)
+
+    return wrapper
 
 
 if __name__ == "__main__":

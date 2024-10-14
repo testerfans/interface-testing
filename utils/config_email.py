@@ -29,7 +29,7 @@ class Email:
         # 获取收件人列表
         self.value = config.get_email("receiver")
         self.receiver = []
-        for n in str(self.value).split("/"):
+        for n in str(self.value).split(","):
             self.receiver.append(n)
 
         # 配置邮件主题 TODO：感觉用date并不合适，可以直接获取报告名称，后续优化

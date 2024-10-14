@@ -13,9 +13,11 @@ from utils.config_email import MyEmail
 from utils import report
 from utils.log import MyLog
 from utils.config_dingding import DingTalkNotifier
-config = readConfig.ReadConfig()
+
 log = MyLog.get_log()
 logger = log.get_logger()
+
+config = readConfig.ReadConfig()
 report = report.Report()
 
 
@@ -23,7 +25,7 @@ class AllTest:
     def __init__(self):
         self.report_path = report.report_path
         self.email_on_off = config.get_email("on_off")
-        self.case_list_file = os.path.join(readConfig.pro_dir, "run_caselist.txt")
+        self.case_list_file = os.path.join(readConfig.pro_dir, "run_caselist.ini")
         self.case_file = os.path.join(readConfig.pro_dir, "cases")
         self.dingding_on_off = config.get_dingding("on_off")
         self.caseList = []
@@ -39,7 +41,7 @@ class AllTest:
         fb = open(self.case_list_file)
         for value in fb.readlines():
             data = str(value).strip()
-            if data != '' and not data.startswith("#"):
+            if data.startswith('test_'):
                 self.caseList.append(data.replace("\n", ""))
         fb.close()
 
@@ -54,6 +56,7 @@ class AllTest:
 
         for case in self.caseList:
             case_name = case.split("/")[-1]
+            case_name = case_name.split(".")[0]
             print(case_name + ".py")
 
             # 发现测试用例
@@ -99,14 +102,14 @@ class AllTest:
             elif self.dingding_on_off == 'off':
                 logger.info("不发送钉钉通知.")
             else:
-                logger.warning("Unknow state.")
+                logger.warning("开关状态错误.")
 
             if self.email_on_off == 'on':
                 self.email.send_email(report_path=report.get_report_path())
             elif self.email_on_off == 'off':
                 logger.info("不发送邮件.")
             else:
-                logger.warning("Unknow state.")
+                logger.warning("开关状态错误.")
 
 
 if __name__ == '__main__':

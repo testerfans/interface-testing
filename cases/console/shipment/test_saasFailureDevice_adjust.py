@@ -10,11 +10,9 @@ from utils.wrappers import *
 from utils.asserts import AssertionHandler
 from faker import Faker
 
-log = MyLog.get_log()
-logger = log.get_logger()
 
 # 获取当前脚本的文件名（不带扩展名）,脚本名称和Excel sheet页名称保持一致，否则找不到。
-sheet_name = os.path.splitext(os.path.basename(inspect.getfile(inspect.currentframe())))[0].split('_')[1]
+sheet_name = os.path.splitext(os.path.basename(inspect.getfile(inspect.currentframe())))[0].split('_', 1)[1]
 
 # 获取当前脚本所在的目录名
 script_dir = os.path.basename(os.path.dirname(inspect.getfile(inspect.currentframe())))
@@ -24,20 +22,24 @@ case_xls = excel_parser.get_xls(f"{script_dir}.xlsx", sheet_name)
 
 config = readConfig.ReadConfig()
 
+
 # 获取优先级过滤器并转换为大写
 priority_filter = config.get_priority_filter()
 
 
-class ExpressList(unittest.TestCase):
+class SaasFailureDeviceAdjust(unittest.TestCase):
 
     def setUp(self):
         """
         测试前的准备工作
         """
+        self.log = MyLog.get_log()
+        self.logger = self.log.get_logger()
         self.cookies = bizCom.get_admin_cookie()
         self.info = None  # 初始化信息
         self.response = None  # 初始化响应
         self.fake = Faker(locale='zh_CN')
+        self.case_name = self.__str__().split('(')[1].split(')')[0]
         self.params = {}
         self.handler = AssertionHandler(self)
 
@@ -45,13 +47,12 @@ class ExpressList(unittest.TestCase):
     @filter(priority_filter)
     @retry()
     @delay()
-    def test_express_list(self, case_name, priority, method, uri,
+    def test_saasFailureDeviceAdjust(self, case_name, priority, method, uri,
                   content_type, request_type, request_content, assertions, cleanup_needed):
         """
         case描述
         """
         self.start_time = time.time()
-        self.case_name = self.__str__().split('(')[1].split(')')[0]
         self.assertions = assertions
         self.cleanup_needed = cleanup_needed
 
@@ -68,6 +69,7 @@ class ExpressList(unittest.TestCase):
         # 第四步：检查结果
         self.checkResult()
 
+    @skip_teardown_if_skipped
     def tearDown(self):
         """
         测试后的清理工作
@@ -76,7 +78,7 @@ class ExpressList(unittest.TestCase):
             pass
         # 第五步：记录执行结果
         self.end_time = time.time()
-        log.build_case_line(self.case_name, self.handler.assert_status, self.start_time - self.end_time)
+        self.log.build_case_line(self.case_name, self.handler.assert_status, self.start_time - self.end_time)
 
     @decrypt_response
     def checkResult(self):

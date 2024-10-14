@@ -14,12 +14,12 @@
 interfaceTest                                           // 测试框架名称
 |-- api/                                                // 在 setup 或者 teardown 方法中可能会调用的 api,可以对 api 进行封装
 |   |-- shipment.py
-|-- cases/                                              // 用例脚本管理目录，用例执行会从此目录开始找 test_*.py 文件
+|-- cases/                                              // 用例脚本管理目录,用例执行会从此目录开始找 test_*.py 文件
 |   |-- console/                                        // 系统名称:console 代表华清工作台,随意起名即可
 |   |   |-- recycle/                                    // 模块名称:组织管理这个模块下的接口用例,模块名必须与ddt.cases 目录中的某个 excel 同名
 |   |   |   |-- __init__.py                             // init 文件,代表此目录是包文件,否则会找不到 case
 |   |   |   |-- test_doExpressNoticeList.py             // 用例名称:test_doExpressNoticeList.py 中的 doExpressNoticeList 必须在 ddt.case 中存在 recycle.xlsx 文件
-|   |   |-- shipment/                                   // 华清的发货管理功能模块,标识分模块管理用例，否则在一个 Excel 内 sheet 页太多用例不好维护
+|   |   |-- shipment/                                   // 华清的发货管理功能模块,标识分模块管理用例,否则在一个 Excel 内 sheet 页太多用例不好维护
 |   |   |   |-- __init__.py
 |   |   |   |-- test_edit.py
 |   |   |-- system/
@@ -262,9 +262,18 @@ response_data = {
 
 * cleanup\_needed:是否需要进行teardown数据清理，但为True的时候需要进行清理,完成自己的清理代码![image.png](pictures/cleanup_needed.png)
 
-## 三、用例脚本
+## 四、用例的管理
 
-用例管理 Excel 每个sheet 页都会有一个 test_sheet同名.py 的 python 脚本文件，脚本整体的代码如下
+### 创建用例模板
+
+* 在 PyCharm 中,点击 `File` > `Settings` (或 `Preferences` on macOS)
+* 在左侧导航栏中,选择 `Editor` > `File and Code Templates`
+* 在 `File and Code Templates` 页面,点击 `+` 按钮以创建一个新的模板
+* 为你的模板取一个名字,比如 `TestTemplate`
+* 在右侧的模板编辑框中,将 /templates/test_templates.py 文件内容拷贝到模板内:
+  * 将class Template 替换成 class ${ClassName}
+  * 将test_template 替换成 class test_${MethodName}
+* 应用并保存,后续在创建文件的时候可以使用这个模板,会询问替换${}内的值
 
 ```python
 import unittest
@@ -280,11 +289,8 @@ from utils.asserts import AssertionHandler
 from faker import Faker
 
 
-log = MyLog.get_log()
-logger = log.get_logger()
-
 # 获取当前脚本的文件名（不带扩展名）,脚本名称和Excel sheet页名称保持一致，否则找不到。
-sheet_name = os.path.splitext(os.path.basename(inspect.getfile(inspect.currentframe())))[0].split('_')[1]
+sheet_name = os.path.splitext(os.path.basename(inspect.getfile(inspect.currentframe())))[0].split('_', 1)[1]
 
 # 获取当前脚本所在的目录名
 script_dir = os.path.basename(os.path.dirname(inspect.getfile(inspect.currentframe())))
@@ -294,20 +300,24 @@ case_xls = excel_parser.get_xls(f"{script_dir}.xlsx", sheet_name)
 
 config = readConfig.ReadConfig()
 
+
 # 获取优先级过滤器并转换为大写
 priority_filter = config.get_priority_filter()
 
 
-class ModifySystemRemark(unittest.TestCase):
+class ${ClassName}(unittest.TestCase):
 
     def setUp(self):
         """
         测试前的准备工作
         """
+        self.log = MyLog.get_log()
+        self.logger = self.log.get_logger()
         self.cookies = bizCom.get_admin_cookie()
         self.info = None  # 初始化信息
         self.response = None  # 初始化响应
         self.fake = Faker(locale='zh_CN')
+        self.case_name = self.__str__().split('(')[1].split(')')[0]
         self.params = {}
         self.handler = AssertionHandler(self)
 
@@ -315,13 +325,12 @@ class ModifySystemRemark(unittest.TestCase):
     @filter(priority_filter)
     @retry()
     @delay()
-    def test_modifySystemRemark(self, case_name, priority, method, uri,
-                                  content_type, request_type, request_content, assertions, cleanup_needed):
+    def test_${MethodName}(self, case_name, priority, method, uri,
+                  content_type, request_type, request_content, assertions, cleanup_needed):
         """
         case描述
         """
         self.start_time = time.time()
-        self.case_name = self.__str__().split('(')[1].split(')')[0]
         self.assertions = assertions
         self.cleanup_needed = cleanup_needed
 
@@ -338,20 +347,16 @@ class ModifySystemRemark(unittest.TestCase):
         # 第四步：检查结果
         self.checkResult()
 
+    @skip_teardown_if_skipped
     def tearDown(self):
         """
         测试后的清理工作
         """
         if self.cleanup_needed:
-            # 根据自己的数据进行清理
-            from utils.config_db import MySQLDatabase
-            update_remark_sql = "update db_saas_workbench.t_order set system_remark = null where id = 1767039"
-            db = MySQLDatabase()
-            db.execute_sql(db_name="db_saas_workbench", sql=update_remark_sql)
-
+            pass
         # 第五步：记录执行结果
         self.end_time = time.time()
-        log.build_case_line(self.case_name, self.handler.assert_status, self.start_time - self.end_time)
+        self.log.build_case_line(self.case_name, self.handler.assert_status, self.start_time - self.end_time)
 
     @decrypt_response
     def checkResult(self):
@@ -369,31 +374,53 @@ if __name__ == "__main__":
 
 ```
 
-## 四、用例的管理
+### 使用用例模板
 
-测试用例的组织管理是在 run_caselist.txt 文件内进行管理
+* 创建文件的时候选择 `new-TestTemplates`
+* 选择模板后会弹出如下页面
 
-* case 名称 为 test_xxx，不带 .py 后缀
-* case 带文件夹路径名 admin/test_login
-* 当 case 前被标记成 # 的时候代表执行的时候不执行这条 case
+![.png](pictures/替换模板内参数.png?t=1728913251491)
 
-```python
-#hr/test_getEmployeeByPage
-admin/test_login
-console/test_edit
-console/test_getUserMenusByParentId
-console/test_import
-console/test_modifyDetailReceiver
-console/test_orderDetailIndex
-console/test_query
-console/test_queryAll
-console/test_queryProvinceAll
-console/test_view
+* 点击OK,生成脚本文件
 
-console/test_doExpressNoticeList
-console/test_list
-console/test_modifyNoticeExpressRemark
-console/test_toIndex
+### 用例的组织
+
+测试用例的执行管理是在 run_caselist.ini 文件
+
+* [admin] 为模块名
+* case 名称 为 test_xxx 或者 test_xxx.py 均可
+* 当 case 前被标记成 ; 的时候代表不执行这条 case
+
+```ini
+[admin]
+;test_login.py
+[procurement]
+test_queryProcureApplyList_list
+[recycle]
+test_doExpressNoticeList
+test_express_list
+test_modifyNoticeExpressRemark
+test_toIndex
+[shipment]
+test_edit
+test_express_query
+test_getSystemRemarkByOrderId
+test_getUserMenusByParentId
+test_import
+test_modifyDetailReceiver
+test_modifySystemRemark
+test_orderDetailIndex
+test_query
+test_queryAll
+test_queryProvinceAll
+test_saasFailureDevice_adjust
+test_saasFailureDevice_getList
+test_saasFailureDevice_recover
+test_select
+test_view
+[system]
+test_importFromFile
+test_select
 ```
 
 ## 五、用例的执行
@@ -403,19 +430,19 @@ console/test_toIndex
 ### 环境配置
 
 ```ini
- [EMAIL]
+[EMAIL]
 mail_host = smtp.exmail.qq.com
 mail_user = wuyue1@edianyun.com
 mail_pass = Woodward123!@#
 mail_port = 465
 sender = wuyue1@edianyun.com
-receiver = wuyue1@edianyun.com  # 邮件接收方，多人用 email1/email2 方式隔开
+receiver = wuyue1@edianyun.com  # 邮件接收方，多人用 email1,email2 方式隔开
 subject = 测试邮件
 content = 测试邮件内容
-on_off = off  # 是否发送邮件开关
+on_off = off  # 是否发送邮件开关 on 或者 off
 
 [DINGDING]
-on_off = off  # 是否发送钉钉消息开关
+on_off = off  # 是否发送钉钉消息开关  on 或者 off
 callback_url = https://oapi.dingtalk.com/robot/send?access_token=9635733cefcc9133a22c59f1d9ca4f33dd1ca52af13ca261d44c89bcd96126dd   # 钉钉机器人回调地址，安全认证写【测试】
 
 [HTTP]

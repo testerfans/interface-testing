@@ -59,6 +59,11 @@ class Log:
         if self.log_enabled:
             self.logger.info(f"{case_name} {status} {duration:.2f} 秒")
 
+    def build_case_skipped(self, case_name: str, status: str):
+        """Log a test cases result."""
+        if self.log_enabled:
+            self.logger.info(f"{case_name} {status}")
+
 
 class MyLog:
     _log = None
