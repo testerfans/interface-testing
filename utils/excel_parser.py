@@ -24,20 +24,29 @@ def get_xls(file_name, sheet_name):
         workbook = load_workbook(file_path, data_only=False)  # 确保读取所有原始数据
         sheet = workbook[sheet_name]
 
+        # 获取第一行 (表头) 并过滤空的列
+        header = next(sheet.iter_rows(values_only=True))
+        valid_column_indices = [i for i, value in enumerate(header) if value]  # 获取非空列的索引
+
         # 遍历表格的所有行
         for row in sheet.iter_rows(values_only=True):
-            if row[0] != 'case_name' and row[0] is not None:
-                cls.append(list(row))  # 将每一行的值添加到列表中
+            # 只获取不为空的列
+            filtered_row = [row[i] for i in valid_column_indices]
+            if filtered_row[0] != 'case_name' and filtered_row[0] is not None:
+                cls.append(filtered_row)  # 将每一行的值添加到列表中
 
     elif file_extension == '.csv':
         # 打开 csv 文件
         with open(file_path, mode='r', encoding='utf-8-sig') as csvfile:  # 使用 'utf-8-sig' 处理 BOM
             reader = csv.reader(csvfile)
             header = next(reader)  # 读取标题行
+            valid_column_indices = [i for i, value in enumerate(header) if value]  # 获取非空列的索引
 
             for row in reader:
-                if row[0] != 'case_name' and row[0]:
-                    cls.append(row)  # 将每一行的值添加到列表中
+                # 只获取不为空的列
+                filtered_row = [row[i] for i in valid_column_indices]
+                if filtered_row[0] != 'case_name' and filtered_row[0]:
+                    cls.append(filtered_row)  # 将每一行的值添加到列表中
 
     else:
         raise ValueError("不支持的文件格式. 只支持 .xlsx 和 .csv 文件.")

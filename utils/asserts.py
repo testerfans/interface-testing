@@ -97,7 +97,7 @@ class AssertionHandler:
                         raise ValueError(f"不支持的断言类型: {assert_type}")
                 except Exception as e:
                     self.assert_status = "FAILED"
-                    raise
+                    raise e
             else:
                 self.assert_status = "FAILED"
                 raise ValueError(f"未知断言类型: {assert_type}")
