@@ -81,7 +81,7 @@ class RequestControl:
     def set_file(self, filename):
         if filename:
             # 构建文件路径
-            file_path = os.path.join(pro_dir, 'ddt', 'upload', filename)
+            file_path = os.path.join(pro_dir, 'files', 'upload', filename)
 
             # 检查文件是否存在
             if os.path.exists(file_path):

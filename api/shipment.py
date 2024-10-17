@@ -53,9 +53,61 @@ class ConsoleShipment:
 
         return response
 
+    def deleteApply_delete(sef,applyId):
+        cookies = bizCom.get_admin_cookie()
+        uri = "/saasProcuremanage/deleteApply/update"
+
+        headers = {"Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "Cookie": cookies}
+
+        data = f"applyId={applyId}&productType=1"
+
+        # 初始化请求实例
+        rc = request_control.RequestControl("POST", uri, headers, "data", data)
+        # 发送请求
+        response = rc.send_request()
+
+        return response
+
+    def queryAll(self, order_sn):
+        cookies = bizCom.get_admin_cookie()
+        uri = "/saasOrder/orderQuery/queryAll"
+
+        headers = {"Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "Cookie": cookies}
+
+        data = f"pageNumber=1&pageSize=10&isBarterAndParts=1&wareHouseId=-1&showServiceProduct=1&orderSn={order_sn}"
+
+        # 初始化请求实例
+        rc = request_control.RequestControl("POST", uri, headers, "data", data)
+        # 发送请求
+        response = rc.send_request()
+
+        return response
+
+    def modifyOrderGroupRemark(self, order_sn):
+        cookies = bizCom.get_admin_cookie()
+        uri = "/saasOrder/orderModify/modifyOrderGroupRemark"
+
+        headers = {"Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "Cookie": cookies}
+
+        data = f"orderId={order_sn}&orderGroupRemark=%E6%AD%A3%E5%B8%B8%2F"
+
+        # 初始化请求实例
+        rc = request_control.RequestControl("POST", uri, headers, "data", data)
+        # 发送请求
+        response = rc.send_request()
+
+        return response
+
+
 
 if __name__ == "__main__":
     cs = ConsoleShipment()
+
     # res = cs.getSystemRemarkByOrderId(1767039)
-    res = cs.saveDeliverInfoForNewAsset()
+
+    res = cs.queryAll(2024101220116530003)
+    cgApplyDraftId = res.json().get("data").get("rows")[0].get('orderSkuDetailList')[0].get('cgApplyDraftId')
+    cgApplyId = res.json().get("data").get("rows")[0].get('orderSkuDetailList')[0].get('cgApplyId')
+    print(cgApplyDraftId, cgApplyId)
+    res = cs.deleteApply_delete(cgApplyId)
     print(res.json())
