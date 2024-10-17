@@ -278,7 +278,7 @@ class AssertionHandler:
 
     def _normalize_asserts(self, asserts):
         # 处理中英文符号及格式：确保所有冒号、等号及比较符号都是英文字符
-        asserts = asserts.replace("：", ":")
+        # asserts = asserts.replace("：", ":")
         # 去除断言前后多余的空格
         asserts = "\n".join([assertion.strip() for assertion in asserts.split("\n")])
         return asserts
