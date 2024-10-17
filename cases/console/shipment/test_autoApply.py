@@ -102,6 +102,7 @@ class AutoApply(unittest.TestCase):
                 self.logger.error(f'订单{order_sn} 数据恢复失败.')
         except Exception as e:
             self.logger.error(f'订单{order_sn} 数据恢复异常.{e}')
+            raise e
 
 
 if __name__ == "__main__":

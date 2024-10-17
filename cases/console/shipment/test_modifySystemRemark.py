@@ -77,9 +77,11 @@ class ModifySystemRemark(unittest.TestCase):
         if self.cleanup_needed:
             # 根据自己的数据进行清理
             from utils.config_db import MySQLDatabase
-            update_remark_sql = "update db_saas_workbench.t_order set system_remark = null where id = 1767039"
+            update_remark_sql = "update db_saas_workbench.t_order set system_remark = '' where id = 1767039"
+            delete_remark_sql = "delete from db_saas_workbench.t_order_follow where order_id = 1767039 and status in (103)"
             db = MySQLDatabase()
             db.execute_sql(db_name="db_saas_workbench", sql=update_remark_sql)
+            db.execute_sql(db_name="db_saas_workbench", sql=delete_remark_sql)
 
         # 第五步：记录执行结果
         self.end_time = time.time()

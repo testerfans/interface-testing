@@ -84,7 +84,7 @@ class UpdateOrderRentDate(unittest.TestCase):
         检查测试结果
         self.info 在装饰器decrypt_response内已经进行了赋值并且进行了解密动作，后面self.info可以直接进行使用。
         """
-        # print(self.info)
+        print(self.info)
         self.handler.fun_assert(self.info, self.assertions)
 
 

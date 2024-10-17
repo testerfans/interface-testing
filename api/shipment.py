@@ -68,19 +68,28 @@ class ConsoleShipment:
 
         return response
 
-    def queryAll(self,orderSn):
+    def queryAll(self, order_sn):
         cookies = bizCom.get_admin_cookie()
         uri = "/saasOrder/orderQuery/queryAll"
 
         headers = {"Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "Cookie": cookies}
 
-        data = (f"pageNumber=1&pageSize=10&orderIds=&startDate=2024-10-01&mobile=&customerName=&leaseType=&"
-                f"stockOut=&isVirtual=0&isSoftwareService=&isSpare=&isBranchWarehouseDelivery=&endDate=2024-10-15&"
-                f"authorName=&status=0&productCode=&remarkKey=&onSiteService=&isInstallSoftware=&isAssignDeliverTasks=&"
-                f"orderSn={orderSn}&receiveName=&orderLevel=&productName=&isBarterAndParts=1&"
-                f"softwareInfoSource=&auditType=&deliverOverTime=&urgentType=&companyName=&orderType=&"
-                f"exportType=&warehouseArea=&wareHouseId=&productCondition=&isThirdSupplier=0&logisticsType=&"
-                f"predictWarehouseArea=&predictWarehouse=&filterNum=")
+        data = f"pageNumber=1&pageSize=10&isBarterAndParts=1&wareHouseId=-1&showServiceProduct=1&orderSn={order_sn}"
+
+        # 初始化请求实例
+        rc = request_control.RequestControl("POST", uri, headers, "data", data)
+        # 发送请求
+        response = rc.send_request()
+
+        return response
+
+    def modifyOrderGroupRemark(self, order_sn):
+        cookies = bizCom.get_admin_cookie()
+        uri = "/saasOrder/orderModify/modifyOrderGroupRemark"
+
+        headers = {"Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "Cookie": cookies}
+
+        data = f"orderId={order_sn}&orderGroupRemark=%E6%AD%A3%E5%B8%B8%2F"
 
         # 初始化请求实例
         rc = request_control.RequestControl("POST", uri, headers, "data", data)
