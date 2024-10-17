@@ -285,7 +285,7 @@ class AssertionHandler:
 
     def _normalize_value(self,value):
         # 替换中文冒号和英文冒号
-        value = value.replace('：', ':').replace(':', ':')
+        value = value.replace('：', ':').replace(':', ':', 1)
         # 替换中文逗号和英文逗号
         value = value.replace('，', ',').replace(',', ',')
         # 替换其他特殊符号，如果需要的话
