@@ -16,9 +16,10 @@ sheet_name = os.path.splitext(os.path.basename(inspect.getfile(inspect.currentfr
 
 # 获取当前脚本所在的目录名
 script_dir = os.path.basename(os.path.dirname(inspect.getfile(inspect.currentframe())))
-
+# 获取当前脚本所在文件夹下的测试用例数据文件,文件要与所在模块同名
+file_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"{script_dir}.xlsx")
 # 获取测试用例数据
-case_xls = excel_parser.get_xls(f"{script_dir}.xlsx", sheet_name)
+case_xls = excel_parser.get_xls(file_path, sheet_name)
 
 config = readConfig.ReadConfig()
 

@@ -16,9 +16,9 @@ interfaceTest                                           // 测试框架名称
 |   |-- shipment.py
 |-- cases/                                              // 用例脚本管理目录,用例执行会从此目录开始找 test_*.py 文件
 |   |-- console/                                        // 系统名称:console 代表华清工作台,随意起名即可
-|   |   |-- recycle/                                    // 模块名称:组织管理这个模块下的接口用例,模块名必须与ddt.cases 目录中的某个 excel 同名
+|   |   |-- recycle/                                    // 模块名称:组织管理这个模块下的接口用例,模块名必须与files.cases 目录中的某个 excel 同名
 |   |   |   |-- __init__.py                             // init 文件,代表此目录是包文件,否则会找不到 case
-|   |   |   |-- test_doExpressNoticeList.py             // 用例名称:test_doExpressNoticeList.py 中的 doExpressNoticeList 必须在 ddt.case 中存在 recycle.xlsx 文件
+|   |   |   |-- test_doExpressNoticeList.py             // 用例名称:test_doExpressNoticeList.py 中的 doExpressNoticeList 必须在 files.case 中存在 recycle.xlsx 文件
 |   |   |-- shipment/                                   // 华清的发货管理功能模块,标识分模块管理用例,否则在一个 Excel 内 sheet 页太多用例不好维护
 |   |   |   |-- __init__.py
 |   |   |   |-- test_edit.py
@@ -33,7 +33,7 @@ interfaceTest                                           // 测试框架名称
 |   |-- email_style.txt                                 // 邮件样式
 |   |-- pre_config.ini                                  // pre 环境配置
 |   |-- test_config.ini                                 // test 环境配置
-|-- ddt/                                                // 数据驱动 Excel 文件和用例执行需要依赖的文件
+|-- files/                                                // 数据驱动 Excel 文件和用例执行需要依赖的文件
 |   |-- cases/                                          // 用例 Excel文件,支持xlsx 和 .csv 格式,但模板要保持统一
 |   |   |-- recycle.xlsx
 |   |   |-- shipment.xlsx
@@ -120,11 +120,11 @@ master
 * 创建自己分支 `git checkout -b dev_console_branch`
 * 关联创建远端分支`git push -u origin dev_console_branch` 这时在 Gitlab 上可以看到自己创建的分支
 
-![gitlab.png](pictures/gitlab远端分支.png?t=1728730182783)
+![gitlab.png](files/pictures/gitlab远端分支.png?t=1728730182783)
 
 * 使用 `git branch` 查看自己目前所在分支，如果dev_console_branch是绿色，就代表我们处于当前分支了
 
-![image.png](pictures/查看当前分支.png)
+![image.png](files/pictures/查看当前分支.png)
 
 * 在自己的分支进行脚本开发，开发过程中尽量不要动utils/templates/run.py/read_config.py等公共使用的内容，有需要新增的功能或者发现框架BUG反馈给 @吴越 进行修改
 
@@ -147,7 +147,7 @@ master
 * uri:请求的uri，接口路径
 * content\_type:接口实际的请求content_type,当请求是上传文件的时候不需要指定content_type
 
-![image.png](pictures/获取content_type.png)
+![image.png](files/pictures/获取content_type.png)
 
 * request\_type:请求的参数类型。
 
@@ -162,7 +162,7 @@ master
 
 * request\_content:请求的实际数据，如果在F12中我们直接将[载荷—查看源代码]的数据拷贝过来就可以
 
-![image.png](pictures/查看源代码.png)
+![image.png](files/pictures/查看源代码.png)
 
 针对 request_content 内的内容需要进行变化的,比如一个创建 SKU 的接口要求 SKU 的名称是变化，所以我们就需要确保 skuname 随机性和唯一性,这种情况如何来做?
 
@@ -182,7 +182,7 @@ request_content = {
 
 在测试脚本中对{}中的内容进行参数化替换：
 
-![image.png](pictures/替换花括号参数.png)
+![image.png](files/pictures/替换花括号参数.png)
 
 * assertions:
 
@@ -260,7 +260,7 @@ response_data = {
         """
 ```
 
-* cleanup\_needed:是否需要进行teardown数据清理，但为True的时候需要进行清理,完成自己的清理代码![image.png](pictures/cleanup_needed.png)
+* cleanup\_needed:是否需要进行teardown数据清理，但为True的时候需要进行清理,完成自己的清理代码![image.png](files/pictures/cleanup_needed.png)
 
 ## 三、用例的管理
 
@@ -294,9 +294,10 @@ sheet_name = os.path.splitext(os.path.basename(inspect.getfile(inspect.currentfr
 
 # 获取当前脚本所在的目录名
 script_dir = os.path.basename(os.path.dirname(inspect.getfile(inspect.currentframe())))
-
+# 获取当前脚本所在文件夹下的测试用例数据文件,文件要与所在模块同名
+file_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"{script_dir}.xlsx")
 # 获取测试用例数据
-case_xls = excel_parser.get_xls(f"{script_dir}.xlsx", sheet_name)
+case_xls = excel_parser.get_xls(file_path, sheet_name)
 
 config = readConfig.ReadConfig()
 
@@ -379,7 +380,7 @@ if __name__ == "__main__":
 * 创建文件的时候选择 `new-TestTemplates`
 * 选择模板后会弹出如下页面
 
-![.png](pictures/替换模板内参数.png?t=1728913251491)
+![.png](files/pictures/替换模板内参数.png?t=1728913251491)
 
 * 点击OK,生成脚本文件
 
@@ -488,6 +489,6 @@ on_off = on    # 是否打印 log 文件
 
 测试报告会在 reports 目路下根据日期生成一个 测试报告目录。如果打开邮件发送测试报告，聚合测试报告会发送到 receiver
 
-![image.png](pictures/测试报告目录.png)
+![image.png](files/pictures/测试报告目录.png)
 
-![image.png](pictures/测试报告.png)
+![image.png](files/pictures/测试报告.png)

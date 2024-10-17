@@ -87,7 +87,7 @@ class ConfigHttp:
         """
         if filename:
             # 构建文件路径
-            file_path = os.path.join(pro_dir, 'ddt', 'upload', filename)
+            file_path = os.path.join(pro_dir, 'files', 'upload', filename)
 
             # 检查文件是否存在
             if os.path.exists(file_path):
@@ -167,7 +167,7 @@ class ConfigHttp:
 
     def send_request(self, path_vars, params, data, file_name):
         """
-        GET请求支持构建路径参数数据：url = https://api.example.com/user/{user_id}/order/{order_id} path_vars = {"user_id": 123, "order_id": 456}
+        GET请求支持构建路径参数数据：url = https://api.example.com/user/{user_id}/订单管理/{order_id} path_vars = {"user_id": 123, "order_id": 456}
         """
         content_type = ''
         request_method = ''

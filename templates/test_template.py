@@ -16,18 +16,18 @@ sheet_name = os.path.splitext(os.path.basename(inspect.getfile(inspect.currentfr
 
 # 获取当前脚本所在的目录名
 script_dir = os.path.basename(os.path.dirname(inspect.getfile(inspect.currentframe())))
-
+# 获取当前脚本所在文件夹下的测试用例数据文件,文件要与所在模块同名
+file_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"{script_dir}.xlsx")
 # 获取测试用例数据
-case_xls = excel_parser.get_xls(f"{script_dir}.xlsx", sheet_name)
+case_xls = excel_parser.get_xls(file_path, sheet_name)
 
 config = readConfig.ReadConfig()
-
 
 # 获取优先级过滤器并转换为大写
 priority_filter = config.get_priority_filter()
 
 
-class Template(unittest.TestCase):
+class GetUserMenusByParentId(unittest.TestCase):
 
     def setUp(self):
         """
@@ -47,8 +47,8 @@ class Template(unittest.TestCase):
     @filter(priority_filter)
     @retry()
     @delay()
-    def test_template(self, case_name, priority, method, uri,
-                  content_type, request_type, request_content, assertions, cleanup_needed):
+    def test_getUserMenusByParentId(self, case_name, priority, method, uri,
+                                      content_type, request_type, request_content, assertions, cleanup_needed):
         """
         case描述
         """
@@ -60,7 +60,7 @@ class Template(unittest.TestCase):
         headers = {"Content-Type": content_type, "Cookie": self.cookies}
 
         # 第二步：对请求内容进行替换，比如：时间、姓名、手机号等，确保请求是不重复的
-        self.params = {"destinationCityName": "北京市","sendCityName": "北京市"}
+        self.params = {}
         request_content = rc.replace_placeholder(request_content, **self.params)
 
         # 第三步：发送请求
