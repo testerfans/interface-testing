@@ -26,6 +26,7 @@ def get_admin_cookie():
         rc.set_admin_url(uri)
         # 发送请求拼接cookie
         response = rc.send_request()
+
         admin_cookie = '; '.join([f"{cookie.name}={cookie.value}" for cookie in response.cookies])
 
     return admin_cookie
