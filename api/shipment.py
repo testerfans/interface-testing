@@ -98,16 +98,29 @@ class ConsoleShipment:
 
         return response
 
+    def saveOrderSoftwareStatus(self, order_id):
+        cookies = bizCom.get_admin_cookie()
+        uri = "/saasOrder/saveOrderSoftwareStatus"
+        headers = {"Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "Cookie": cookies}
+
+        # 将数据转换为字典
+        data_dict = [{"id": order_id, "remark": ""}]
+
+        # 使用 json.dumps 将字典转换为 JSON 字符串
+        data = f'json={json.dumps(data_dict)}'
+
+        # 初始化请求实例
+        rc = request_control.RequestControl("POST", uri, headers, "data", data)
+
+        # 发送请求
+        response = rc.send_request()
+
+        return response
 
 
 if __name__ == "__main__":
     cs = ConsoleShipment()
 
     # res = cs.getSystemRemarkByOrderId(1767039)
-
-    res = cs.queryAll(2024101220116530003)
-    cgApplyDraftId = res.json().get("data").get("rows")[0].get('orderSkuDetailList')[0].get('cgApplyDraftId')
-    cgApplyId = res.json().get("data").get("rows")[0].get('orderSkuDetailList')[0].get('cgApplyId')
-    print(cgApplyDraftId, cgApplyId)
-    res = cs.deleteApply_delete(cgApplyId)
+    res = cs.saveOrderSoftwareStatus('1764224')
     print(res.json())

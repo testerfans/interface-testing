@@ -47,7 +47,7 @@ class ExpressList(unittest.TestCase):
     @filter(priority_filter)
     @retry()
     @delay()
-    def test_express_list(self, case_name, priority, method, uri,
+    def test_list(self, case_name, priority, method, uri,
                   content_type, request_type, request_content, assertions, cleanup_needed):
         """
         case描述

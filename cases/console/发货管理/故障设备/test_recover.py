@@ -107,7 +107,7 @@ class SaasFailureDeviceRecover(unittest.TestCase):
 
         cs = ConsoleShipment()
         # 获取列表并检查是否为空，如果为空则调用 reset_case() 方法并重新获取
-        res = cs.saasFailureDevice_getList("AACOKREZ01A0042")
+        res = cs.saasFailureDevice_getList("0709004")
 
         # 初始化尝试次数
         max_retries = 3
@@ -116,7 +116,7 @@ class SaasFailureDeviceRecover(unittest.TestCase):
         # 使用 while 循环，最多尝试 3 次
         while not res.json().get('data') and attempts < max_retries:
             self.reset_case()
-            res = cs.saasFailureDevice_getList("AACOKREZ01A0042")
+            res = cs.saasFailureDevice_getList("0709004")
             attempts += 1
 
         # 检查如果 data 仍然为空，则抛出异常或执行其他处理
