@@ -4,27 +4,31 @@ from utils import request_control
 
 config = read_config.ReadConfig()
 
+admin_cookie = None
+
 
 def get_admin_cookie():
     """ 获取admin系统登录cookie """
+    global admin_cookie
 
-    uri = "/api/site/login"
-    username = config.get_admin("username")
-    password = config.get_admin("password")
+    if admin_cookie is None:
+        uri = "/api/site/login"
+        username = config.get_admin("username")
+        password = config.get_admin("password")
 
-    # set headers
-    header = {'Content-Type': 'application/x-www-form-urlencoded'}
+        # set headers
+        header = {'Content-Type': 'application/x-www-form-urlencoded'}
 
-    data = f"userName={username}&password={password}&deviceType=2&deviceId=d55a71f013271a409ba4c631ae1fda61"
+        data = f"userName={username}&password={password}&deviceType=2&deviceId=d55a71f013271a409ba4c631ae1fda61"
 
-    # 实例化请求控制类
-    rc = request_control.RequestControl("POST", uri, header, "data", data)
-    rc.set_admin_url(uri)
-    # 发送请求拼接cookie
-    response = rc.send_request()
-    cookie_string = '; '.join([f"{cookie.name}={cookie.value}" for cookie in response.cookies])
+        # 实例化请求控制类
+        rc = request_control.RequestControl("POST", uri, header, "data", data)
+        rc.set_admin_url(uri)
+        # 发送请求拼接cookie
+        response = rc.send_request()
+        admin_cookie = '; '.join([f"{cookie.name}={cookie.value}" for cookie in response.cookies])
 
-    return cookie_string
+    return admin_cookie
 
 
 if __name__ == "__main__":
