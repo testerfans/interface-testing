@@ -41,6 +41,7 @@ class CheckOrderSoftwareStatus(unittest.TestCase):
         self.case_name = self.__str__().split('(')[1].split(')')[0]
         self.params = {}
         self.handler = AssertionHandler(self)
+        self.init_case()
 
     @parameterized.expand(case_xls)
     @filter(priority_filter)
@@ -87,6 +88,17 @@ class CheckOrderSoftwareStatus(unittest.TestCase):
         """
         # print(self.info)
         self.handler.fun_assert(self.info, self.assertions)
+
+    def init_case(self):
+        from api.shipment import ConsoleShipment
+
+        try:
+            cs = ConsoleShipment()
+            res = cs.saveOrderSoftwareStatus('1764224')
+            # code = res.json().get('code')
+        except Exception as e:
+            print(e)
+            raise e
 
 
 if __name__ == "__main__":
