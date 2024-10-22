@@ -2,7 +2,7 @@ import requests
 
 def send_dingtalk_notification(callback_url, file_path):
     # 读取文件内容
-    with open(file_path, 'rb') as file:
+    with open(file_path, 'r',encoding='utf-8') as file:
         files = {'file': file}
 
         # 上传文件

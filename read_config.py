@@ -9,19 +9,19 @@ run_config_file = os.path.join(pro_dir, "run.ini")
 
 class ReadConfig:
     def __init__(self):
-        fd_run = open(run_config_file)
+        fd_run = open(run_config_file, encoding='utf-8')
         data_run = fd_run.read()
 
         #  remove BOM
         if data_run[:3] == codecs.BOM_UTF8:
             data = data_run[3:]
-            file = codecs.open(run_config_file, "w")
+            file = codecs.open(run_config_file, "w",encoding='utf-8')
             file.write(data)
             file.close()
         fd_run.close()
 
         self.cf_run = configparser.ConfigParser()
-        self.cf_run.read(run_config_file)
+        self.cf_run.read(run_config_file,encoding='utf-8')
         self.env = self.cf_run.get("ENV", "env")
         self.priority = self.cf_run.get("PRIORITY", "priority")
         self.log_on_off = self.cf_run.get("LOG", "on_off")
@@ -33,13 +33,13 @@ class ReadConfig:
         if self.env == "prod":
             self.config_path = os.path.join(pro_dir, 'configs', "prod_config.ini")
 
-        fd = open(self.config_path)
+        fd = open(self.config_path, encoding='utf-8')
         data = fd.read()
 
         #  remove BOM
         if data[:3] == codecs.BOM_UTF8:
             data = data[3:]
-            file = codecs.open(self.config_path, "w")
+            file = codecs.open(self.config_path, "w", encoding='utf-8')
             file.write(data)
             file.close()
         fd.close()
@@ -81,7 +81,7 @@ class ReadConfig:
 
     def set_headers(self, name, value):
         self.cf.set("HEADERS", name, value)
-        with open(self.config_path, 'w+') as f:
+        with open(self.config_path, 'w+',encoding='utf-8') as f:
             self.cf.write(f)
 
     def get_url(self, name):

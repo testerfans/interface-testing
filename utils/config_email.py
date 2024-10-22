@@ -52,7 +52,7 @@ class Email:
         write the content of email
         :return:
         """
-        f = open(os.path.join(readConfig.pro_dir, 'configs', 'email_style.txt'))
+        f = open(os.path.join(readConfig.pro_dir, 'configs', 'email_style.txt'), 'r',encoding='utf-8')
         content = f.read()
         f.close()
         content_plain = MIMEText(content, 'html', 'UTF-8')
@@ -72,7 +72,7 @@ class Email:
 
         # 添加报告文件作为附件
         if os.path.exists(combined_report_path):
-            with open(combined_report_path, 'rb') as report_file:
+            with open(combined_report_path, 'r', encoding='utf-8') as report_file:
                 report_attachment = MIMEBase('application', 'octet-stream')
                 report_attachment.set_payload(report_file.read())
                 encoders.encode_base64(report_attachment)

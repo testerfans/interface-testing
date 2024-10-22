@@ -38,7 +38,7 @@ class AllTest:
         set cases list
         :return:
         """
-        fb = open(self.case_list_file)
+        fb = open(self.case_list_file, "r", encoding='utf-8')
         for value in fb.readlines():
             data = str(value).strip()
             if data.startswith('test_'):
