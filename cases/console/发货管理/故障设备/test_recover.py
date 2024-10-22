@@ -28,7 +28,7 @@ config = readConfig.ReadConfig()
 priority_filter = config.get_priority_filter()
 
 
-class SaasFailureDeviceRecover(unittest.TestCase):
+class Recover(unittest.TestCase):
 
     def setUp(self):
         """
@@ -49,7 +49,7 @@ class SaasFailureDeviceRecover(unittest.TestCase):
     @filter(priority_filter)
     @retry()
     @delay()
-    def test_saasFailureDeviceRecover(self, case_name, priority, method, uri,
+    def test_recover(self, case_name, priority, method, uri,
                   content_type, request_type, request_content, assertions, cleanup_needed):
         """
         case描述
@@ -98,8 +98,21 @@ class SaasFailureDeviceRecover(unittest.TestCase):
         """
         from api.shipment import ConsoleShipment
         cs = ConsoleShipment()
-        data = [{"code": "AACOKREZ01A0042", "jobId": "22145", "workOrderJobSkuId": "24421", "productId": "99494123",
-                 "locationCode": "CHUSHI-WH", "isSave": 0, "notDeliverReasonCode": "3"}]
+        data = [
+        {
+            "code": "DDFSDFSDFDSFDSF",
+            "id": 345,
+            "operationTime": "2022-05-19 16:45:02",
+            "operator": "姜磊",
+            "productCode": "szs_peijian002sec",
+            "productId": 41229,
+            "productName": "szs_peijian002sec_8G",
+            "saasInstance": 0,
+            "status": 1,
+            "wareHouseId": 3,
+            "wareHouseName": "成品-北京仓"
+        }
+    ]
         cs.saveDeliverInfoForNewAsset(data)
 
     def init_case(self):
@@ -107,7 +120,7 @@ class SaasFailureDeviceRecover(unittest.TestCase):
 
         cs = ConsoleShipment()
         # 获取列表并检查是否为空，如果为空则调用 reset_case() 方法并重新获取
-        res = cs.saasFailureDevice_getList("0709004")
+        res = cs.saasFailureDevice_getList("DDFSDFSDFDSFDSF")
 
         # 初始化尝试次数
         max_retries = 3
@@ -116,7 +129,7 @@ class SaasFailureDeviceRecover(unittest.TestCase):
         # 使用 while 循环，最多尝试 3 次
         while not res.json().get('data') and attempts < max_retries:
             self.reset_case()
-            res = cs.saasFailureDevice_getList("0709004")
+            res = cs.saasFailureDevice_getList("DDFSDFSDFDSFDSF")
             attempts += 1
 
         # 检查如果 data 仍然为空，则抛出异常或执行其他处理

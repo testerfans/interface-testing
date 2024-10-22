@@ -28,7 +28,7 @@ config = readConfig.ReadConfig()
 priority_filter = config.get_priority_filter()
 
 
-class SaasFailureDeviceGetList(unittest.TestCase):
+class GetList(unittest.TestCase):
 
     def setUp(self):
         """
@@ -48,7 +48,7 @@ class SaasFailureDeviceGetList(unittest.TestCase):
     @filter(priority_filter)
     @retry()
     @delay()
-    def test_saasFailureDeviceGetList(self, case_name, priority, method, uri,
+    def test_getList(self, case_name, priority, method, uri,
                   content_type, request_type, request_content, assertions, cleanup_needed):
         """
         case描述

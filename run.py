@@ -53,21 +53,30 @@ class AllTest:
         self.set_case_list()
         test_suite = unittest.TestSuite()
         suite_module = []
+        discover = None
 
-        for case in self.caseList:
-            case_name = case.split("/")[-1]
-            case_name = case_name.split(".")[0]
-            print(case_name + ".py")
-
+        if len(self.caseList) == 0:
             # 发现测试用例
+            print("执行所有用例!")
             discover = unittest.defaultTestLoader.discover(
                 start_dir=self.case_file,
-                pattern=case_name + '.py',
                 top_level_dir=self.case_file
             )
+        else:
+            for case in self.caseList:
+                case_name = case.split("/")[-1]
+                case_name = case_name.split(".")[0]
+                # print(case_name + ".py")
 
-            # 将发现的测试用例添加到 suite_module
-            suite_module.extend(discover)  # 使用 extend 而不是 append
+                # 发现测试用例
+                discover = unittest.defaultTestLoader.discover(
+                    start_dir=self.case_file,
+                    pattern=case_name + '.py',
+                    top_level_dir=self.case_file
+                )
+
+        # 将发现的测试用例添加到 suite_module
+        suite_module.extend(discover)  # 使用 extend 而不是 append
 
         # 添加测试用例到 test_suite
         for suite in suite_module:

@@ -44,7 +44,7 @@ class ConsoleShipment:
         uri = "/saasOrder/deliverSave/saveDeliverInfoForNewAsset"
         headers = {"Content-Type": "application/json; charset=UTF-8", "Cookie": cookies}
 
-        data = [{"code":"AACOKREZ01A0042","jobId":"22145","workOrderJobSkuId":"24421","productId":"99494123","locationCode":"CHUSHI-WH","isSave":0,"notDeliverReasonCode":"3"}]
+        # data = [{"code":"AACOKREZ01A0042","jobId":"22145","workOrderJobSkuId":"24421","productId":"99494123","locationCode":"CHUSHI-WH","isSave":0,"notDeliverReasonCode":"3"}]
 
         # 初始化请求实例
         rc = request_control.RequestControl("POST", uri, headers, "json", json.dumps(data))
