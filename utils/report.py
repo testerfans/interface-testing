@@ -83,7 +83,7 @@ class Report:
         # print(f"Combined report created at: {combined_report_path}")
 
         # 将生成的 HTML 文件作为邮件附件
-        with open(combined_report_path, 'rb') as report_file:
+        with open(combined_report_path, 'r', encoding='utf-8') as report_file:
             file_html = MIMEText(report_file.read(), 'base64', 'utf-8')
             file_html['Content-Type'] = 'application/octet-stream'
             file_html['Content-Disposition'] = f'attachment; filename="{os.path.basename(combined_report_path)}"'
