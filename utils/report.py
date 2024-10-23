@@ -13,23 +13,22 @@ pro_dir = read_config.pro_dir
 class Report:
     def __init__(self):
         self.report_path = os.path.join(pro_dir, "reports")
-
-        folders = [os.path.join(self.report_path, d) for d in os.listdir(self.report_path) if os.path.isdir(os.path.join(self.report_path, d))]
-        folders.sort(key=os.path.getctime, reverse=True)
-
-        # 只保留最近的 5 个文件夹，删除其余文件夹
-        if len(folders) > 5:
-            for f in folders[5:]:
-                shutil.rmtree(f)
-
         if not os.path.exists(self.report_path):
             os.mkdir(self.report_path)
+        else:
+            folders = [os.path.join(self.report_path, d) for d in os.listdir(self.report_path) if os.path.isdir(os.path.join(self.report_path, d))]
+            folders.sort(key=os.path.getctime, reverse=True)
+
+            # 只保留最近的 5 个文件夹，删除其余文件夹
+            if len(folders) > 5:
+                for f in folders[5:]:
+                    shutil.rmtree(f)
+        #
+        # if not os.path.exists(self.report_path):
+        #     os.mkdir(self.report_path)
 
         # folder = datetime.now().strftime("%Y-%m-%d %H-%M-%S")
         self.report_path = os.path.join(self.report_path, folder)
-
-        if not os.path.exists(self.report_path):
-            os.mkdir(self.report_path)
 
     def get_report_path(self):
         return self.report_path

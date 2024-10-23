@@ -13,7 +13,7 @@
 ```python
 interfaceTest                                          // 测试框架名称
 |-- api/                                               // 根据模块抽象出来的类和方法 方便在其他脚本中进行调用
-|   |-- shipment.py                                 
+|   |-- shipment.py                               
 |-- cases/                                             // 用例管理文件夹
 |   |-- console/                                       // 系统名称 中文英文均可
 |   |   |-- 发货管理/                                   // 系统下的一个大功能模块 如华清的发货管理
@@ -31,7 +31,7 @@ interfaceTest                                          // 测试框架名称
 |   |-- __init__.py
 |   |-- common.py
 |-- configs/                                           // 配置文件
-|   |-- email_style.txt                                // 邮件格式配置     
+|   |-- email_style.txt                                // 邮件格式配置   
 |   |-- pre_config.ini                                 // PRE 环境配置
 |   |-- test_config.ini                                // TEST 环境配置
 |-- files/                                             // 文件管理文件夹
@@ -386,6 +386,7 @@ if __name__ == "__main__":
 * [admin] 为模块名
 * case 名称 为 test_xxx 或者 test_xxx.py 均可
 * 当 case 前被标记成 ; 的时候代表不执行这条 case
+* 如果文件为空,默认执行所有用例
 
 ```ini
 [admin]
