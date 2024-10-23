@@ -13,7 +13,7 @@
 ```python
 interfaceTest                                          // 测试框架名称
 |-- api/                                               // 根据模块抽象出来的类和方法 方便在其他脚本中进行调用
-|   |-- shipment.py                               
+|   |-- shipment.py                             
 |-- cases/                                             // 用例管理文件夹
 |   |-- console/                                       // 系统名称 中文英文均可
 |   |   |-- 发货管理/                                   // 系统下的一个大功能模块 如华清的发货管理
@@ -265,7 +265,7 @@ response_data = {
 * 在左侧导航栏中,选择 `Editor` > `File and Code Templates`
 * 在 `File and Code Templates` 页面,点击 `+` 按钮以创建一个新的模板
 * 为你的模板取一个名字,比如 `TestTemplate`
-* 在右侧的模板编辑框中,将 /templates/test_templates.py 文件内容拷贝到模板内:
+* 在右侧的模板编辑框中,将 /templates/test_templates.txt 文件内容拷贝到模板内:
   * 将class Template 替换成 class ${ClassName}
   * 将test_template 替换成 class test_${MethodName}
 * 应用并保存,后续在创建文件的时候可以使用这个模板,会询问替换${}内的值
@@ -283,7 +283,6 @@ from utils.wrappers import *
 from utils.asserts import AssertionHandler
 from faker import Faker
 
-
 # 获取当前脚本的文件名（不带扩展名）,脚本名称和Excel sheet页名称保持一致，否则找不到。
 sheet_name = os.path.splitext(os.path.basename(inspect.getfile(inspect.currentframe())))[0].split('_', 1)[1]
 
@@ -291,11 +290,11 @@ sheet_name = os.path.splitext(os.path.basename(inspect.getfile(inspect.currentfr
 script_dir = os.path.basename(os.path.dirname(inspect.getfile(inspect.currentframe())))
 # 获取当前脚本所在文件夹下的测试用例数据文件,文件要与所在模块同名
 file_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"{script_dir}.xlsx")
+
 # 获取测试用例数据
-case_xls = excel_parser.get_xls(file_path, sheet_name)
+case_xls = excel_parser.get_xls(f"{script_dir}.xlsx", sheet_name)
 
 config = readConfig.ReadConfig()
-
 
 # 获取优先级过滤器并转换为大写
 priority_filter = config.get_priority_filter()
@@ -309,7 +308,7 @@ class ${ClassName}(unittest.TestCase):
         """
         self.log = MyLog.get_log()
         self.logger = self.log.get_logger()
-        self.cookies = bizCom.get_admin_cookie()
+        self.cookies = bizCom.get_cookie()
         self.info = None  # 初始化信息
         self.response = None  # 初始化响应
         self.fake = Faker(locale='zh_CN')
@@ -322,7 +321,7 @@ class ${ClassName}(unittest.TestCase):
     @retry()
     @delay()
     def test_${MethodName}(self, case_name, priority, method, uri,
-                  content_type, request_type, request_content, assertions, cleanup_needed):
+                                  content_type, request_type, request_content, assertions, cleanup_needed):
         """
         case描述
         """
@@ -334,7 +333,7 @@ class ${ClassName}(unittest.TestCase):
         headers = {"Content-Type": content_type, "Cookie": self.cookies}
 
         # 第二步：对请求内容进行替换，比如：时间、姓名、手机号等，确保请求是不重复的
-        self.params = {}
+        self.params = {"destinationCityName": "北京市", "sendCityName": "北京市"}
         request_content = rc.replace_placeholder(request_content, **self.params)
 
         # 第三步：发送请求
@@ -366,6 +365,7 @@ class ${ClassName}(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
 
 
 ```
