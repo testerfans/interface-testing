@@ -73,7 +73,7 @@ interfaceTest                                          // 测试框架名称
 |   |-- 2024-10-17 16-01-47/                           // 每次执行的测试报告目录 存放 .html 报告和 .log 文件
 |-- templates/                                         // 用例模板和脚本模板
 |   |-- template.xlsx                                  // excel 维护的用例模板
-|   |-- test_template.py                               // 脚本模板
+|   |-- test_template.txt                               // 脚本模板
 |-- utils/                                             // 公共方法库
 |   |-- asserts.py                                     // 断言方法
 |   |-- config_db.py                                   // 数据库链接以及配置
