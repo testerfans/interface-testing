@@ -23,7 +23,7 @@ def get_admin_cookie():
 
         # 实例化请求控制类
         rc = request_control.RequestControl("POST", uri, header, "data", data)
-        rc.set_admin_url(uri)
+        # rc.set_admin_url(uri)
         # 发送请求拼接cookie
         response = rc.send_request()
 

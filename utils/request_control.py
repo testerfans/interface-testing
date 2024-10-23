@@ -192,7 +192,11 @@ class RequestControl:
         return res
 
     def request_type_for_data(self):
-        self.set_url(self.uri)
+        if 'login' in self.uri:
+            self.set_admin_url(self.uri)
+        else:
+            self.set_url(self.uri)
+
         res = requests.request(
             method=self.method,
             url=self.url,
