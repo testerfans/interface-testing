@@ -104,3 +104,13 @@ class ReadConfig:
         value = self.cf.get("DECORATOR", name)
         return value
 
+    def get_admin_url(self):
+        host = self.get_admin("baseurl")
+        scheme = self.get_admin("scheme")
+        return f"{scheme}://{host}"
+
+    def get_system_url(self):
+       host = self.get_http("baseurl")
+       scheme = self.get_http("scheme")
+       return f"{scheme}://{host}"
+
