@@ -1,11 +1,12 @@
+import json
 import read_config
 from utils import request_control
-
+import re
 
 config = read_config.ReadConfig()
 
 admin_cookie = None
-
+ssid = None
 
 def get_admin_cookie():
     """ 获取admin系统登录cookie """
@@ -28,6 +29,19 @@ def get_admin_cookie():
         response = rc.send_request()
 
         admin_cookie = '; '.join([f"{cookie.name}={cookie.value}" for cookie in response.cookies])
+
+        # 使用正则表达式提取 ssid 的值
+        match = re.search(r'ssid=([^;]+)', admin_cookie)
+
+        # 检查是否找到 ssid
+        if match:
+            ssid = match.group(1)
+            admin_cookie = f"{admin_cookie};token={ssid}"
+            # print(f'SSID: {ssid}')
+        else:
+            print('SSID not found')
+
+    # print(admin_cookie)
 
     return admin_cookie
 
