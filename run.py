@@ -14,11 +14,11 @@ from utils import report
 from utils.log import MyLog
 from utils.config_dingding import DingTalkNotifier
 
-log = MyLog.get_log()
-logger = log.get_logger()
-
 config = readConfig.ReadConfig()
 report = report.Report()
+
+log = MyLog.get_log()
+logger = log.get_logger()
 
 
 class AllTest:

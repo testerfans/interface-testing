@@ -30,6 +30,9 @@ class Report:
         # folder = datetime.now().strftime("%Y-%m-%d %H-%M-%S")
         self.report_path = os.path.join(self.report_path, folder)
 
+        if not os.path.exists(self.report_path):
+            os.mkdir(self.report_path)
+
     def get_report_path(self):
         return self.report_path
 
