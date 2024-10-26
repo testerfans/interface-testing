@@ -20,25 +20,26 @@ def replace_placeholder(data, **kwargs):
     :return: 替换后的字符串
     """
     # 检查 kwargs 是否为空
-    if not kwargs:
-        # print("没有传入任何替换参数")
-        return data  # 没有参数时直接返回原始数据
+    if data:
+        if not kwargs:
+            # print("没有传入任何替换参数")
+            return data  # 没有参数时直接返回原始数据
 
-    # 使用正则表达式确保只替换 {} 中的内容
-    placeholder_pattern = re.compile(r'\{(\w+)\}')
+        # 使用正则表达式确保只替换 {} 中的内容
+        placeholder_pattern = re.compile(r'\{(\w+)\}')
 
-    # 定义替换函数，确保只替换 kwargs 中有的占位符
-    def replace_match(match):
-        placeholder = match.group(1)  # 获取占位符名
-        if placeholder in kwargs:
-            return str(kwargs[placeholder])  # 如果占位符在 kwargs 中，则替换
-        else:
-            # print(f"占位符 {placeholder} 没有对应的值，未能替换")
-            return match.group(0)  # 未找到匹配的占位符，保持原样
+        # 定义替换函数，确保只替换 kwargs 中有的占位符
+        def replace_match(match):
+            placeholder = match.group(1)  # 获取占位符名
+            if placeholder in kwargs:
+                return str(kwargs[placeholder])  # 如果占位符在 kwargs 中，则替换
+            else:
+                # print(f"占位符 {placeholder} 没有对应的值，未能替换")
+                return match.group(0)  # 未找到匹配的占位符，保持原样
 
-    # 使用 sub 方法替换字符串中的占位符
-    formatted_data = placeholder_pattern.sub(replace_match, data)
-    return formatted_data
+        # 使用 sub 方法替换字符串中的占位符
+        formatted_data = placeholder_pattern.sub(replace_match, data)
+        return formatted_data
 
 
 class RequestControl:
