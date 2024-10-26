@@ -4,6 +4,7 @@ import read_config
 config = read_config.ReadConfig()
 admin_cookie = None
 crm_cookie = None
+shop_cookie = None
 
 
 def get_admin_cookie():
@@ -52,16 +53,53 @@ def get_crm_cookie():
                     tokens = [cookie.value for cookie in session.cookies if cookie.name == 'token']
                     if not tokens:
                         return {"error": f"token not found in cookies."}
-                    print("tokens:", tokens)
+                    # print("tokens:", tokens)
                     crm_cookie = f'token={tokens[0]}'
             except Exception as e:
                 raise e
     return crm_cookie  # 返回找到的第一个'token'值
 
+
 def get_shop_cookie():
-    pass
+    """ 获取shop系统登录cookie """
+    global shop_cookie
+    # 先判断cookie是否存在 如果存在无需重复获取 避免调用登录接口次数太多
+    if shop_cookie is None:
+        # 先获取系统地址
+        system_url = config.get_system_url()
+        # 再获取登录所需参数
+        user_name = config.get_shop_account("username")
+        password = config.get_shop_account("password")
+        auto_login = config.get_shop_account("autologin")
+        # 拼接登录接口
+        uri = "/customer/doLogin"
+        shop_login_api = f"{system_url}{uri}"
+        # 设置请求头
+        header = {'Content-Type': 'application/x-www-form-urlencoded'}
+        # 拼接请求参数
+        import time
+        v = time.time()
+        data = f"v={v}&phone={user_name}&password={password}&autoLogin={auto_login}&NECaptchaValidate=&accountType="
+        # 发送请求
+        with requests.Session() as session:
+            try:
+                res = session.post(shop_login_api, data=data, headers=header, timeout=30)
+                if res.status_code == 200 and res.json()['code'] == 0:
+                    # 尝试获取特定的cookie值（处理多个同名token的情况）
+                    tokens = [cookie.value for cookie in session.cookies if cookie.name == 'token']
+                    if not tokens:
+                        return {"error": f"token not found in cookies."}
+                    # print("tokens:", tokens)
+                    shop_cookie = f'token={tokens[0]}'
+            except Exception as e:
+                raise e
+    return shop_cookie  # 返回找到的第一个'token'值
+
+
 def get_cookie():
+    # 先获取系统地址
     system_url = config.get_system_url()
+    # 根据系统域名来区别不同的系统 以此来判断获取不同的cookie
     if 'crm' in system_url:
         return get_crm_cookie()
     elif 'edianyun' in system_url:
@@ -71,5 +109,6 @@ def get_cookie():
 
 
 if __name__ == "__main__":
-    print(get_admin_cookie())
-    print(get_crm_cookie())
+    # print(get_admin_cookie())
+    # print(get_crm_cookie())
+    print(get_shop_cookie())
