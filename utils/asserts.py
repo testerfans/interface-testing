@@ -312,6 +312,13 @@ class AssertionHandler:
         return None
 
     def get_json_value(self, json_data, jsonpath_expr):
+        # 如果 json_data 是字符串类型，尝试将其转换为字典
+        if isinstance(json_data, str):
+            try:
+                json_data = json.loads(json_data)
+            except json.JSONDecodeError:
+                return None  # 如果无法解析为 JSON，则返回 None
+
         # 解析 JSONPath 表达式并提取对应值
         keys = jsonpath_expr.replace('$.', '').split('.')
         value = json_data
