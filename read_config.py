@@ -114,6 +114,6 @@ class ReadConfig:
        scheme = self.get_http("scheme")
        return f"{scheme}://{host}"
 
-    def get_shop_account(self, name):
-        value = self.cf.get("SHOPACCOUNT", name)
+    def get_system_account(self, name):
+        value = self.cf.get("SYSTEMACCOUNT", name)
         return value

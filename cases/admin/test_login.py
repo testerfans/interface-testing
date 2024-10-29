@@ -35,7 +35,7 @@ class Login(unittest.TestCase):
         """
         self.log = MyLog.get_log()
         self.logger = self.log.get_logger()
-        self.cookies = bizCom.get_admin_cookie()
+        self.cookies = bizCom.get_cookie()
         self.info = None  # 初始化信息
         self.response = None  # 初始化响应
         self.fake = Faker(locale='zh_CN')
