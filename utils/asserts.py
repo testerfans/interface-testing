@@ -365,7 +365,11 @@ class AssertionHandler:
             unique_values = values
 
         # 返回结果
-        return unique_values[0] if len(unique_values) == 1 else unique_values
+        value = unique_values[0] if len(unique_values) == 1 else unique_values
+        # 判断返回结果是不是字符串 如果是字符串对字符串前后进行去空格处理 因为有些返回提示信息前后多打空格 会导致断言失败
+        if isinstance(value,str):
+            return value.strip()
+        return value
 
 
 # 示例测试用例
