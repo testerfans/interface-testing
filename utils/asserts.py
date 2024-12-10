@@ -312,6 +312,9 @@ class AssertionHandler:
         return None
 
     def get_json_value(self, json_data, jsonpath_expr):
+        """
+        根据 JSONPath 表达式从 JSON 数据中提取值，支持 [*] 获取所有结果并去重。
+        """
         # 如果 json_data 是字符串类型，尝试将其转换为字典
         if isinstance(json_data, str):
             try:
@@ -321,29 +324,36 @@ class AssertionHandler:
 
         # 解析 JSONPath 表达式并提取对应值
         keys = jsonpath_expr.replace('$.', '').split('.')
-        value = json_data
+        values = [json_data]  # 初始化为一个包含 json_data 的列表，用于处理多值情况
 
         for key in keys:
-            # 处理数组索引
-            array_match = re.match(r'(\w+)\[(\d+)\]', key)
-            if array_match:
-                # 获取数组名称和索引
-                array_name = array_match.group(1)
-                index = int(array_match.group(2))
-                if isinstance(value, dict) and array_name in value:
-                    value = value[array_name]
-                    if isinstance(value, list) and 0 <= index < len(value):
-                        value = value[index]
-                    else:
-                        return None
+            temp_values = []  # 临时列表，用于存储本层解析后的值
+            for value in values:
+                if key == '*':  # 处理 [*] 的情况
+                    if isinstance(value, list):
+                        temp_values.extend(value)  # 将列表中的所有元素展开添加到临时列表
                 else:
-                    return None
-            else:
-                if isinstance(value, dict) and key in value:
-                    value = value[key]
-                else:
-                    return None
-        return value
+                    array_match = re.match(r'(\w+)\[(\*|\d+)\]', key)  # 匹配数组语法
+                    if array_match:
+                        array_name = array_match.group(1)
+                        index = array_match.group(2)
+                        if isinstance(value, dict) and array_name in value:
+                            array_value = value[array_name]
+                            if isinstance(array_value, list):
+                                if index == '*':  # 匹配所有数组元素
+                                    temp_values.extend(array_value)
+                                elif index.isdigit() and 0 <= int(index) < len(array_value):  # 匹配具体索引
+                                    temp_values.append(array_value[int(index)])
+                            else:
+                                return None
+                    else:  # 处理普通键
+                        if isinstance(value, dict) and key in value:
+                            temp_values.append(value[key])
+            values = temp_values  # 更新 values，进入下一层解析
+
+        # 去重并返回结果
+        unique_values = list(set(values))  # 去重
+        return unique_values[0] if len(unique_values) == 1 else unique_values
 
 
 # 示例测试用例
