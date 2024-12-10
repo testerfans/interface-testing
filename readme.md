@@ -2,7 +2,7 @@
 
 ## 一、框架介绍
 
-本框架使用python+unittest+requests+httmrunner+excel+log+jenkins(ci部分待接入)实现的接口自动化框架。
+本框架使用python+unittest+requests+httmrunner+excel+log+jenkins(ci部分待接入)实现的接口自动化框架.
 
 * Git地址：http://git.edianzuno.cn/qa1/interface-testing
 * 项目维护人：吴越
@@ -93,14 +93,14 @@ urllib3==2.2.3
 
 ### 安装教程
 
-* 安装python 3.12 版本。
-* 安装pycharm 开发工具。
+* 安装python 3.12 版本.
+* 安装pycharm 开发工具.
 * 从 gitlab 上通过`git pull git@git.edianzuno.cn:qa1/interface-testing.git`获取代码
 * 安装依赖包 `pip3 install requirements.txt`
 
 ### 分支开发
 
-为了避免大家使用同一个主干master分支编写脚本，导致彼此之间相互影响，也方便公共库在维护后大家能及时更新和拉取，各个团队的自动化脚本采用分支开发的模式。一个系统有多个人共同维护的时候，代码都对相同一个自建分支去push和pull代码即可。
+为了避免大家使用同一个主干master分支编写脚本,导致彼此之间相互影响,也方便公共库在维护后大家能及时更新和拉取,各个团队的自动化脚本采用分支开发的模式.一个系统有多个人共同维护的时候,代码都对相同一个自建分支去push和pull代码即可.
 
 ```python
 master
@@ -117,15 +117,15 @@ master
 
 ![gitlab.png](files/pictures/gitlab远端分支.png?t=1728730182783)
 
-* 使用 `git branch` 查看自己目前所在分支，如果dev_console_branch是绿色，就代表我们处于当前分支了
+* 使用 `git branch` 查看自己目前所在分支,如果dev_console_branch是绿色,就代表我们处于当前分支了
 
 ![image.png](files/pictures/查看当前分支.png)
 
-* 在自己的分支进行脚本开发，开发过程中尽量不要动utils/templates/run.py/read_config.py等公共使用的内容，有需要新增的功能或者发现框架BUG反馈给 @吴越 进行修改
+* 在自己的分支进行脚本开发,开发过程中尽量不要动utils/templates/run.py/read_config.py等公共使用的内容,有需要新增的功能或者发现框架BUG反馈给 @吴越 进行修改
 
 **从master合并代码的步骤**
 
-当一些公共方法或者框架上有一些 BUG 修复后需要更新的时候，可以从master上来拉取最新的代码
+当一些公共方法或者框架上有一些 BUG 修复后需要更新的时候,可以从master上来拉取最新的代码
 
 * 从远端的master拉取代码 `git merge origin/master`
 
@@ -137,29 +137,29 @@ master
 | 用例名称   | 用例优先级 | 请求方法类型 | 请求接口的uri | 请求的content_type | 请求的类型    | 请求的具体数据   | 断言       | 是否需要进行teardown处理 |
 
 * case_name:测试用例的名称,例如:TC-01-正常登录/TC-02-用户名错误
-* priority:用例的优先级，选择项:P0~P4 用例执行会根据配置的优先级判断这条 case 是否执行
-* method:请求方法，选择项：GET/POST 等
-* uri:请求的uri，接口路径
+* priority:用例的优先级,选择项:P0~P4 用例执行会根据配置的优先级判断这条 case 是否执行
+* method:请求方法,选择项：GET/POST 等
+* uri:请求的uri,接口路径
 * content\_type:接口实际的请求content_type,当请求是上传文件的时候不需要指定content_type
 
 ![image.png](files/pictures/获取content_type.png)
 
-* request\_type:请求的参数类型。
+* request\_type:请求的参数类型.
 
 
-| request\_type | request\_content                   | 说明                                                                                                                                                               |
-| ------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| params        | id=1765983                         | 这种请求大多用于GET请求，会讲参数拼到请求路径上                                                                                                                    |
-| data          | userName=wuyue&password=11223344aA | 这种请求大多用于POST请求，以表单形式进行请求                                                                                                                       |
-| json          | {"userName":"吴越","age":18}       | 用于POST请求，请求参数是JSON                                                                                                                                       |
-| file          | filename                           | 将要使用的文件放置到cases.upload文件夹下，将文件名字填写到request\_content内。<br/>注意：当上传文件的时候content\_type是不需要填写的。                             |
-| path\_vars    | 路径参数                           | 当参数是拼接到路径上的时候，需要对路径参数进行参数化。比如：/get/user/info/{userId}<br/>request\_content内使用字典形式组织参数{"userId":123}，框架会自动进行替换。 |
+| request\_type | request\_content                   | 说明                                                         |
+| ------------- | ---------------------------------- | ------------------------------------------------------------ |
+| params        | id=1765983                         | 这种请求大多用于GET请求,会讲参数拼到请求路径上               |
+| data          | userName=wuyue&password=11223344aA | 这种请求大多用于POST请求,以表单形式进行请求                  |
+| json          | {"userName":"吴越","age":18}       | 用于POST请求,请求参数是JSON                                  |
+| file          | filename                           | 将要使用的文件放置到cases.upload文件夹下,将文件名字填写到request\_content内.<br/>注意：当上传文件的时候content\_type是不需要填写的. |
+| path\_vars    | 路径参数                           | 当参数是拼接到路径上的时候,需要对路径参数进行参数化.比如：/get/user/info/{userId}<br/>request\_content内使用字典形式组织参数{"userId":123},框架会自动进行替换. |
 
-* request\_content:请求的实际数据，如果在F12中我们直接将[载荷—查看源代码]的数据拷贝过来就可以
+* request\_content:请求的实际数据,如果在F12中我们直接将[载荷—查看源代码]的数据拷贝过来就可以
 
 ![image.png](files/pictures/查看源代码.png)
 
-针对 request_content 内的内容需要进行变化的,比如一个创建 SKU 的接口要求 SKU 的名称是变化，所以我们就需要确保 skuname 随机性和唯一性,这种情况如何来做?
+针对 request_content 内的内容需要进行变化的,比如一个创建 SKU 的接口要求 SKU 的名称是变化,所以我们就需要确保 skuname 随机性和唯一性,这种情况如何来做?
 
 ```python
 正常请求:
@@ -181,9 +181,9 @@ request_content = {
 
 * assertions:
 
-断言请求采取了使用与assert类相同的方式,虽然有些难以记忆,但框架针对断言部分会相对好实现一些。框架支持了几乎所有的断言方式,包括：assertEqual assertNotEqual assertIn 等常用断言。
+断言请求采取了使用与assert类相同的方式,虽然有些难以记忆,但框架针对断言部分会相对好实现一些.框架支持了几乎所有的断言方式,包括：assertEqual assertNotEqual assertIn 等常用断言.
 
-断言在 Excel 内编写的时候需要特别注意:断言的书写不区分大小写，但字母顺序不能错,否则无法匹配。我用华清接口验证了一下,大部分接口都是可以使用assertEqual和assertIn完成断言的。
+断言在 Excel 内编写的时候需要特别注意:断言的书写不区分大小写,但字母顺序不能错,否则无法匹配.我用华清接口验证了一下,大部分接口都是可以使用assertEqual和assertIn完成断言的.
 
 下面给出几个示例:
 
@@ -255,9 +255,37 @@ response_data = {
         """
 ```
 
-* cleanup\_needed:是否需要进行teardown数据清理，但为True的时候需要进行清理,完成自己的清理代码![image.png](files/pictures/cleanup_needed.png)
+**断言示例 3:从返回list中断言多条数据**
 
-## 三、用例的管理
+``````python
+# 应用场景:如果一个查询接口是通过状态或者类型来查询结果的,需要断言所有查询结果只能包括这个状态或者类型,即可通过这种方式进行断言.
+response_data = {
+        "code":0
+        "data":
+            "items":[
+                     {"status":"已完成"},
+                     {"status":"已完成"},
+               ]
+				}
+asserts = """
+assertEqual:$.data.items[*]=已完成 #上述案例会断言成功
+"""
+response_data = {
+        "code":0
+        "data":
+            "items":[
+                     {"status":"已完成"},
+                     {"status":"未完成"},
+               ]
+				}
+asserts = """
+assertEqual:$.data.items[*]=已完成 #上述断言会失败
+"""
+``````
+
+* cleanup\_needed:是否需要进行teardown数据清理,但为True的时候需要进行清理,完成自己的清理代码![image.png](files/pictures/cleanup_needed.png)
+
+## 三、接口用例的管理
 
 ### 创建用例模板
 
@@ -284,7 +312,7 @@ from utils.asserts import AssertionHandler
 from faker import Faker
 
 
-# 获取当前脚本的文件名（不带扩展名）,脚本名称和Excel sheet页名称保持一致，否则找不到。
+# 获取当前脚本的文件名（不带扩展名）,脚本名称和Excel sheet页名称保持一致,否则找不到.
 sheet_name = os.path.splitext(os.path.basename(inspect.getfile(inspect.currentframe())))[0].split('_', 1)[1]
 
 # 获取当前脚本所在的目录名
@@ -329,10 +357,10 @@ class ${ClassName}(unittest.TestCase):
         self.assertions = assertions
         self.cleanup_needed = cleanup_needed
 
-        # 第一步：设置请求头。因为请求头各个系统存在特殊的情况，比如token、cookie，所以需要单独在case内设置。
+        # 第一步：设置请求头.因为请求头各个系统存在特殊的情况,比如token、cookie,所以需要单独在case内设置.
         headers = {"Content-Type": content_type, "Cookie": self.cookies}
 
-        # 第二步：对请求内容进行替换，比如：时间、姓名、手机号等，确保请求是不重复的
+        # 第二步：对请求内容进行替换,比如：时间、姓名、手机号等,确保请求是不重复的
         self.params = {"sku_name": self.fake.word()}
         request_content = rc.replace_placeholder(request_content, **self.params)
 
@@ -357,7 +385,7 @@ class ${ClassName}(unittest.TestCase):
     def checkResult(self):
         """
         检查测试结果
-        self.info 在装饰器decrypt_response内已经进行了赋值并且进行了解密动作，后面self.info可以直接进行使用。
+        self.info 在装饰器decrypt_response内已经进行了赋值并且进行了解密动作,后面self.info可以直接进行使用.
         """
         print(self.info)
         self.handler.fun_assert(self.info, self.assertions)
@@ -379,7 +407,28 @@ if __name__ == "__main__":
 
 ![.png](files/pictures/替换模板内参数.png?t=1728913251491)
 
-* 点击OK,生成脚本文件
+* 点击 OK,生成脚本文件
+
+### 场景用例的编写
+
+> 测试框架不支持直接使用 Excel 组织单接口进行接口串联组成自动化测试场景,主要考虑到使用 Excel 管理场景用例复杂度高并且灵活度比较差,不利于脚本维护.场景用例的组织和实现如下案例.
+
+- 在 api 文件夹内按照功能模块对接口进行管理,如华清的[发货管理]模块
+
+``````python
+deliver_management # 发货管理
+	deliver_express.py # 快递查询
+	saas_order.py # 订单管理
+	saas_work_order_job.py # 发货任务
+``````
+
+- 将页面接口抽象成类 集成base_class并将接口封装成方法,按需进行数据处理和返回
+
+![场景串联-接口封装](/Users/edy/Documents/interface-testing/files/pictures/场景串联-接口封装.png)
+
+- 然后在cases目录下按照unittest的形式去组织场景用例 实现自己的场景串联
+
+![场景串联](/Users/edy/Documents/interface-testing/files/pictures/场景串联.png)
 
 ### 用例的组织
 
@@ -424,7 +473,7 @@ test_select
 
 ## 四、用例的执行
 
-用例的执行入口在run.py，在执行 case 之前需要配置好环境配置和 run.ini 配置
+用例的执行入口在run.py,在执行 case 之前需要配置好环境配置和 run.ini 配置
 
 ### 环境配置
 
@@ -435,14 +484,14 @@ mail_user = wuyue1@edianyun.com
 mail_pass = xxxxxxxx # 替换成自己的密码
 mail_port = 465
 sender = wuyue1@edianyun.com
-receiver = wuyue1@edianyun.com  # 邮件接收方，多人用 email1,email2 方式隔开
+receiver = wuyue1@edianyun.com  # 邮件接收方,多人用 email1,email2 方式隔开
 subject = 测试邮件
 content = 测试邮件内容
 on_off = off  # 是否发送邮件开关 on 或者 off
 
 [DINGDING]
 on_off = off  # 是否发送钉钉消息开关  on 或者 off
-callback_url = https://oapi.dingtalk.com/robot/send?access_token=9635733cefcc9133a22c59f1d9ca4f33dd1ca52af13ca261d44c89bcd96126dd   # 钉钉机器人回调地址，安全认证写【测试】
+callback_url = https://oapi.dingtalk.com/robot/send?access_token=9635733cefcc9133a22c59f1d9ca4f33dd1ca52af13ca261d44c89bcd96126dd   # 钉钉机器人回调地址 安全认证写【测试】
 
 [HTTP]
 scheme = https
@@ -477,7 +526,7 @@ env = test    # 读取哪个环境配置文件
 # env = pre
 # env = prod
 [PRIORITY]
-priority =    # 要执行用例的优先级 不写默认全部执行。P0,P1,P2,P3,P4 逗号分割
+priority =    # 要执行用例的优先级 不写默认全部执行.P0,P1,P2,P3,P4 逗号分割
 
 [LOG]
 on_off = on    # 是否打印 log 文件
@@ -485,7 +534,7 @@ on_off = on    # 是否打印 log 文件
 
 ## 五、测试报告
 
-测试报告会在 reports 目路下根据日期生成一个 测试报告目录。如果打开邮件发送测试报告，聚合测试报告会发送到 receiver
+测试报告会在 reports 目路下根据日期生成一个 测试报告目录.如果打开邮件发送测试报告,聚合测试报告会发送到 receiver
 
 ![image.png](files/pictures/测试报告目录.png)
 
