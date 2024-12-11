@@ -60,7 +60,7 @@ def decrypt_response(func):
             # 如果解析失败，打印错误信息并处理其他格式的响应
             print(f"不是JSON数据: {e}")
             # 你可以选择如何处理非 JSON 格式的数据，这里以赋值为例
-            self.info = self.response.text  # 或者根据需要进行其他处理
+            self.info = decryptor.replace_encrypted_values(self.response.text)  # 或者根据需要进行其他处理
 
         return func(self, *args, **kwargs)
 
