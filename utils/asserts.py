@@ -126,7 +126,8 @@ class AssertionHandler:
         elif isinstance(actual_value, bool):
             expected_value = expected_value.lower() == 'true'  # 将字符串 'true' 转换为布尔值 True，'false' 转换为 False
         elif isinstance(actual_value, list):
-            expected_value = json.loads(expected_value)  # 如果是列表或字典类型，从字符串转换为对应的 Python 对象
+            # expected_value = json.loads(expected_value)  # 如果是列表或字典类型，从字符串转换为对应的 Python 对象
+            expected_value = list(dict.fromkeys(expected_value.strip("[]").split(",")))
         elif isinstance(actual_value, dict):
             expected_value = json.loads(expected_value)  # 将 JSON 字符串转换为字典
 
@@ -369,7 +370,7 @@ class AssertionHandler:
         # 判断返回结果是不是字符串 如果是字符串对字符串前后进行去空格处理 因为有些返回提示信息前后多打空格 会导致断言失败
         if isinstance(value,str):
             return value.strip()
-        return value
+        return list(dict.fromkeys(value))
 
 
 # 示例测试用例
@@ -527,6 +528,48 @@ class MyTestCase(unittest.TestCase):
         assertEqual:$.code=0
         assertEqual:$.message=SUCCESS
         assertRegex:$.time=^\\d+$
+        """
+        handler = AssertionHandler(self)
+        handler.fun_assert(response_data, asserts)
+
+    def test_example_5(self):
+        response_data = {
+            "code": 0,
+            "message": "SUCCESS",
+            "time": 1733802594133
+        }
+        asserts = """assertEqual:$.data="""
+        # 测试不存在的 key
+        handler = AssertionHandler(self)
+        handler.fun_assert(response_data, asserts)
+
+    def test_example_6(self):
+        response_data = {
+            "data": {
+                "rows": [
+                    {"statusName": "处理中"},
+                    {"statusName": "已完成"},
+                    {"statusName": "待处理"}
+                ]
+            }
+        }
+        asserts = """
+        assertEqual:$.data.rows[*].statusName=[待处理,已完成,处理中]
+        """
+        # 测试存在的 key
+        handler = AssertionHandler(self)
+        handler.fun_assert(response_data, asserts)
+
+    def test_example_7(self):
+        response_data = {
+            "code": 0,
+            "data": [],
+            "message": "SUCCESS",
+            "time": 1733802594133
+        }
+
+        asserts = """
+        assertEqual:$.data=
         """
         handler = AssertionHandler(self)
         handler.fun_assert(response_data, asserts)
