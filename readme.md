@@ -115,7 +115,7 @@ master
 * 创建自己分支 `git checkout -b dev_console_branch`
 * 关联创建远端分支`git push -u origin dev_console_branch` 这时在 Gitlab 上可以看到自己创建的分支
 
-![gitlab.png](files/pictures/gitlab远端分支.png?t=1728730182783)
+![gitlab.png](files/pictures/gitlab远端分支.png)
 
 * 使用 `git branch` 查看自己目前所在分支,如果dev_console_branch是绿色,就代表我们处于当前分支了
 
@@ -405,7 +405,7 @@ if __name__ == "__main__":
 * 创建文件的时候选择 `new-TestTemplates`
 * 选择模板后会弹出如下页面
 
-![.png](files/pictures/替换模板内参数.png?t=1728913251491)
+![.png](files/pictures/替换模板内参数.png)
 
 * 点击 OK,生成脚本文件
 
@@ -424,12 +424,17 @@ deliver_management # 发货管理
 
 - 将页面接口抽象成类 集成base_class并将接口封装成方法,按需进行数据处理和返回
 
-![场景串联-接口封装](/Users/edy/Documents/interface-testing/files/pictures/场景串联-接口封装.png)
+![场景串联-接口封装](/files/pictures/场景串联-接口封装.png)
 
 - 然后在cases目录下按照unittest的形式去组织场景用例 实现自己的场景串联
 
-![场景串联](/Users/edy/Documents/interface-testing/files/pictures/场景串联.png)
+![场景串联](files/pictures/场景串联.png)
 
+### 数据构造平台的使用
+> 在执行自动化测试中有很多场景需要进行前置的数据准备,可以将数据构造脚本封装到数据构造平台,来简化自动化场景.数据构造平台的调用方式如下:
+- 在数据构造平台实现构造场景
+- [对数据构造场景进行RPC调用或者参数组合调用](https://www.yuque.com/joker-bo9zn/hp2cg3/aaxdlk)
+- 外部平台的脚本调用和数据处理存放在 /common/datafactory 文件夹下
 ### 用例的组织
 
 测试用例的执行管理是在 run_caselist.ini 文件
