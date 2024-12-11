@@ -92,11 +92,12 @@ class AllTest:
         logger.info('测试环境为%s', config.get_env())
         logger.info("*********测试开始*********")
         try:
-            suit = self.set_case_suite()
-            if suit is not None:
+            suite = self.set_case_suite()
+            print("用例总数:",suite.countTestCases())
+            if suite is not None:
                 runner = HTMLTestRunner(log=False, verbosity=1, output=self.report_path, title='自动化测试报告',
                                         report_name='report', open_in_browser=True, description="自动化测试执行报告")
-                runner.run(suit)
+                runner.run(suite)
 
                 # 创建聚合测试报告
                 report.create_combined_report()

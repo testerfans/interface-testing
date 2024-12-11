@@ -126,8 +126,7 @@ class AssertionHandler:
         elif isinstance(actual_value, bool):
             expected_value = expected_value.lower() == 'true'  # 将字符串 'true' 转换为布尔值 True，'false' 转换为 False
         elif isinstance(actual_value, list):
-            # expected_value = json.loads(expected_value)  # 如果是列表或字典类型，从字符串转换为对应的 Python 对象
-            expected_value = list(dict.fromkeys(expected_value.strip("[]").split(",")))
+            expected_value = json.loads(expected_value)  # 如果是列表或字典类型，从字符串转换为对应的 Python 对象
         elif isinstance(actual_value, dict):
             expected_value = json.loads(expected_value)  # 将 JSON 字符串转换为字典
 
@@ -370,7 +369,8 @@ class AssertionHandler:
         # 判断返回结果是不是字符串 如果是字符串对字符串前后进行去空格处理 因为有些返回提示信息前后多打空格 会导致断言失败
         if isinstance(value,str):
             return value.strip()
-        return list(dict.fromkeys(value))
+        # 其他情况直接返回
+        return value
 
 
 # 示例测试用例
