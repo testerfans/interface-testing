@@ -44,9 +44,13 @@ def replace_placeholder(data, **kwargs):
 
 class RequestControl:
 
-    def __init__(self, method, uri, headers, request_type, request_content):
+    def __init__(self, method, uri, headers, request_type, request_content,**kwargs):
         self.scheme = config.get_http("scheme")
-        self.host = config.get_http("baseurl")
+        if "system" in kwargs:
+            self.system_url_config = kwargs['system']
+            self.host = config.get_http(self.system_url_config)
+        else:
+            self.host = config.get_http("baseurl")
         self.admin_host = config.get_admin("baseurl")
         self.admin_scheme = config.get_admin("scheme")
         self.port = config.get_http("port")
