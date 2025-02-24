@@ -1,5 +1,6 @@
 import requests
 import read_config
+import urllib
 
 config = read_config.ReadConfig()
 admin_cookie = None
@@ -7,6 +8,12 @@ crm_cookie = None
 shop_cookie = None
 epd_cookie = None
 
+def get_rea_key():
+    admin_url = config.get_admin_url()
+    uri = "/api/site/getREAPublicKey"
+    url = f"{admin_url}{uri}"
+    res = requests.get(url)
+    return res.json()['data']
 
 def get_admin_cookie():
     """ 获取admin系统登录cookie """
@@ -17,10 +24,11 @@ def get_admin_cookie():
         uri = "/api/site/login"
         username = config.get_admin("username")
         password = config.get_admin("password")
+        encrypted_aes_key = urllib.parse.quote(config.get_admin("encryptedAESKey"))
         admin_login_api = f"{admin_url}{uri}"
         # set headers
         header = {'Content-Type': 'application/x-www-form-urlencoded'}
-        data = f"userName={username}&password={password}&deviceType=2&deviceId=d55a71f013271a409ba4c631ae1fda61"
+        data = f"userName={username}&password={password}&encryptedAESKey={encrypted_aes_key}&deviceType=2&deviceId=d55a71f013271a409ba4c631ae1fda61"
         with requests.Session() as session:
             try:
                 response = session.post(admin_login_api, data=data, headers=header)
