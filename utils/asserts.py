@@ -119,12 +119,12 @@ class AssertionHandler:
                 actual_value = response
 
         # 处理 expected_value 类型,对期望值进行类型转换
-        if isinstance(actual_value, int):
+        if isinstance(actual_value, bool):
+            expected_value = expected_value.lower() == 'true'  # 将字符串 'true' 转换为布尔值 True，'false' 转换为 False
+        elif isinstance(actual_value, int):
             expected_value = int(expected_value)
         elif isinstance(actual_value, float):
             expected_value = float(expected_value)
-        elif isinstance(actual_value, bool):
-            expected_value = expected_value.lower() == 'true'  # 将字符串 'true' 转换为布尔值 True，'false' 转换为 False
         elif isinstance(actual_value, list):
             expected_value = json.loads(expected_value)  # 如果是列表或字典类型，从字符串转换为对应的 Python 对象
         elif isinstance(actual_value, dict):
@@ -574,6 +574,7 @@ class MyTestCase(unittest.TestCase):
         """
         handler = AssertionHandler(self)
         handler.fun_assert(response_data, asserts)
+
 
 if __name__ == "__main__":
     unittest.main()
