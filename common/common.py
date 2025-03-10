@@ -49,24 +49,31 @@ def get_crm_cookie():
         uri = "/api/site/login"
         username = config.get_admin("username")
         password = config.get_admin("password")
+        encrypted_aes_key = urllib.parse.quote(config.get_admin("encryptedAESKey"))
         admin_login_api = f"{admin_url}{uri}"
         # set headers
         header = {'Content-Type': 'application/x-www-form-urlencoded'}
-        data = f"userName={username}&password={password}&deviceType=2&deviceId=d55a71f013271a409ba4c631ae1fda61"
+        data = f"userName={username}&password={password}&encryptedAESKey={encrypted_aes_key}&deviceType=2"
         with requests.Session() as session:
             try:
                 res = session.post(admin_login_api, data=data, headers=header, timeout=30)
+                json_data = res.json()
+                ssid = json_data.get('data', {}).get('ssid')
                 if res.status_code == 200 and res.json()['code'] == 0:
                     session.get(system_url, timeout=30)
                     # 尝试获取特定的cookie值（处理多个同名token的情况）
                     tokens = [cookie.value for cookie in session.cookies if cookie.name == 'token']
                     if not tokens:
                         return {"error": f"token not found in cookies."}
-                    # print("tokens:", tokens)
-                    crm_cookie = f'token={tokens[0]}'
+                    crm_cookie = f'token={tokens[0]};ssid={ssid}'
+
             except Exception as e:
                 raise e
-    return crm_cookie  # 返回找到的第一个'token'值
+    return crm_cookie
+    # 返回crm系统的token和admin的ssid
+    # crm老电销系统，接口调用，鉴权认证方式有以下3种：
+    # 1、只需要crm系统的token。 2、只需要admin系统的ssid。 3、crm系统的token和admin系统的ssid
+
 
 
 def get_shop_cookie():
