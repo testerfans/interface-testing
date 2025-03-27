@@ -67,13 +67,13 @@ def decrypt_response(func):
     return wrapper
 
 
-# 示例用法
-@retry(retries=3)
-@delay(min_delay=100, max_delay=200)
-def test_function():
-    print("Executing function...")
-    # 在这里引发异常以测试重试
-    raise ValueError("An error occurred!")
+# # 示例用法
+# @retry(retries=3)
+# @delay(min_delay=100, max_delay=200)
+# def test_function():
+#     print("Executing function...")
+#     # 在这里引发异常以测试重试
+#     raise ValueError("An error occurred!")
 
 
 def skip_teardown_if_skipped(teardown_func):
