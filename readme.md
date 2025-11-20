@@ -446,7 +446,7 @@ deliver_management # 发货管理
 
 ```ini
 [admin]
-;test_login.py
+;test_password.py
 [procurement]
 test_queryProcureApplyList_list
 [recycle]

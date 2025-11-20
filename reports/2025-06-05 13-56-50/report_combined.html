@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>自动化测试报告</title>
+    <meta name="generator" content="HTMLTestRunner 1.1.2"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<style>
+
+body        {
+font-family: verdana, arial, helvetica, sans-serif;
+font-size: 80%;
+background-color:#ffecb3;
+}
+table       { font-size: 100%; }
+pre         {margin:5px;}
+/* -- heading ---------------------------------------------------------------------- */
+h1 {
+	font-size: 16pt;
+}
+.heading {
+    margin-top: 0ex;
+    margin-bottom: 1ex;
+    border-style:ridge;
+    color:white;
+    background-color:#999900;
+    font-weight:bold;
+}
+.heading .attribute {
+    margin-top: 1ex;
+    margin-bottom: 1ex;
+    margin-left:1ex;
+}
+.heading .description {
+    margin-top: 4ex;
+    margin-bottom: 6ex;
+}
+/* -- css div popup ------------------------------------------------------------------------ */
+a{
+text-decoration: none;
+color: white;
+font-weight: bold;
+}
+a:hover {
+    text-decoration:underline;
+}
+button{
+margin:3px;
+}
+.popup_window {
+    display: none;
+    background-color: white;
+    font-family: "Lucida Console", "Courier New", Courier, monospace;
+    text-align: left;
+    font-size: 8pt;
+    padding:10px;
+    margin:20px;
+}
+/* -- report ------------------------------------------------------------------------ */
+#show_detail_line {
+    margin-top: 3ex;
+    margin-bottom: 1ex;
+}
+#result_table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #777;
+}
+#header_row {
+    font-weight: bold;
+    color: white;
+    background-color: #777;
+}
+#result_table td {
+    border: 1px solid #777;
+    padding: 2px;
+    word-wrap: break-word;
+    max-width:150px;
+}
+#total_row  { font-weight: bold; color: white; background-color: #777; }
+.passClass  { background-color: #53c653; }
+.failClass  { background-color: #ffb380;  }
+.errorClass { background-color: #ff8080; }
+.passCase   { background-color: #53c653; }
+.failCase   { background-color: #ffb380;  }
+.errorCase  { background-color: #ff8080;  }
+.hiddenRow  { display: none; }
+.testcase   { margin-left: 2em;}
+/* -- ending ---------------------------------------------------------------------- */
+#ending {
+}
+</style>
+<script>
+output_list = Array();
+/* level - 0:Summary; 1:Failed; 2:All */
+function showCase(level) {
+    trs = document.getElementsByTagName("tr");
+    for (var i = 0; i < trs.length; i++) {
+        tr = trs[i];
+        id = tr.id;
+        if (level == 0) {
+            if (id.substr(0,2) == 'ft' || id.substr(0,2) == 'pt'){
+                tr.className = 'hiddenRow';
+            }
+        }else if (level == 1) {
+            if (id.substr(0,2) == 'ft'){
+                tr.className = '';
+            }else if (id.substr(0,2) == 'pt'){
+                tr.className = 'hiddenRow';
+            }
+        }else if (level == 2) {
+            if (id.substr(0,2) == 'pt'){
+                tr.className = '';
+            }else if (id.substr(0,2) == 'ft'){
+                tr.className = 'hiddenRow';
+            }
+        }else {
+            if ((id.substr(0,2) == 'ft') || (id.substr(0,2) == 'pt')){
+                tr.className = '';
+            }
+        }
+    }
+}
+function showClassDetail(cid, count) {
+    var id_list = Array(count);
+    var toHide = 1;
+    for (var i = 0; i < count; i++) {
+        tid0 = 't' + cid.substr(1) + '.' + (i+1);
+        tid = 'f' + tid0;
+        tr = document.getElementById(tid);
+        if (!tr) {
+            tid = 'p' + tid0;
+            tr = document.getElementById(tid);
+        }
+        id_list[i] = tid;
+        if (tr){
+            if (tr.className) {
+            toHide = 0;
+        }
+        }
+    }
+    for (var i = 0; i < count; i++) {
+        tid = id_list[i];
+        if (toHide) {
+            document.getElementById('div_'+tid).style.display = 'none'
+            document.getElementById(tid).className = 'hiddenRow';
+        }
+        else {
+            document.getElementById(tid).className = '';
+        }
+    }
+}
+function showTestDetail(div_id){
+    var details_div = document.getElementById(div_id)
+    var displayState = details_div.style.display
+    // alert(displayState)
+    if (displayState != 'block' ) {
+        displayState = 'block'
+        details_div.style.display = 'block'
+    }
+    else {
+        details_div.style.display = 'none'
+    }
+}
+</script>
+    <style>
+        
+    </style>
+    <script>
+        
+    </script>
+</head>
+<body>
+<div class='heading'>
+    <h1 style="margin-left:1ex;">自动化测试报告</h1>
+    
+    <p class='attribute'><strong>Start Time : </strong> 2025-06-05 13:56:51</p>
+    
+    <p class='attribute'><strong>Duration : </strong> 0:00:01.091176</p>
+    
+    <p class='attribute'><strong>Status : </strong> Pass 1</p>
+    
+    <p class='attribute'><strong>Description : </strong> 自动化测试执行报告</p>
+    
+    <p class='attribute'><strong>Tested By : </strong> Unknown</p>
+    
+</div>
+<div>
+    <p id='show_detail_line'><b>Show</b>
+        <button><a href='javascript:showCase(0)' style="color:#660066;">Summary</a></button>
+        <button><a href='javascript:showCase(1)' style="color:#660066;">Failed</a></button>
+        <button><a href='javascript:showCase(2)' style="color:#660066;">Passed</a></button>
+        <button><a href='javascript:showCase(3)' style="color:#660066;">All</a></button>
+    </p>
+    <table id='result_table'>
+        <colgroup>
+            <col align='left'/>
+            <col align='right'/>
+            <col align='right'/>
+            <col align='right'/>
+            <col align='right'/>
+            <col align='right'/>
+        </colgroup>
+        <tr id='header_row'>
+            <td>Test Group/Test case</td>
+            <td>Count</td>
+            <td>Pass</td>
+            <td>Fail</td>
+            <td>Error</td>
+            <td>View</td>
+        </tr>
+        
+        <tr class='passClass' style="font-weight:bold;color:white;">
+            <td><a href="javascript:showClassDetail('c1','1')">taurusfineco.test_password.Login</a></td>
+            <td>1</td>
+            <td>1</td>
+            <td>0</td>
+            <td>0</td>
+            <td>
+                <button><a href="javascript:showClassDetail('c1','1')"
+                           style="color:#660066;">Detail</a></button>
+            </td>
+        </tr>
+            
+            <tr id="pt1.1" class='hiddenRow'>
+                <td class='passCase'>
+                    <div class='testcase'>
+                        <a class="popup_link" onfocus='this.blur();'
+                           href="javascript:showTestDetail('div_pt1.1')">test_password_0_TC_01: case描述 [with *args=('TC-01', 'P0', 'POST', '/creato...sertEqual:$.message=请求成功', None)]</a>
+                    </div>
+                </td>
+                <td colspan='5' align='center'>
+                    <div>
+                        <!--css div popup start-->
+                        <button>
+                            <a class="popup_link" onfocus='this.blur();'
+                               href="javascript:showTestDetail('div_pt1.1')" style="color:#660066;">
+                                PASS
+                            </a></button>
+                        <div id='div_pt1.1' class="popup_window">
+                            <div style='text-align: right; color:red;cursor:pointer'>
+                                <a onfocus='this.blur();'
+                                   onclick="document.getElementById('div_pt1.1').style.display = 'none'; "
+                                   style="color:red;">
+                                    [x]</a>
+                            </div>
+                            <pre>2025-06-05 13:56:52.734225 : {'code': 200, 'message': '请求成功', 'time': 1749103013631, 'content': {'token': 'd78a291b-3600-42c0-842f-bd0f046b390c', 'expiresIn': 86399, 'userId': '111033812', 'czdId': '10137340', 'czdUid': '9b60aa6f-c538-4407-ad81-41d26eaa216c', 'nickname': '吴越沈阳分公司', 'permissionType': 0, 'showFlag': 0, 'creatorRole': 3, 'avatar': '', 'institutionId': 259, 'specialInstitutionFlag': 0, 'isShowBell': 0, 'coCreatorRole': 0}}
+</pre>
+                            <pre style="color: red;"></pre>
+                        </div>
+                        <!--css div popup end-->
+                    </div>
+                </td>
+            </tr>
+            
+        
+
+        <tr id='total_row'>
+            <td>Total</td>
+            <td>1</td>
+            <td>1</td>
+            <td>0</td>
+            <td>0</td>
+            <td>&nbsp;</td>
+        </tr>
+    </table>
+</div>
+<br><br>
+<div id='ending'><b>Time Elapsed: </b>0:00:01.091176</div>
+</body>
+</html>
